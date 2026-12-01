@@ -14,16 +14,12 @@ export const getNavigationLinks = (
   path: string,
   concertsPageLive: boolean,
   campApplicationsSetting: boolean,
-  subscriptionsLive: boolean,
   content: unknown = [],
   bubblesBashTitle?: string | null
 ): NavigationLinksProps[] => {
   const { t } = pageCopy(content, pageContent)
   return [
     { linkKey: '/', textKey: t('nav_home'), active: path === '/' },
-    ...(subscriptionsLive
-      ? [{ linkKey: '/subscriptions', textKey: t('nav_subscriptions'), active: path === '/subscriptions' }]
-      : []),
     ...(concertsPageLive
       ? [
           {

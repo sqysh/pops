@@ -23,7 +23,7 @@ export function HomeHero({ content }: { content?: unknown }) {
       animate={sectionVariants(shouldReduceMotion).animate}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.35, ease: 'easeIn' }}
       className={`relative w-full min-h-200 h-dvh max-h-1000 overflow-hidden ${
-        isAdmin ? '-mt-16 sm:-mt-[79.5px]' : '-mt-23.5 sm:-mt-28'
+        isAdmin ? '-mt-16 sm:mt-[-79.5px]' : '-mt-23.5 sm:-mt-28'
       }`}
     >
       {/* Background video */}
@@ -130,25 +130,6 @@ export function HomeHero({ content }: { content?: unknown }) {
                 }}
               >
                 <span>{t('hero_btnText')}</span>
-                <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              className="inline-block"
-            >
-              <Link
-                href="/subscriptions"
-                aria-label={t('hero_subscriptions_link_label')}
-                className="group inline-flex items-center gap-2 bg-blaze hover:bg-blazehover text-white font-changa uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black cursor-pointer"
-                style={{
-                  fontSize: 'clamp(0.65rem, 1.5vw, 0.875rem)',
-                  padding: 'clamp(0.625rem, 1.5vw, 1rem) clamp(1.25rem, 3vw, 2rem)'
-                }}
-              >
-                <span>{t('hero_subscriptions_button_text')}</span>
                 <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </motion.div>

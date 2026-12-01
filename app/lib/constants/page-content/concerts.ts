@@ -37,6 +37,40 @@ export const pageContent = {
       section: 'Hero'
     },
     {
+      id: 'concerts_intro_heading',
+      type: 'text',
+      label: 'Ticket options heading (above the concert list)',
+      value: 'Enjoy The Pops Your Way!',
+      section: 'Ticket Options'
+    },
+    {
+      id: 'concerts_intro_paragraphs',
+      type: 'array',
+      label: 'Ticket options wording (one paragraph per line)',
+      value: [
+        "Whether you're joining us for one unforgettable concert or looking forward to a season filled with music, The Pops Orchestra makes it easy to find the ticket option that's right for you.",
+        'Come to one concert or bundle your favorites and save! Choose three concerts and save 5%, or choose four concerts and save 10% with a Pops Flex Package.'
+      ],
+      section: 'Ticket Options'
+    },
+    {
+      id: 'concerts_intro_button',
+      type: 'text',
+      label: 'Ticket options button text',
+      value: 'Learn More Here',
+      section: 'Ticket Options'
+    },
+    {
+      id: 'concerts_intro_button_url',
+      type: 'text',
+      label:
+        'Ticket options button link: the public CueBox packages link, starting with https:// (the button is hidden while this is blank)',
+      value: 'https://thepopsorchestra.app.getcuebox.com/o/21NL0B8D/season-subscriptions',
+      section: 'Ticket Options',
+      optional: true,
+      url: true
+    },
+    {
       id: 'concerts_card_eyebrow',
       type: 'text',
       label: 'Concert card small line above the title (season)',
@@ -105,6 +139,14 @@ export const pageContent = {
       label: 'Status badge: sold out',
       value: 'Sold Out',
       section: 'Status Labels'
+    },
+    {
+      id: 'concerts_sold_out_note',
+      type: 'text',
+      label: 'Note under a sold out show date while another show of the same concert is still on sale (leave blank to hide)',
+      value: 'This performance is sold out. Please join us for our added performance!',
+      section: 'Status Labels',
+      optional: true
     },
     {
       id: 'concerts_status_canceled',
@@ -196,6 +238,13 @@ export const pageContent = {
       type: 'text',
       label: 'Show date tickets link label for screen readers ({name} is the concert, {date} and {time} the show)',
       value: 'Buy tickets for {name} on {date} at {time}',
+      section: 'Screen Reader Text'
+    },
+    {
+      id: 'concerts_sr_new_tab',
+      type: 'text',
+      label: 'Ticket options button note for screen readers',
+      value: '(opens in new tab)',
       section: 'Screen Reader Text'
     },
     {

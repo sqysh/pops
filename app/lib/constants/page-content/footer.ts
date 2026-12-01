@@ -126,7 +126,7 @@ export const pageContent = {
       id: 'footer_season_link_2_url',
       type: 'text',
       label: 'Season link 2 address',
-      value: '/subscriptions',
+      value: 'https://thepopsorchestra.app.getcuebox.com/o/21NL0B8D/season-subscriptions',
       section: 'Season Links'
     },
     {

@@ -17,13 +17,6 @@ export const pageContent = {
       section: 'Hero'
     },
     { id: 'hero_btnText', type: 'text', label: 'Hero concerts button text', value: 'See Concerts', section: 'Hero' },
-    {
-      id: 'hero_subscriptions_button_text',
-      type: 'text',
-      label: 'Hero subscriptions button text',
-      value: 'See Season Subscription Options',
-      section: 'Hero'
-    },
     { id: 'hero_scroll_text', type: 'text', label: 'Hero scroll hint text', value: 'Scroll', section: 'Hero' },
 
     // Season intro (the "Like No Other" block)
@@ -44,7 +37,7 @@ export const pageContent = {
       section: 'Season Intro'
     },
 
-    // Season lineup
+    // Season lineup (concerts 1 and 2 have been played and are off the page; the rest keep their numbers)
     {
       id: 'season_lineup_heading',
       type: 'text',
@@ -52,16 +45,6 @@ export const pageContent = {
       value: "This Season's Lineup",
       section: 'Season Lineup'
     },
-    {
-      id: 'season_concert_1_name',
-      type: 'text',
-      label: 'Concert 1 name',
-      value: 'Hocus Pocus Pops II',
-      section: 'Season Lineup'
-    },
-    { id: 'season_concert_1_date', type: 'text', label: 'Concert 1 dates', value: 'October 30', section: 'Season Lineup' },
-    { id: 'season_concert_2_name', type: 'text', label: 'Concert 2 name', value: 'Born in the U.S.A.', section: 'Season Lineup' },
-    { id: 'season_concert_2_date', type: 'text', label: 'Concert 2 dates', value: 'November 14–16', section: 'Season Lineup' },
     {
       id: 'season_concert_3_name',
       type: 'text',
@@ -82,46 +65,6 @@ export const pageContent = {
       section: 'Season Lineup'
     },
     { id: 'season_concert_6_date', type: 'text', label: 'Concert 6 dates', value: 'April 11–12', section: 'Season Lineup' },
-
-    // Tickets on sale
-    {
-      id: 'season_onsale_eyebrow',
-      type: 'text',
-      label: 'On-sale small title above the heading',
-      value: 'Mark Your Calendar',
-      section: 'Tickets On Sale'
-    },
-    {
-      id: 'season_onsale_heading',
-      type: 'text',
-      label: 'On-sale heading',
-      value: 'Tickets Go On Sale',
-      section: 'Tickets On Sale'
-    },
-    { id: 'season_onsale_1_date', type: 'text', label: 'On-sale row 1 date', value: 'May 13', section: 'Tickets On Sale' },
-    {
-      id: 'season_onsale_1_label',
-      type: 'text',
-      label: 'On-sale row 1 name',
-      value: 'Season Renewals',
-      section: 'Tickets On Sale'
-    },
-    { id: 'season_onsale_2_date', type: 'text', label: 'On-sale row 2 date', value: 'June 22', section: 'Tickets On Sale' },
-    {
-      id: 'season_onsale_2_label',
-      type: 'text',
-      label: 'On-sale row 2 name (links to subscriptions)',
-      value: 'New Season Subscriptions',
-      section: 'Tickets On Sale'
-    },
-    { id: 'season_onsale_3_date', type: 'text', label: 'On-sale row 3 date', value: 'August 3', section: 'Tickets On Sale' },
-    {
-      id: 'season_onsale_3_label',
-      type: 'text',
-      label: 'On-sale row 3 name',
-      value: 'Individual & Flex Packages',
-      section: 'Tickets On Sale'
-    },
 
     // Get in touch
     {
@@ -321,13 +264,6 @@ export const pageContent = {
       type: 'text',
       label: 'Hero concerts button label for screen readers',
       value: 'See concerts',
-      section: 'Screen Reader Text'
-    },
-    {
-      id: 'hero_subscriptions_link_label',
-      type: 'text',
-      label: 'Hero subscriptions button label for screen readers',
-      value: 'See season subscription options',
       section: 'Screen Reader Text'
     },
     {

@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/connect-with-us', destination: '/subscribe', permanent: true },
+      // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.
+      // Temporary, so browsers do not remember it if the page comes back next season
+      { source: '/subscriptions', destination: '/concerts', permanent: false },
       // the page moved when it came back for 2027; old links and shares still land on it
       { source: '/bubble-bash', destination: '/bubbles-bash', permanent: true },
       // the admin used to live under /v2, and links to it are in emails already sent

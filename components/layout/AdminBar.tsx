@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { LayoutDashboard } from 'lucide-react'
 import { usePathname } from 'next/navigation'
+import { LinkBody } from '@/components/common/LinkBody'
 
 export function AdminBar() {
   const { data: session, status } = useSession()
@@ -34,8 +35,10 @@ export function AdminBar() {
           href="/admin/dashboard"
           className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-widest text-muted-dark/70 hover:text-text-dark transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-dark"
         >
-          <LayoutDashboard className="w-3 h-3 shrink-0" aria-hidden="true" />
-          <span className="hidden 430:inline">Dashboard</span>
+          <LinkBody
+            icon={<LayoutDashboard className="w-3 h-3 shrink-0" aria-hidden="true" />}
+            label={<span className="hidden 430:inline">Dashboard</span>}
+          />
         </Link>
       </div>
     </div>

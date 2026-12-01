@@ -8,6 +8,7 @@ import {
   COLUMNS,
   EMPTY_SUBSCRIPTION,
   STATUS_ORDER,
+  SUNDAYS_AT_NEEL_PREFIX,
   TYPE_OPTIONS,
   TYPE_ORDER
 } from '@/app/lib/constants/subscription.constants'
@@ -40,8 +41,9 @@ export function SubscriptionsClient({ subscriptions }: { subscriptions: ISubscri
 
   const subCount = rows.filter((s) => s.type === 'SUBSCRIPTION').length
   const flexCount = rows.filter((s) => s.type === 'FLEX').length
-  // what a patron can actually find and buy needs both flags, not just the status
-  const liveCount = rows.filter((s) => s.status === 'ON_SALE' && s.isVisible).length
+  // what a patron can actually find and buy needs both flags, not just the status,
+  // and only the Sundays@Neel page still lists packages
+  const liveCount = rows.filter((s) => s.status === 'ON_SALE' && s.isVisible && s.name.startsWith(SUNDAYS_AT_NEEL_PREFIX)).length
 
   const handleSaved = (saved: ISubscription) => {
     setRows((prev) => {
@@ -84,7 +86,7 @@ export function SubscriptionsClient({ subscriptions }: { subscriptions: ISubscri
           { label: 'live on the site', value: liveCount, accent: liveCount > 0 }
         ]}
         action={{ label: 'New subscription', onClick: () => setIsCreating(true) }}
-        note="Subscriptions live here, not in CueBox, because CueBox does not send them to the website. A subscription appears on the public site once it is both On Sale and visible."
+        note="Subscriptions live here, not in CueBox, because CueBox does not send them to the website. The public Subscriptions page is retired, so only packages whose name starts with Sundays@Neel are shown, on the Sundays@Neel page, once they are both On Sale and visible."
         toolbar={
           <>
             <TableSearch value={search} onChange={setSearch} placeholder="Search subscriptions..." />

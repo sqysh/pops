@@ -2,7 +2,6 @@ export const pageContent = {
   slug: 'navigation',
   content: [
     { id: 'nav_home', type: 'text', label: 'Home link', value: 'Home', section: 'Main Menu' },
-    { id: 'nav_subscriptions', type: 'text', label: 'Subscriptions link', value: 'Subscriptions', section: 'Main Menu' },
     { id: 'nav_concerts', type: 'text', label: 'Concerts link', value: 'Concerts', section: 'Main Menu' },
     { id: 'nav_sundays_at_neel', type: 'text', label: 'Sundays@Neel link', value: 'Sundays@Neel', section: 'Main Menu' },
     { id: 'nav_venues', type: 'text', label: 'Venues link', value: 'Venues', section: 'Main Menu' },

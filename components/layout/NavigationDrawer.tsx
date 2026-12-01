@@ -15,7 +15,6 @@ import { pageContent } from '@/app/lib/constants/page-content/navigation'
 interface NavigationDrawerProps {
   campApplicationsSetting?: SiteSetting['value']
   concertsPageLive?: SiteSetting['value']
-  subscriptionsLive?: SiteSetting['value']
   bubblesBashTitle?: string | null
   navContent?: unknown
 }
@@ -23,7 +22,6 @@ interface NavigationDrawerProps {
 const NavigationDrawer = ({
   campApplicationsSetting,
   concertsPageLive,
-  subscriptionsLive,
   bubblesBashTitle,
   navContent = []
 }: NavigationDrawerProps) => {
@@ -33,7 +31,7 @@ const NavigationDrawer = ({
 
   const overlayRef = useRef(null)
   const { t } = pageCopy(navContent, pageContent)
-  const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, subscriptionsLive, navContent, bubblesBashTitle)
+  const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
 
   return (
     <>

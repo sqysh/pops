@@ -29,7 +29,6 @@ export const toggleHeaderFooter = (pathname: string) => {
     '/musicians',
     '/news',
     '/donate',
-    '/subscriptions',
     '/sundays-at-neel'
   ]
 

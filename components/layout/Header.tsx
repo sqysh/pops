@@ -103,27 +103,13 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
 interface HeaderProps {
   campApplicationsSetting?: SiteSetting['value']
   concertsPageLive?: SiteSetting['value']
-  subscriptionsLive?: SiteSetting['value']
   bubblesBashTitle?: string | null
   navContent?: unknown
 }
 
-export function Header({
-  campApplicationsSetting,
-  concertsPageLive,
-  subscriptionsLive,
-  bubblesBashTitle,
-  navContent = []
-}: HeaderProps) {
+export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashTitle, navContent = [] }: HeaderProps) {
   const path = usePathname()
-  const navLinks = getNavigationLinks(
-    path,
-    concertsPageLive,
-    campApplicationsSetting,
-    subscriptionsLive,
-    navContent,
-    bubblesBashTitle
-  )
+  const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
   const [openTextKey, setOpenTextKey] = useState('')
   const { headerRef } = useHeaderAtTop()
   const open = useAppStore((s) => s.openNavigationDrawer)

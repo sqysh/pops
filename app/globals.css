@@ -21,6 +21,42 @@
 
 /* ─── Theme ──────────────────────────────────────────────────────────── */
 @theme {
+  /* Bubbles Bash gold */
+  --color-gold: #d4af37;
+  --color-gold-light: #f4d03f;
+
+  /* Bubbles Bash drifting bubbles and scroll cue. Each element sets its own
+     distance and speed: --dx, --dy (px), --rot (deg), --o-mid (opacity at the
+     midpoint) and --dur. The element's own opacity is the resting value. */
+  --animate-bash-float: bash-float var(--dur, 8s) ease-in-out infinite;
+  --animate-bash-float-fade: bash-float-fade var(--dur, 8s) ease-in-out infinite;
+  --animate-bash-pulse: bash-pulse var(--dur, 2s) ease-in-out infinite;
+  --animate-bash-fade-in: bash-fade-in 1s ease-out 1s both;
+
+  @keyframes bash-float {
+    50% {
+      transform: translate(var(--dx, 0px), var(--dy, 0px))
+        rotate(var(--rot, 0deg));
+    }
+  }
+  @keyframes bash-float-fade {
+    50% {
+      transform: translate(var(--dx, 0px), var(--dy, 0px))
+        rotate(var(--rot, 0deg));
+      opacity: var(--o-mid);
+    }
+  }
+  @keyframes bash-pulse {
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes bash-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Primary accent */
   --color-primary-light: #da0032;
   --color-primary-dark: #ff2952;
@@ -245,4 +281,9 @@ input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
   -webkit-text-fill-color: #ededed !important;
   caret-color: #ededed;
+}
+
+/* Bubbles Bash: the pause button freezes the drifting bubbles and the scroll cue where they are */
+[data-bash-paused="true"] [class*="animate-bash"] {
+  animation-play-state: paused;
 }

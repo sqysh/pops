@@ -7,7 +7,6 @@ export default async function PublicLayout({ children }: { children: React.React
   const layoutData = await getLayoutData().catch(() => ({
     campApplicationsSetting: null,
     concertsPageLive: null,
-    subscriptionsLive: null,
     footerData: null,
     bubblesBashTitle: null
   }))
@@ -18,7 +17,6 @@ export default async function PublicLayout({ children }: { children: React.React
       <RootLayoutClient
         campApplicationsSetting={layoutData?.campApplicationsSetting?.value}
         concertsPageLive={layoutData?.concertsPageLive?.value}
-        subscriptionsLive={layoutData?.subscriptionsLive?.value}
         footerData={layoutData?.footerData}
         bubblesBashTitle={layoutData?.bubblesBashTitle}
       >

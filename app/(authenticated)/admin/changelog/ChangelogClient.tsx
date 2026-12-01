@@ -21,6 +21,34 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.21.0',
+    date: '2026-12-01',
+    summary:
+      'Bubbles Bash now lists its sponsorship and underwriting opportunities, ticket options are explained on the Concerts page, and the Subscriptions page is retired.',
+    changes: [
+      {
+        type: 'new',
+        text: 'The Bubbles Bash page has a "Make a Splash. Make a Difference!" section under the tickets, with the three sponsorship levels and the four underwriting opportunities, their prices and what each includes.'
+      },
+      {
+        type: 'new',
+        text: 'Each sponsorship and underwriting opportunity has a sponsor credit line in Page Content. Type "Generously Sponsored by" and a name when one is taken and it appears on the card. Leave it blank while it is still available.'
+      },
+      {
+        type: 'new',
+        text: 'The Concerts page opens with "Enjoy The Pops Your Way!", which explains single tickets and the Pops Flex Package savings, with a button to the packages on the ticketing site. The wording and the link can be edited under Concerts in Page Content.'
+      },
+      {
+        type: 'removed',
+        text: 'The public Subscriptions page and its menu link are gone. Anyone following an old link to it lands on the Concerts page. The Sundays@Neel packages are still managed under Subscriptions in the dashboard and still show on the Sundays@Neel page.'
+      },
+      {
+        type: 'removed',
+        text: 'On the homepage, the "See Season Subscription Options" button, the Hocus Pocus Pops II and Born in the U.S.A. graphics, and the "Mark Your Calendar" on-sale dates have been removed.'
+      }
+    ]
+  },
+  {
     version: '3.20.0',
     date: '2026-11-21',
     summary: 'Bubbles Bash 2027 now shows up across the site whenever it is switched on, so visitors can find it.',

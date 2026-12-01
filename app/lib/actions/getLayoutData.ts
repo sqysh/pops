@@ -16,7 +16,7 @@ export async function getLayoutData() {
   const [settings, footerPage] = await Promise.all([
     prisma.siteSetting
       .findMany({
-        where: { key: { in: ['campApplicationsEnabled', 'concertsPageLive', 'subscriptionsLive', BUBBLES_BASH_SETTING_KEY] } }
+        where: { key: { in: ['campApplicationsEnabled', 'concertsPageLive', BUBBLES_BASH_SETTING_KEY] } }
       })
       .catch(() => []),
     prisma.page.findUnique({ where: { slug: 'footer' } }).catch(() => null)
@@ -24,7 +24,6 @@ export async function getLayoutData() {
 
   const campApplicationsSetting = settings.find((s) => s.key === 'campApplicationsEnabled') ?? null
   const concertsPageLive = settings.find((s) => s.key === 'concertsPageLive') ?? null
-  const subscriptionsLive = settings.find((s) => s.key === 'subscriptionsLive') ?? null
 
   // Only the event name is needed site-wide (nav + footer); null hides every Bubbles Bash entry point.
   const bubblesBashLive = settings.find((s) => s.key === BUBBLES_BASH_SETTING_KEY)?.value
@@ -36,7 +35,6 @@ export async function getLayoutData() {
     bubblesBashTitle,
     campApplicationsSetting,
     concertsPageLive,
-    subscriptionsLive,
     footerData: footerPage as unknown as FooterDataParsed | null
   }
 }

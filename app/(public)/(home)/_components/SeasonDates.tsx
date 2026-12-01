@@ -8,32 +8,23 @@ import Link from 'next/link'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
 
-// Wording for each concert and on-sale row lives in the page content
-// (season_concert_<n>_name/_date, season_onsale_<n>_date/_label).
-const CONCERT_IMAGES = [
-  '/images/season-4.jpg',
-  '/images/season-2.jpg',
-  '/images/season-6.jpg',
-  '/images/season-3.jpg',
-  '/images/season-1.jpg',
-  '/images/season-5.jpg'
+// Wording for each concert lives in the page content (season_concert_<n>_name/_date).
+// A concert keeps its number for the whole season, so taking one off the page
+// once it has been played leaves the wording saved for the others untouched.
+const CONCERTS = [
+  { n: 3, image: '/images/season-6.jpg' },
+  { n: 4, image: '/images/season-3.jpg' },
+  { n: 5, image: '/images/season-1.jpg' },
+  { n: 6, image: '/images/season-5.jpg' }
 ]
-
-const ON_SALE_LINKS: (string | undefined)[] = [undefined, '/subscriptions', undefined]
 
 export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: boolean; content?: unknown }) {
   const { t, list } = pageCopy(content, pageContent)
 
-  const concerts = CONCERT_IMAGES.map((image, i) => ({
-    name: t(`season_concert_${i + 1}_name`),
-    date: t(`season_concert_${i + 1}_date`),
+  const concerts = CONCERTS.map(({ n, image }) => ({
+    name: t(`season_concert_${n}_name`),
+    date: t(`season_concert_${n}_date`),
     image
-  }))
-
-  const onSaleDates = ON_SALE_LINKS.map((linkKey, i) => ({
-    date: t(`season_onsale_${i + 1}_date`),
-    label: t(`season_onsale_${i + 1}_label`),
-    linkKey
   }))
 
   const scrollY = useMotionValue(0)
@@ -171,7 +162,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-2 760:grid-cols-3 gap-px bg-white/10"
+            className="grid grid-cols-2 990:grid-cols-4 gap-px bg-white/10"
           >
             {concerts.map((concert, i) => {
               const card = (
@@ -183,7 +174,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
                     priority={i === 0}
                     quality={50}
                     className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
-                    sizes="(max-width: 760px) 50vw, 33vw"
+                    sizes="(max-width: 990px) 50vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -209,59 +200,6 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
               )
             })}
           </motion.div>
-        </div>
-      </div>
-
-      {/* ── Tickets on sale ── */}
-      <div className="border-t border-white/10 px-4 990:px-8 py-16 990:py-24 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <p className="font-changa text-[14px] uppercase tracking-[0.35em] text-blaze-text mb-3">{t('season_onsale_eyebrow')}</p>
-          <div className="flex items-center gap-4 justify-center mb-4">
-            <div className="w-8 430:w-12 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <h3 className="text-3xl 430:text-4xl font-changa text-white leading-none">{t('season_onsale_heading')}</h3>
-            <div className="w-8 430:w-12 h-px bg-blaze shrink-0" aria-hidden="true" />
-          </div>
-        </motion.div>
-        <div className="flex flex-col divide-y divide-white/10 max-w-2xl mx-auto">
-          {onSaleDates.map(({ date, label, linkKey }, i) => {
-            const inner = (
-              <>
-                <div className="flex items-center gap-6 min-w-0">
-                  <span className="font-changa text-blaze-text text-sm uppercase tracking-[0.2em] shrink-0 w-24">{date}</span>
-                  <div className="w-px h-5 bg-white/10 shrink-0" aria-hidden="true" />
-                  <h4 className="font-changa text-2xl 430:text-3xl text-white leading-none">{label}</h4>
-                </div>
-                <div className="w-6 h-px bg-white/10 group-hover:w-12 group-hover:bg-blaze transition-all duration-300 shrink-0" />
-              </>
-            )
-
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {linkKey ? (
-                  <Link
-                    href={linkKey}
-                    className="flex items-center justify-between gap-6 py-6 group cursor-pointer hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
-                  >
-                    {inner}
-                  </Link>
-                ) : (
-                  <div className="flex items-center justify-between gap-6 py-6 group">{inner}</div>
-                )}
-              </motion.div>
-            )
-          })}
         </div>
       </div>
     </section>

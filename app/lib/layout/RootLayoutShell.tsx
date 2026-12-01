@@ -15,7 +15,6 @@ export default function RootLayoutShell({
   children,
   campApplicationsSetting,
   concertsPageLive,
-  subscriptionsLive,
   footerData,
   bubblesBashTitle,
   navContent
@@ -23,7 +22,6 @@ export default function RootLayoutShell({
   children: React.ReactNode
   campApplicationsSetting?: SiteSetting['value']
   concertsPageLive?: SiteSetting['value']
-  subscriptionsLive?: SiteSetting['value']
   footerData: FooterDataParsed | null
   bubblesBashTitle?: string | null
   navContent: PageField[]
@@ -33,7 +31,7 @@ export default function RootLayoutShell({
 
   const showChrome = toggleHeaderFooter(pathname)
 
-  const navSettings = { campApplicationsSetting, concertsPageLive, subscriptionsLive, bubblesBashTitle, navContent }
+  const navSettings = { campApplicationsSetting, concertsPageLive, bubblesBashTitle, navContent }
 
   return (
     <div className="main-content">

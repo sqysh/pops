@@ -5,15 +5,17 @@ import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { SiteSetting } from '@prisma/client'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+import { ArrowRightIcon } from 'lucide-react'
 import { ConcertCard } from './_components/ConcertCard'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { pageCopy } from '@/app/lib/page-content/copy'
+import { publicUrlProblem } from '@/app/lib/page-content/url'
 import { pageContent } from '@/app/lib/constants/page-content/concerts'
 
 type Props = { events: CueBoxEvent[]; instances: any[]; concertsPageLive: SiteSetting['value']; content: unknown }
 
 export default function ConcertsClient({ events, instances, concertsPageLive, content }: Props) {
-  const { t } = pageCopy(content, pageContent)
+  const { t, list } = pageCopy(content, pageContent)
   const searchParams = useSearchParams()
   const concertName = searchParams.get('ref')
   const cardRefs = useRef<Record<string, HTMLElement | null>>({})
@@ -37,6 +39,8 @@ export default function ConcertsClient({ events, instances, concertsPageLive, co
   }, [concertName])
 
   const phone = t('concerts_footer_phone')
+  // only a real public link gets a button; blank, malformed or admin-only links show none
+  const packagesUrl = publicUrlProblem(t('concerts_intro_button_url')) ? '' : t('concerts_intro_button_url')
 
   if (!concertsPageLive) {
     return (
@@ -67,6 +71,35 @@ export default function ConcertsClient({ events, instances, concertsPageLive, co
         heading={t('concerts_hero_title')}
         description={t('concerts_hero_description')}
       />
+
+      {/* Ticket options */}
+      <section aria-labelledby="concerts-intro-heading" className="max-w-5xl mx-auto px-4 760:px-6 pb-12 760:pb-16">
+        <div className="flex flex-col gap-4 border border-white/10 bg-white/2 px-6 760:px-10 py-8 760:py-10">
+          <div className="flex items-center gap-3">
+            <div className="w-5 h-px bg-blaze shrink-0" aria-hidden="true" />
+            <h2 id="concerts-intro-heading" className="font-changa text-2xl 760:text-3xl text-white leading-tight">
+              {t('concerts_intro_heading')}
+            </h2>
+          </div>
+          {list('concerts_intro_paragraphs').map((paragraph, i) => (
+            <p key={i} className="font-lato text-white/80 text-sm 430:text-base leading-relaxed max-w-3xl">
+              {paragraph}
+            </p>
+          ))}
+          {packagesUrl && (
+            <a
+              href={packagesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group self-start mt-2 inline-flex items-center gap-2 bg-blaze hover:bg-blazehover text-white font-changa text-sm uppercase tracking-widest px-6 py-3 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              {t('concerts_intro_button')}
+              <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <span className="sr-only"> {t('concerts_sr_new_tab')}</span>
+            </a>
+          )}
+        </div>
+      </section>
 
       {/* Concert list */}
       {events.length > 0 ? (

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { BarChart2 } from 'lucide-react'
 import { LogoutButton } from '@/components/common/LogoutButton'
+import { LinkBody } from '@/components/common/LinkBody'
 import { UserRole } from '@prisma/client'
 
 const ROLES: Record<string, { label: string; short: string; dot: string; pill: string }> = {
@@ -48,11 +49,20 @@ export function TopBar({ userRole, userEmail }: { userRole: UserRole; userEmail:
         href="/"
         className="flex items-center gap-2 group rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-blaze shrink-0" aria-hidden="true" />
-        <span className="font-semibold text-neutral-900 group-hover:text-blaze-text transition-colors hidden 760:block">
-          The Pops Orchestra
-        </span>
-        <span className="font-semibold text-neutral-900 group-hover:text-blaze-text transition-colors 760:hidden">Pops</span>
+        <LinkBody
+          icon={<span className="w-1.5 h-1.5 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
+          spinnerClass="w-3.5 h-3.5 shrink-0 text-blaze-text"
+          label={
+            <>
+              <span className="font-semibold text-neutral-900 group-hover:text-blaze-text transition-colors hidden 760:block">
+                The Pops Orchestra
+              </span>
+              <span className="font-semibold text-neutral-900 group-hover:text-blaze-text transition-colors 760:hidden">
+                Pops
+              </span>
+            </>
+          }
+        />
       </Link>
 
       <div className="flex items-center gap-3">

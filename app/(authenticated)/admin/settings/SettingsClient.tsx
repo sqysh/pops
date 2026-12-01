@@ -10,7 +10,6 @@ interface Props {
 }
 
 const SETTING_DATES: Record<string, string> = {
-  subscriptionsLive: 'June 22, 2026',
   concertsPageLive: 'August 3, 2026',
   ticketsLive: 'August 3, 2026'
 }

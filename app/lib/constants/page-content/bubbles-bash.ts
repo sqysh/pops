@@ -9,6 +9,55 @@ export const pageContent = {
       section: 'Top Bar'
     },
     {
+      id: 'bash_nav_home',
+      type: 'text',
+      label: 'Top menu: link back to the main website',
+      value: 'The Pops Home',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_nav_details',
+      type: 'text',
+      label: 'Top menu: event details link',
+      value: 'Event Details',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_nav_tickets',
+      type: 'text',
+      label: 'Top menu: tickets link',
+      value: 'Tickets',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_nav_sponsor',
+      type: 'text',
+      label: 'Top menu: sponsor and underwriter link',
+      value: 'Sponsor or Underwrite',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_hero_sponsor_button',
+      type: 'text',
+      label: 'Big button at the top of the page: sponsor and underwriter',
+      value: 'Become a Sponsor',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_pause_label',
+      type: 'text',
+      label: 'Button that stops the moving video and bubbles',
+      value: 'Pause Animation',
+      section: 'Top Menu'
+    },
+    {
+      id: 'bash_play_label',
+      type: 'text',
+      label: 'Button that starts the moving video and bubbles again',
+      value: 'Play Animation',
+      section: 'Top Menu'
+    },
+    {
       id: 'bash_title',
       type: 'text',
       label: 'Event name (hero and details heading)',
@@ -142,17 +191,321 @@ export const pageContent = {
       id: 'bash_ticket_url',
       type: 'text',
       label: 'Ticket link: the public CueBox purchase link, starting with https:// (the button is hidden while this is blank)',
-      value: '',
+      value: 'https://thepopsorchestra.app.getcuebox.com/o/21NL0B8D/shows/TFW6M4LD/showtimes/SCKS1L1W/ticket-selection',
       section: 'Tickets',
       optional: true,
       url: true
     },
     {
+      id: 'bash_support_heading',
+      type: 'text',
+      label: 'Sponsor and underwriter heading',
+      value: 'Make a Splash. Make a Difference!',
+      section: 'Sponsor & Underwriter Intro'
+    },
+    {
+      id: 'bash_support_subheading',
+      type: 'text',
+      label: 'Line under the sponsor and underwriter heading',
+      value: 'Become a 2027 Bubbles Bash Sponsor or Underwriter!',
+      section: 'Sponsor & Underwriter Intro'
+    },
+    {
+      id: 'bash_support_intro',
+      type: 'array',
+      label: 'Sponsor and underwriter introduction (one paragraph per line)',
+      value: [
+        'Join us on Saturday, January 30, 2027, for an unforgettable evening celebrating and supporting The Pops Orchestra.',
+        "Whether you're an individual, a business, or a community partner, your generosity helps The Pops continue bringing exceptional live music, meaningful educational opportunities, and enriching musical experiences to our community.",
+        'From sponsoring the evening to underwriting special touches, there are many ways to make an impact while adding a little extra sparkle to the celebration!'
+      ],
+      section: 'Sponsor & Underwriter Intro'
+    },
+    {
+      id: 'bash_levels_heading',
+      type: 'text',
+      label: 'Sponsorships heading',
+      value: 'Sponsorship Opportunities',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_1_name',
+      type: 'text',
+      label: 'Sponsorship 1 name',
+      value: 'Presenting Sponsor',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_1_price',
+      type: 'text',
+      label: 'Sponsorship 1 price',
+      value: '$10,000',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_1_availability',
+      type: 'text',
+      label: 'Sponsorship 1 availability, e.g. how many are offered (leave blank to hide)',
+      value: 'Exclusive opportunity — one available',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_1_credit',
+      type: 'text',
+      label: 'Sponsorship 1 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: 'Generously Sponsored by Amy Schachter',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_1_description',
+      type: 'textarea',
+      label: 'Sponsorship 1 description (leave blank to hide)',
+      value: 'Be the premier supporter of the 2027 Bubbles Bash and enjoy our highest level of recognition and hospitality.',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_1_benefits',
+      type: 'array',
+      label: 'Sponsorship 1 benefits (one per line)',
+      value: [
+        'VIP table for eight guests',
+        'Premium seating',
+        'Complimentary valet parking',
+        'Prominent marketing recognition',
+        'Speaking opportunity during the event'
+      ],
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_2_name',
+      type: 'text',
+      label: 'Sponsorship 2 name',
+      value: 'Bubbles Sponsor',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_2_price',
+      type: 'text',
+      label: 'Sponsorship 2 price',
+      value: '$5,000',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_2_availability',
+      type: 'text',
+      label: 'Sponsorship 2 availability, e.g. how many are offered (leave blank to hide)',
+      value: 'Two sponsorship opportunities',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_2_credit',
+      type: 'text',
+      label: 'Sponsorship 2 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: '',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_2_description',
+      type: 'textarea',
+      label: 'Sponsorship 2 description (leave blank to hide)',
+      value: '',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_2_benefits',
+      type: 'array',
+      label: 'Sponsorship 2 benefits (one per line)',
+      value: ['Six event tickets', 'Complimentary valet parking', 'Marketing recognition'],
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_3_name',
+      type: 'text',
+      label: 'Sponsorship 3 name',
+      value: 'Bash Sponsor',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_3_price',
+      type: 'text',
+      label: 'Sponsorship 3 price',
+      value: '$2,500',
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_level_3_availability',
+      type: 'text',
+      label: 'Sponsorship 3 availability, e.g. how many are offered (leave blank to hide)',
+      value: 'Four sponsorship opportunities',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_3_credit',
+      type: 'text',
+      label: 'Sponsorship 3 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: '',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_3_description',
+      type: 'textarea',
+      label: 'Sponsorship 3 description (leave blank to hide)',
+      value: '',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_level_3_benefits',
+      type: 'array',
+      label: 'Sponsorship 3 benefits (one per line)',
+      value: ['Four event tickets', 'Complimentary valet parking', 'Marketing recognition'],
+      section: 'Sponsorship Opportunities'
+    },
+    {
+      id: 'bash_underwriting_heading',
+      type: 'text',
+      label: 'Underwriting heading',
+      value: 'Underwriting Opportunities',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriting_intro',
+      type: 'textarea',
+      label: 'Underwriting introduction',
+      value:
+        'Our underwriting opportunities allow you to support a specific element of Bubbles Bash. Each underwriting opportunity is $1,000 and includes special recognition at the event.',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_1_name',
+      type: 'text',
+      label: 'Underwriting 1 name',
+      value: 'Bar Underwriter',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_1_price',
+      type: 'text',
+      label: 'Underwriting 1 price',
+      value: '$1,000',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_1_credit',
+      type: 'text',
+      label: 'Underwriting 1 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: 'Generously Sponsored by Bob Bell',
+      section: 'Underwriting Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_underwriter_1_description',
+      type: 'textarea',
+      label: 'Underwriting 1 description',
+      value: 'Help keep the bubbles flowing with recognition at the event bar.',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_2_name',
+      type: 'text',
+      label: 'Underwriting 2 name',
+      value: 'Entertainment Underwriter',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_2_price',
+      type: 'text',
+      label: 'Underwriting 2 price',
+      value: '$1,000',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_2_credit',
+      type: 'text',
+      label: 'Underwriting 2 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: '',
+      section: 'Underwriting Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_underwriter_2_description',
+      type: 'textarea',
+      label: 'Underwriting 2 description',
+      value: 'Help bring the evening to life with recognition on entertainment signage.',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_3_name',
+      type: 'text',
+      label: 'Underwriting 3 name',
+      value: 'Dessert Underwriter',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_3_price',
+      type: 'text',
+      label: 'Underwriting 3 price',
+      value: '$1,000',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_3_credit',
+      type: 'text',
+      label: 'Underwriting 3 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: '',
+      section: 'Underwriting Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_underwriter_3_description',
+      type: 'textarea',
+      label: 'Underwriting 3 description',
+      value: 'Make the evening a little sweeter with recognition at our dessert display.',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_4_name',
+      type: 'text',
+      label: 'Underwriting 4 name',
+      value: 'Décor Underwriter',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_4_price',
+      type: 'text',
+      label: 'Underwriting 4 price',
+      value: '$1,000',
+      section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_4_credit',
+      type: 'text',
+      label: 'Underwriting 4 sponsor credit, e.g. Generously Sponsored by a name (leave blank while it is still available)',
+      value: '',
+      section: 'Underwriting Opportunities',
+      optional: true
+    },
+    {
+      id: 'bash_underwriter_4_description',
+      type: 'textarea',
+      label: 'Underwriting 4 description',
+      value: 'Help set the stage for a spectacular celebration with recognition on event décor signage.',
+      section: 'Underwriting Opportunities'
+    },
+    {
       id: 'bash_closing',
       type: 'text',
-      label: 'Closing line',
+      label: 'Closing line above the contact details',
       value: "We can't wait to celebrate with you!",
-      section: 'Tickets'
+      section: 'Contact'
     },
     {
       id: 'bash_contact_website',
@@ -196,6 +549,13 @@ export const pageContent = {
       type: 'text',
       label: 'Page heading for screen readers ({title} is the event name)',
       value: 'The Pops Orchestra {title}',
+      section: 'Screen Reader Text'
+    },
+    {
+      id: 'bash_sr_nav',
+      type: 'text',
+      label: 'Top menu name for screen readers',
+      value: 'Bubbles Bash menu',
       section: 'Screen Reader Text'
     },
     {

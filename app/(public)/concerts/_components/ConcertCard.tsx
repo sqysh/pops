@@ -191,6 +191,11 @@ export function ConcertCard({
                           )}
                         </div>
 
+                        {/* point patrons of a sold out show at the shows they can still buy */}
+                        {inst.status === 'SOLD_OUT' && buyable.length > 0 && t('concerts_sold_out_note') && (
+                          <p className="font-lato text-sm text-orange-400/80">{t('concerts_sold_out_note')}</p>
+                        )}
+
                         {/* only worth repeating per showtime when the run moves around */}
                         {venues.length > 1 && inst.venue?.name && (
                           <div className="flex items-center gap-1.5">

@@ -9,11 +9,12 @@ const PAGE_NAMES: Record<string, string> = {
   'server-error': 'Error page (500)',
   login: 'Staff sign in',
   'auth-error': 'Sign in error',
-  'chair-sponsorships': 'Chair Sponsorships (retired page)'
+  'chair-sponsorships': 'Chair Sponsorships (retired page)',
+  subscriptions: 'Subscriptions (retired page)'
 }
 
 /** Slugs that are site furniture rather than a page you can open. */
-const NOT_ROUTABLE = new Set(['footer', 'navigation', 'not-found', 'server-error', 'chair-sponsorships'])
+const NOT_ROUTABLE = new Set(['footer', 'navigation', 'not-found', 'server-error', 'chair-sponsorships', 'subscriptions'])
 
 /** Slugs whose page lives somewhere other than /<slug>. */
 const PATHS: Record<string, string> = { home: '/', 'auth-error': '/auth/error' }

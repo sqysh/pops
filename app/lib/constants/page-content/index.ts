@@ -26,7 +26,6 @@ import { pageContent as staff } from './staff'
 import { pageContent as studentPerformers } from './student-performers'
 import { pageContent as studentScholarships } from './student-scholarships'
 import { pageContent as subscribe } from './subscribe'
-import { pageContent as subscriptions } from './subscriptions'
 import { pageContent as sundaysAtNeel } from './sundays-at-neel'
 import { pageContent as venues } from './venues'
 
@@ -57,7 +56,6 @@ export const PAGE_CONTENT: PageContentDefs[] = [
   studentPerformers,
   studentScholarships,
   subscribe,
-  subscriptions,
   sundaysAtNeel,
   venues
 ]
