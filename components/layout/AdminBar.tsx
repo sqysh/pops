@@ -19,7 +19,11 @@ export function AdminBar() {
   if (role !== 'ADMIN' && role !== 'CONDUCTOR' && role !== 'SUPER_USER') return null
 
   return (
-    <div className="w-full flex items-center justify-between px-4 py-1.5 bg-black border-b border-primary-dark/40">
+    <div
+      role="region"
+      aria-label="Staff toolbar"
+      className="w-full flex items-center justify-between px-4 py-1.5 bg-black border-b border-primary-dark/40"
+    >
       <div className="flex items-center gap-3">
         <span className="w-1.5 h-1.5 rounded-full bg-primary-dark shrink-0 animate-pulse" aria-hidden="true" />
         <span className="text-[9px] font-mono uppercase tracking-widest text-muted-dark">
@@ -37,7 +41,7 @@ export function AdminBar() {
         >
           <LinkBody
             icon={<LayoutDashboard className="w-3 h-3 shrink-0" aria-hidden="true" />}
-            label={<span className="hidden 430:inline">Dashboard</span>}
+            label={<span className="sr-only 430:not-sr-only">Dashboard</span>}
           />
         </Link>
       </div>

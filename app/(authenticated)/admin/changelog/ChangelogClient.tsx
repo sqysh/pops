@@ -22,6 +22,17 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.24.1',
+    date: '2026-12-01',
+    summary: 'The staff bar at the top of the public site is now readable by screen readers.',
+    changes: [
+      {
+        type: 'fixed',
+        text: 'When you are signed in, the bar at the top of the public pages is now labelled as the staff toolbar, and its Dashboard link keeps its name for screen readers on phones, where only the icon shows.'
+      }
+    ]
+  },
+  {
     version: '3.24.0',
     date: '2026-12-01',
     summary: 'The home page shows up faster, especially on phones, and the Bubbles Bash page is far lighter to load.',
