@@ -82,7 +82,6 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
             <Link
               href="/subscribe"
               className="inline-flex items-center gap-2.5 px-5 py-3 w-full justify-center bg-blaze hover:bg-blazehover text-white font-changa text-[11px] uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              aria-label={t('footer_newsletter_link_label')}
             >
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               {t('footer_newsletter_link_text')}
@@ -266,13 +265,13 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
               href="https://sqysh.io?lead_source=the_pops_orchestra"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={t('footer_built_by_link_label')}
               className="flex items-center gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
             >
               <span className="font-lato text-xs text-white/60 group-hover:text-white/60 transition-colors">
                 {t('footer_built_by_label')}
               </span>
               <span className="sqysh-gradient text-xs font-bold font-mono">{t('footer_built_by_name')}</span>
+              <span className="sr-only"> {t('footer_new_tab_note')}</span>
             </Link>
             <div className="w-px h-3 bg-white/10" aria-hidden="true" />
             <button

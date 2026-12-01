@@ -46,7 +46,9 @@ export function FloatingParticles({ count = 80 }: { count?: number }) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let animId: number
+    let animId = 0
+    let running = false
+    let visible = true
     let particles: Particle[] = []
 
     const resize = () => {
@@ -83,18 +85,35 @@ export function FloatingParticles({ count = 80 }: { count?: number }) {
         ctx.fillStyle = gradient
         ctx.fill()
       }
-
-      // paused: the frame just drawn stays on screen
-      if (!paused) animId = requestAnimationFrame(draw)
     }
+
+    // one frame at a time: stops by itself when paused or scrolled out of view, and restarts when it is needed
+    const frame = () => {
+      running = false
+      draw()
+      if (!paused && visible) {
+        running = true
+        animId = requestAnimationFrame(frame)
+      }
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !paused && !running) {
+        running = true
+        animId = requestAnimationFrame(frame)
+      }
+    })
+    io.observe(canvas)
 
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
     resize()
-    draw()
+    frame()
 
     return () => {
       cancelAnimationFrame(animId)
+      io.disconnect()
       ro.disconnect()
     }
   }, [count, paused])

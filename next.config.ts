@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     qualities: [50, 60, 75]
   },
+  // media in /public keeps its file name when it is replaced, so a week (not a year) is the safe length
+  async headers() {
+    const week = [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }]
+    return ['/videos', '/images', '/mp3'].map((folder) => ({ source: `${folder}/:path*`, headers: week }))
+  },
   async redirects() {
     return [
       { source: '/connect-with-us', destination: '/subscribe', permanent: true },

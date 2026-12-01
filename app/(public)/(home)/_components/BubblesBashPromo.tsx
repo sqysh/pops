@@ -29,14 +29,18 @@ export function BubblesBashPromo({ content }: { content?: unknown }) {
         <p className="font-lato text-white/80 text-sm 430:text-base max-w-xl leading-relaxed">{t('bash_promo_description')}</p>
         <Link
           href="/bubbles-bash"
-          aria-label={`${t('bash_promo_button')}: ${title}`}
           className="inline-flex items-center gap-2 px-6 py-3 border border-gold bg-gold hover:bg-gold-light text-black font-changa text-sm uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
           <LinkBody
             iconAfter
             icon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
             spinnerClass="w-4 h-4"
-            label={t('bash_promo_button')}
+            label={
+              <>
+                {t('bash_promo_button')}
+                <span className="sr-only"> {title}</span>
+              </>
+            }
           />
         </Link>
       </div>

@@ -22,6 +22,33 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.24.0',
+    date: '2026-12-01',
+    summary: 'The home page shows up faster, especially on phones, and the Bubbles Bash page is far lighter to load.',
+    changes: [
+      {
+        type: 'fixed',
+        text: 'The home page hero used to stay invisible until the page scripts had finished loading. It now appears right away, and the headline and buttons still fade in.'
+      },
+      {
+        type: 'improved',
+        text: 'The hero photo loads first and is much smaller, and the background video only starts once the rest of the page is ready. It does not load at all for visitors who have paused animations.'
+      },
+      {
+        type: 'improved',
+        text: 'The Bubbles Bash background video is about a tenth of its old size (3 MB instead of 30 MB), so the page loads much faster on phones. It looks the same.'
+      },
+      {
+        type: 'improved',
+        text: "Photos, videos and audio stay in the visitor's browser for a week, and the floating particles stop animating while they are scrolled out of view."
+      },
+      {
+        type: 'fixed',
+        text: 'The Learn More button on the Bubbles Bash home section now names the event for search engines and screen readers, and two footer links read more clearly to screen readers.'
+      }
+    ]
+  },
+  {
     version: '3.23.0',
     date: '2026-12-01',
     summary:

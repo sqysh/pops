@@ -1,15 +1,34 @@
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
-import { sectionVariants } from '@/app/lib/constants/motion'
 import { useSession } from 'next-auth/react'
 import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
+import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
 export function HomeHero({ content }: { content?: unknown }) {
   const shouldReduceMotion = useReducedMotion()
+  const { paused } = useMotionPaused()
+
+  // The poster paints first. The video (megabytes) only starts downloading once the page has finished
+  // loading, so it never competes with what the visitor is waiting to see, and not at all when paused.
+  const [pageLoaded, setPageLoaded] = useState(false)
+  useEffect(() => {
+    const ready = () => setPageLoaded(true)
+    if (document.readyState === 'complete') {
+      const id = window.setTimeout(ready, 200)
+      return () => window.clearTimeout(id)
+    }
+    window.addEventListener('load', ready, { once: true })
+    return () => window.removeEventListener('load', ready)
+  }, [])
+  const showVideo = pageLoaded && !paused
+  // the video stays invisible until it is really playing, so the poster is the first (and largest) thing painted
+  const [videoPlaying, setVideoPlaying] = useState(false)
   const { data: session } = useSession()
   const isAdmin = session?.user?.role && ['ADMIN', 'CONDUCTOR', 'SUPER_USER'].includes(session.user.role)
 
@@ -17,36 +36,49 @@ export function HomeHero({ content }: { content?: unknown }) {
   const heading = t('hero_heading')
 
   return (
-    <motion.section
+    // visible in the page's HTML: fading the whole hero in from nothing hid it until the scripts had run
+    <section
       aria-label={t('hero_section_label')}
-      initial={sectionVariants(shouldReduceMotion).initial}
-      animate={sectionVariants(shouldReduceMotion).animate}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.35, ease: 'easeIn' }}
       className={`relative w-full min-h-200 h-dvh max-h-1000 overflow-hidden ${
         isAdmin ? '-mt-16 sm:mt-[-79.5px]' : '-mt-23.5 sm:-mt-28'
       }`}
     >
-      {/* Background video */}
-      {shouldReduceMotion ? (
-        // Reduced-motion: show the poster still instead of a moving video
-        <div
-          className="absolute inset-0 w-full h-full bg-center bg-cover"
-          style={{ backgroundImage: "url('/videos/hero-poster.jpg')" }}
-          aria-hidden="true"
-        />
-      ) : (
+      {/* Poster: always there, and for reduced-motion visitors it is all there is */}
+      <Image
+        src="/videos/hero-poster.webp"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        quality={60}
+        className="object-cover"
+      />
+
+      {/* Background video, faded in over the poster once it is playing. It stops 2px short of the poster
+          (under the bottom gradient, so nothing shows) so the poster stays the page's largest paint: a video
+          the same size would take that title from it the moment its first frame arrives. */}
+      {!shouldReduceMotion && (
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          key={showVideo ? 'playing' : 'poster'}
+          onPlaying={() => setVideoPlaying(true)}
+          className={`absolute inset-x-0 top-0 bottom-[2px] w-full object-cover transition-opacity duration-700 ${
+            videoPlaying ? 'opacity-100' : 'opacity-0'
+          }`}
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          poster="/videos/hero-poster.jpg"
           aria-hidden="true"
         >
-          <source src="/videos/hero.webm" type="video/webm" />
-          <source src="/videos/hero-web.mp4" type="video/mp4" />
+          {showVideo && (
+            <>
+              <source src="/videos/hero.webm" type="video/webm" />
+              <source src="/videos/hero-web.mp4" type="video/mp4" />
+            </>
+          )}
         </video>
       )}
 
@@ -161,6 +193,6 @@ export function HomeHero({ content }: { content?: unknown }) {
           />
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   )
 }

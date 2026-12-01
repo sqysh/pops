@@ -311,6 +311,13 @@ export const pageContent = {
       section: 'Screen Reader Text'
     },
     {
+      id: 'footer_new_tab_note',
+      type: 'text',
+      label: 'Note read after the website credit link, which opens in a new tab',
+      value: '(opens in new tab)',
+      section: 'Screen Reader Text'
+    },
+    {
       id: 'footer_built_by_link_label',
       type: 'text',
       label: 'Website credit link label for screen readers',
