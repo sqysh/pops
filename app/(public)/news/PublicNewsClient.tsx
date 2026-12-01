@@ -1,17 +1,16 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useRouter } from 'next/navigation'
 import { Calendar, ArrowRight } from 'lucide-react'
 import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
 import { itemVariants } from '@/app/lib/constants/motion'
 import Link from 'next/link'
+import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/news'
 
 export default function PublicNewsClient({ news, content }: { news: News[]; content: unknown }) {
-  const router = useRouter()
   const { t } = pageCopy(content, pageContent)
 
   if (!news.length) {
@@ -55,47 +54,56 @@ export default function PublicNewsClient({ news, content }: { news: News[]; cont
               whileInView="visible"
               viewport={{ once: true }}
               variants={itemVariants}
-              onClick={() => router.push(`/news/${article.id}`)}
-              className="group cursor-pointer"
             >
-              {/* Image */}
-              {article.imageUrl && (
-                <div className="relative aspect-video overflow-hidden mb-4 bg-white/5">
-                  <Picture
-                    src={article.imageUrl}
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    width={600}
-                    height={400}
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+              <Link
+                href={`/news/${article.id}`}
+                className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                {/* Image */}
+                {article.imageUrl && (
+                  <div className="relative aspect-video overflow-hidden mb-4 bg-white/5">
+                    <Picture
+                      src={article.imageUrl}
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      width={600}
+                      height={400}
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                  </div>
+                )}
+
+                {/* Content */}
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Calendar className="w-3 h-3 text-blaze-text" aria-hidden="true" />
+                    <time className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/60">
+                      {new Date(article.createdAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                      })}
+                    </time>
+                  </div>
+
+                  <h2 className="font-changa text-xl 430:text-2xl text-white group-hover:text-blaze-text transition-colors mb-2 leading-tight">
+                    {article.title}
+                  </h2>
+
+                  {article.excerpt && (
+                    <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-3">{article.excerpt}</p>
+                  )}
+
+                  <div className="flex items-center gap-2 text-blaze-text text-sm font-mono tracking-[0.15em] uppercase group-hover:gap-3 transition-all">
+                    <LinkBody
+                      iconAfter
+                      icon={<ArrowRight className="w-3 h-3" aria-hidden="true" />}
+                      spinnerClass="w-3 h-3"
+                      label={t('news_list_read_more')}
+                    />
+                  </div>
                 </div>
-              )}
-
-              {/* Content */}
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <Calendar className="w-3 h-3 text-blaze-text" aria-hidden="true" />
-                  <time className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/60">
-                    {new Date(article.createdAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
-                  </time>
-                </div>
-
-                <h2 className="font-changa text-xl 430:text-2xl text-white group-hover:text-blaze-text transition-colors mb-2 leading-tight">
-                  {article.title}
-                </h2>
-
-                {article.excerpt && <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-3">{article.excerpt}</p>}
-
-                <div className="flex items-center gap-2 text-blaze-text text-sm font-mono tracking-[0.15em] uppercase group-hover:gap-3 transition-all">
-                  {t('news_list_read_more')}
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </div>
-              </div>
+              </Link>
             </motion.article>
           ))}
         </div>

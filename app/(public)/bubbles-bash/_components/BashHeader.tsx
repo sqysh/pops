@@ -14,7 +14,7 @@ const STAFF_ROLES = ['ADMIN', 'CONDUCTOR', 'SUPER_USER']
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
-const NAV_LINK = `whitespace-nowrap rounded-sm font-changa text-base uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-light ${FOCUS}`
+const NAV_LINK = `whitespace-nowrap font-changa text-base uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-light ${FOCUS}`
 
 interface BashHeaderProps {
   content: unknown
@@ -33,7 +33,7 @@ export function BashHeader({ content, paused, onTogglePaused }: BashHeaderProps)
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-gold/20 bg-black/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-        <Link href="/" aria-label={t('bash_sr_home_link')} className={`shrink-0 rounded-sm ${FOCUS}`}>
+        <Link href="/" aria-label={t('bash_sr_home_link')} className={`shrink-0 ${FOCUS}`}>
           <Picture src="/images/logo-2.png" alt={t('bash_logo_alt')} className="h-10 w-auto sm:h-14" priority />
         </Link>
 
@@ -56,7 +56,7 @@ export function BashHeader({ content, paused, onTogglePaused }: BashHeaderProps)
               href={ticketUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${GOLD_BUTTON} rounded-full! whitespace-nowrap px-5 py-2 font-changa text-base uppercase tracking-widest`}
+              className={`${GOLD_BUTTON} whitespace-nowrap px-5 py-2 font-changa text-base uppercase tracking-widest`}
             >
               {t('bash_ticket_button')}
               <span className="sr-only"> {t('bash_sr_new_tab')}</span>
@@ -69,7 +69,7 @@ export function BashHeader({ content, paused, onTogglePaused }: BashHeaderProps)
             type="button"
             onClick={onTogglePaused}
             aria-pressed={paused}
-            className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-3 py-2 font-changa text-sm uppercase tracking-widest text-white/80 transition-colors hover:border-gold hover:text-gold-light ${FOCUS}`}
+            className={`inline-flex items-center gap-2 whitespace-nowrap border border-white/30 px-3 py-2 font-changa text-sm uppercase tracking-widest text-white/80 transition-colors hover:border-gold hover:text-gold-light ${FOCUS}`}
           >
             {paused ? (
               <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function BashHeader({ content, paused, onTogglePaused }: BashHeaderProps)
             <Link
               href="/admin/dashboard"
               aria-label={t('bash_staff_dashboard')}
-              className={`inline-flex items-center gap-2 rounded-full border border-gold/60 px-3 py-2 font-changa text-sm uppercase tracking-widest text-gold-light transition-colors hover:bg-gold/20 ${FOCUS}`}
+              className={`inline-flex items-center gap-2 border border-gold/60 px-3 py-2 font-changa text-sm uppercase tracking-widest text-gold-light transition-colors hover:bg-gold/20 ${FOCUS}`}
             >
               <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">{t('bash_staff_dashboard')}</span>

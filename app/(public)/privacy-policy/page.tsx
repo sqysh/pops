@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { getPage } from '@/app/lib/actions/page/getPage'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/privacy-policy'
+import { pageMetadata } from '@/app/lib/config/seo'
 
 /** Puts links where the wording has {name} markers, e.g. "contact us at {email}". */
 const withLinks = (text: string, links: Record<string, ReactNode>) =>
@@ -227,5 +228,11 @@ const PrivacyPolicy = async () => {
     </main>
   )
 }
+
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: 'How The Pops Orchestra collects, uses and protects your information.',
+  path: '/privacy-policy'
+})
 
 export default PrivacyPolicy

@@ -86,7 +86,7 @@ export function BashDetails({ content }: { content: unknown }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('bash_sr_map_link', { address })}
-                className="hover:text-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm underline underline-offset-2"
+                className="hover:text-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black underline underline-offset-2"
               >
                 {address}
               </a>

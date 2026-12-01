@@ -2,8 +2,25 @@ import NewsDetailsClient from '@/app/(public)/news/[id]/NewsDetailsClient'
 import prisma from '@/prisma/client'
 import { getPage } from '@/app/lib/actions/page/getPage'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { pageMetadata, summarize } from '@/app/lib/config/seo'
 
-export default async function NewsDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+type Props = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  const article = await prisma.news.findUnique({ where: { id } }).catch(() => null)
+  if (!article?.isPublished) return {}
+
+  return pageMetadata({
+    title: article.title,
+    description: summarize(article.excerpt || article.body || article.title),
+    path: `/news/${id}`,
+    image: article.imageUrl || undefined
+  })
+}
+
+export default async function NewsDetailsPage({ params }: Props) {
   const { id } = await params
   const [article, page] = await Promise.all([
     prisma.news

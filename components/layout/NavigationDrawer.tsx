@@ -1,16 +1,24 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { SiteSetting } from '@prisma/client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Heart, X } from 'lucide-react'
 
+import { LinkSpinner } from '@/components/common/LinkBody'
 import { getNavigationLinks } from '@/app/utils/navigation.utils'
 import Picture from '@/components/common/Picture'
 import { useAppStore } from '@/stores/useAppStore'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/navigation'
+
+/**
+ * Every link in the menu has to be on screen at once, so a row's height follows the
+ * height of the screen: short screens get tight rows, tall ones keep roomy rows.
+ */
+const ROW =
+  'flex items-center gap-2 py-[clamp(0.2rem,1.1dvh,0.7rem)] px-2 font-changa tracking-wide uppercase text-[clamp(0.8125rem,1.7dvh,0.9375rem)] leading-tight transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset'
 
 interface NavigationDrawerProps {
   campApplicationsSetting?: SiteSetting['value']
@@ -30,6 +38,11 @@ const NavigationDrawer = ({
   const closeDrawer = useAppStore((s) => s.closeNavigationDrawer)
 
   const overlayRef = useRef(null)
+
+  // the menu stays open while a page loads, so its spinner shows, and closes once the new page arrives
+  useEffect(() => {
+    closeDrawer()
+  }, [path, closeDrawer])
   const { t } = pageCopy(navContent, pageContent)
   const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
 
@@ -52,10 +65,10 @@ const NavigationDrawer = ({
         aria-label={t('nav_drawer_label')}
         className={`${
           navigationDrawerOpen ? 'translate-x-0' : 'translate-x-full'
-        } duration-500 ease-in-out no-scrollbar fixed top-0 right-0 z-100 h-full w-full sm:w-md bg-black border-l border-white/10 overflow-y-auto transition-transform flex flex-col`}
+        } duration-500 ease-in-out no-scrollbar fixed top-0 right-0 z-100 h-dvh w-full sm:w-md bg-black border-l border-white/10 overflow-y-auto transition-transform flex flex-col`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-6 pb-5 border-b border-white/10">
+        <div className="flex items-center justify-between px-5 py-[clamp(0.5rem,1.8dvh,1.5rem)] border-b border-white/10">
           <Link
             href="/"
             onClick={closeDrawer}
@@ -68,7 +81,7 @@ const NavigationDrawer = ({
               width={120}
               height={44}
               priority
-              className="w-28 h-auto"
+              className="w-[clamp(4rem,10dvh,6rem)] h-auto"
               sizes="120px"
             />
           </Link>
@@ -82,22 +95,24 @@ const NavigationDrawer = ({
         </div>
 
         {/* Content */}
-        <nav aria-label={t('nav_drawer_nav_label')} className="flex-1 px-4 py-6 flex flex-col gap-y-6">
+        <nav
+          aria-label={t('nav_drawer_nav_label')}
+          className="flex-1 px-4 py-[clamp(0.35rem,1.6dvh,1.5rem)] flex flex-col gap-y-[clamp(0.35rem,1.6dvh,1.5rem)]"
+        >
           {/* Top level links */}
-          <ul role="list" className="flex flex-col gap-y-px">
+          <ul role="list" className="grid grid-cols-2 gap-x-2">
             {navLinks
               .filter((link) => !link.links?.length)
               .map((link, i) => (
                 <li key={i}>
                   <Link
-                    onClick={closeDrawer}
+                    onClick={link.active ? closeDrawer : undefined}
                     href={link.linkKey}
-                    className={`flex items-center gap-3 py-3 px-3 font-changa tracking-widest uppercase text-base transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset ${
-                      link.isBubblesBash ? 'text-[#d4af37]' : link.active ? 'text-blaze-text' : 'text-white'
-                    }`}
+                    className={`${ROW} ${link.isBubblesBash ? 'text-[#d4af37]' : link.active ? 'text-blaze-text' : 'text-white'}`}
                   >
                     {link.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                     {link.textKey}
+                    <LinkSpinner className="ml-auto w-4 h-4 text-white/70" />
                   </Link>
                 </li>
               ))}
@@ -106,33 +121,26 @@ const NavigationDrawer = ({
           <div className="w-full h-px bg-white/10" aria-hidden="true" />
 
           {/* Links with children */}
-          <div className="flex flex-col gap-y-6">
+          <div className="columns-2 gap-x-2">
             {navLinks
               .filter((link) => link.links?.length)
               .map((link, i) => (
-                <div key={i}>
-                  <div className="flex items-center gap-2 mb-3 px-3">
+                <div key={i} className="break-inside-avoid pb-[clamp(0.35rem,1.6dvh,1.25rem)]">
+                  <div className="flex items-center gap-2 mb-[clamp(0.1rem,0.6dvh,0.5rem)] px-2">
                     <div className="w-3 h-px bg-blaze shrink-0" aria-hidden="true" />
-                    <p
-                      className={`text-sm font-mono tracking-[0.2em] uppercase ${
-                        link.active ? 'text-blaze-text' : 'text-white/50'
-                      }`}
-                    >
-                      {link.textKey}
-                    </p>
+                    <p className="text-sm font-mono tracking-[0.2em] uppercase text-white/50">{link.textKey}</p>
                   </div>
-                  <ul role="list" className="flex flex-col gap-y-px">
+                  <ul role="list" className="flex flex-col">
                     {link.links?.map((obj, j) => (
                       <li key={j}>
                         <Link
-                          onClick={closeDrawer}
+                          onClick={obj.active ? closeDrawer : undefined}
                           href={obj.linkKey}
-                          className={`flex items-center gap-3 py-3 px-3 font-changa tracking-widest uppercase text-base transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset ${
-                            obj.active ? 'text-blaze-text' : 'text-white/80'
-                          }`}
+                          className={`${ROW} ${obj.active ? 'text-blaze-text' : 'text-white/80'}`}
                         >
                           {obj.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                           {obj.textKey}
+                          <LinkSpinner className="ml-auto w-4 h-4 text-white/70" />
                         </Link>
                       </li>
                     ))}
@@ -143,18 +151,18 @@ const NavigationDrawer = ({
         </nav>
 
         {/* Footer */}
-        <div className="sticky bottom-0 px-4 py-5 border-t border-white/10 bg-black flex flex-col gap-3">
+        <div className="sticky bottom-0 px-4 py-[clamp(0.5rem,1.8dvh,1.25rem)] border-t border-white/10 bg-black flex flex-col gap-[clamp(0.25rem,1dvh,0.75rem)]">
           <Link
             href="/donate"
             rel="noopener noreferrer"
             onClick={closeDrawer}
             aria-label={t('nav_drawer_donate_label')}
-            className="group flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white/70 hover:text-white font-changa uppercase tracking-widest text-sm py-3.5 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="group flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white/70 hover:text-white font-changa uppercase tracking-widest text-sm py-[clamp(0.5rem,1.6dvh,0.875rem)] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             <span>{t('nav_drawer_donate_button')}</span>
             <Heart className="w-3.5 h-3.5 shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true" />
           </Link>
-          <p className="text-white/80 text-sm font-mono uppercase tracking-[0.2em] text-center pt-1">
+          <p className="text-white/80 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-center [@media(max-height:760px)]:hidden">
             {t('nav_drawer_org_name')}
           </p>
         </div>

@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import TeamMemberCard from './TeamMemberCard'
 import type { TeamMember } from '@prisma/client'
 import CompactPageHero from '../../(public)/_components/CompactPageHero'
@@ -15,14 +14,9 @@ interface Props {
 }
 
 export default function TeamMemberGrid({ content, teamMembers, headingId, role }: Props) {
-  const router = useRouter()
   const { defs, prefix } = TEAM_PAGES[role]
   const { t } = pageCopy(content, defs)
   const heading = t(`${prefix}_hero_heading`)
-
-  const handleCardClick = (teamMember: TeamMember) => {
-    router.push(`/${role}/${teamMember.id}`)
-  }
 
   return (
     <>
@@ -43,7 +37,7 @@ export default function TeamMemberGrid({ content, teamMembers, headingId, role }
           >
             {teamMembers.map((teamMember, index) => (
               <li key={teamMember.id}>
-                <TeamMemberCard teamMember={teamMember} index={index} onClick={() => handleCardClick(teamMember)} />
+                <TeamMemberCard teamMember={teamMember} index={index} href={`/${role}/${teamMember.id}`} />
               </li>
             ))}
           </ul>

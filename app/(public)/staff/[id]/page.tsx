@@ -2,8 +2,26 @@ import TeamMemberClient from '@/app/(public)/_components/TeamMemberClient'
 import { getPage } from '@/app/lib/actions/page/getPage'
 import prisma from '@/prisma/client'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { pageMetadata, summarize } from '@/app/lib/config/seo'
 
-export default async function StaffPage({ params }: { params: Promise<{ id: string }> }) {
+type Props = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
+  const member = await prisma.teamMember.findUnique({ where: { id } }).catch(() => null)
+  if (!member) return {}
+
+  const name = `${member.firstName} ${member.lastName}`
+  return pageMetadata({
+    title: `${name}, ${member.position}`,
+    description: summarize(member.bio || `${name}, ${member.position} at The Pops Orchestra of Bradenton and Sarasota.`),
+    path: `/staff/${id}`,
+    image: member.imageUrl || undefined
+  })
+}
+
+export default async function StaffPage({ params }: Props) {
   const { id } = await params
   const [member, allMembers, page] = await Promise.all([
     prisma.teamMember.findUnique({ where: { id } }).catch(() => null),

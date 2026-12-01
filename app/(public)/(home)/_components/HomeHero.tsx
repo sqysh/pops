@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { sectionVariants } from '@/app/lib/constants/motion'
 import { useSession } from 'next-auth/react'
 import Picture from '@/components/common/Picture'
+import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
 
@@ -129,8 +130,17 @@ export function HomeHero({ content }: { content?: unknown }) {
                   padding: 'clamp(0.625rem, 1.5vw, 1rem) clamp(1.25rem, 3vw, 2rem)'
                 }}
               >
-                <span>{t('hero_btnText')}</span>
-                <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                <LinkBody
+                  iconAfter
+                  icon={
+                    <ArrowRightIcon
+                      className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform"
+                      aria-hidden="true"
+                    />
+                  }
+                  spinnerClass="w-4 h-4 shrink-0"
+                  label={<span>{t('hero_btnText')}</span>}
+                />
               </Link>
             </motion.div>
           </motion.div>

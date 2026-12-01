@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Crawl-delay: 10
-
-Host: https://www.thepopsorchestra.org
-Sitemap: https://www.thepopsorchestra.org/sitemap.xml

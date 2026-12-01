@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Info, Search, X } from 'lucide-react'
 import { AnimatePresence } from 'framer-motion'
 import { SortIcon } from '@/app/lib/utils/common.utils'
+import { LinkSpinner } from '@/components/common/LinkBody'
 
 type SortDir = 'asc' | 'desc'
 
@@ -196,6 +197,7 @@ export function TableShell({
                   className="flex items-baseline gap-1.5 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze rounded-sm"
                 >
                   {body}
+                  <LinkSpinner className="w-3 h-3 text-neutral-400 self-center" />
                 </Link>
               ) : (
                 <div key={pillLabel} className="flex items-baseline gap-1.5">

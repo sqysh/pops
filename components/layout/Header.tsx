@@ -12,6 +12,7 @@ import { pageContent } from '@/app/lib/constants/page-content/navigation'
 import { useHeaderAtTop } from '@/app/lib/hooks/useHeaderAtTop'
 import LogoSVG from './LogoSVG'
 import { useAppStore } from '@/stores/useAppStore'
+import { LinkSpinner } from '@/components/common/LinkBody'
 
 const NAV_LINK =
   'relative group font-changa text-sm uppercase tracking-[0.2em] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm'
@@ -71,6 +72,7 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
           className={`${FLANK} mt-3.5 origin-right ${link.active ? 'scale-x-60' : 'scale-x-0'} group-hover:scale-x-60`}
         />
         {link.textKey}
+        <LinkSpinner className="w-3.5 h-3.5 text-white/80" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
       </Link>
 
       {isOpen && (
@@ -82,16 +84,18 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
             <Link
               key={sublink.linkKey}
               href={sublink.linkKey}
-              onClick={close}
+              // stay open while the page loads so the spinner shows; the menu closes when the new page arrives
+              onClick={sublink.active || sublink.isExternal ? close : undefined}
               target={sublink.isExternal ? '_blank' : undefined}
               rel={sublink.isExternal ? 'noopener noreferrer' : undefined}
               aria-label={sublink.isExternal ? t('nav_external_link_label', { label: sublink.textKey }) : undefined}
               aria-current={sublink.active ? 'page' : undefined}
               className={`${
                 sublink.active ? 'text-blaze-text' : 'text-white/70 hover:text-white'
-              } font-changa text-sm uppercase tracking-[0.2em] px-6 py-4 border-b border-white/10 last:border-b-0 hover:bg-white/5 transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset`}
+              } relative font-changa text-sm uppercase tracking-[0.2em] px-6 py-4 border-b border-white/10 last:border-b-0 hover:bg-white/5 transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset`}
             >
               {sublink.textKey}
+              <LinkSpinner className="w-3.5 h-3.5 text-white/80" floatClass="absolute right-2 top-1/2 -translate-y-1/2" />
             </Link>
           ))}
         </div>
@@ -111,6 +115,12 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
   const path = usePathname()
   const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
   const [openTextKey, setOpenTextKey] = useState('')
+  // a menu left open while its page loaded closes once the new page arrives
+  const [shownPath, setShownPath] = useState(path)
+  if (shownPath !== path) {
+    setShownPath(path)
+    setOpenTextKey('')
+  }
   const { headerRef } = useHeaderAtTop()
   const open = useAppStore((s) => s.openNavigationDrawer)
   const { t } = pageCopy(navContent, pageContent)

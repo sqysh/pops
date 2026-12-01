@@ -36,9 +36,9 @@ export async function getHomePageData() {
     bubblesBashContent,
     pageData: pageData?.content,
     sponsors: sponsorsData?.data,
-    testimonials: testimonialsData.data,
+    testimonials: testimonialsData?.data ?? [],
     events,
     news,
-    concertsPageLive: concertsPageLive.value
+    concertsPageLive: concertsPageLive?.value ?? false
   }
 }

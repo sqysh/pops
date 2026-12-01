@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { containerVariants, itemVariants } from './lib/constants/motion'
 import { pageCopy } from './lib/page-content/copy'
 import { pageContent } from './lib/constants/page-content/not-found'
+import { LinkBody } from '@/components/common/LinkBody'
 
 export default function NotFoundClient({ content }: { content: unknown }) {
   const { t } = pageCopy(content, pageContent)
@@ -52,8 +53,11 @@ export default function NotFoundClient({ content }: { content: unknown }) {
               href="/"
               className="group inline-flex items-center justify-center gap-2 bg-blaze hover:bg-blazehover text-white px-8 py-4 font-changa text-sm uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black w-full 430:w-auto"
             >
-              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{t('nf_home_button')}</span>
+              <LinkBody
+                icon={<Home className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                spinnerClass="w-4 h-4 shrink-0"
+                label={<span>{t('nf_home_button')}</span>}
+              />
               <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
 
@@ -61,8 +65,11 @@ export default function NotFoundClient({ content }: { content: unknown }) {
               href="/concerts"
               className="inline-flex items-center justify-center gap-2 bg-transparent border border-white/20 hover:border-blaze/50 hover:bg-blaze/5 text-white/70 hover:text-white px-8 py-4 font-changa text-sm uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black w-full 430:w-auto"
             >
-              <Music className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{t('nf_concerts_button')}</span>
+              <LinkBody
+                icon={<Music className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                spinnerClass="w-4 h-4 shrink-0"
+                label={<span>{t('nf_concerts_button')}</span>}
+              />
             </Link>
           </motion.div>
 

@@ -12,9 +12,15 @@ import { pageCopy } from '@/app/lib/page-content/copy'
 import { publicUrlProblem } from '@/app/lib/page-content/url'
 import { pageContent } from '@/app/lib/constants/page-content/concerts'
 
-type Props = { events: CueBoxEvent[]; instances: any[]; concertsPageLive: SiteSetting['value']; content: unknown }
+type Props = {
+  events: CueBoxEvent[]
+  instances: any[]
+  loadFailed: boolean
+  concertsPageLive: SiteSetting['value']
+  content: unknown
+}
 
-export default function ConcertsClient({ events, instances, concertsPageLive, content }: Props) {
+export default function ConcertsClient({ events, instances, loadFailed, concertsPageLive, content }: Props) {
   const { t, list } = pageCopy(content, pageContent)
   const searchParams = useSearchParams()
   const concertName = searchParams.get('ref')
@@ -116,6 +122,11 @@ export default function ConcertsClient({ events, instances, concertsPageLive, co
               }}
             />
           ))}
+        </div>
+      ) : loadFailed ? (
+        <div role="status" className="flex flex-col items-center justify-center py-32 gap-4 text-center px-6">
+          <p className="font-changa text-2xl text-white">{t('concerts_error_heading')}</p>
+          <p className="font-lato text-base text-white/70 max-w-md">{t('concerts_error_message', { phone })}</p>
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center py-40 gap-4 text-center px-6">

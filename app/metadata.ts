@@ -1,7 +1,8 @@
 import { Metadata } from 'next'
+import { OG_IMAGE, SITE_NAME, SITE_URL } from './lib/config/seo'
 
 export const siteMetadata: Metadata = {
-  metadataBase: new URL('https://thepopsorchestra.org'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'The Pops Orchestra of Sarasota and Bradenton - Live Classical & Popular Music',
     template: '%s | The Pops Orchestra'
@@ -101,11 +102,11 @@ export const siteMetadata: Metadata = {
     title: 'The Pops Orchestra of Sarasota and Bradenton - Live Symphony Concerts',
     description:
       'Award-winning symphony orchestra bringing classical and popular music to Sarasota and Bradenton, Florida. Affordable tickets, family-friendly performances, and world-class musicians. Experience live orchestral music in your community.',
-    url: 'https://thepopsorchestra.org',
-    siteName: 'The Pops Orchestra of Sarasota and Bradenton',
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: 'https://firebasestorage.googleapis.com/v0/b/the-pops-orchestra.firebasestorage.app/o/images%2Frich-preview.png?alt=media&token=9d743b9c-1d75-4290-a057-35f1b45e9e52',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: 'The Pops Orchestra of Sarasota and Bradenton - Professional Symphony Orchestra in Florida'
@@ -119,9 +120,7 @@ export const siteMetadata: Metadata = {
     title: 'The Pops Orchestra - Sarasota & Bradenton Symphony',
     description:
       'Experience live classical and pops music in Sarasota and Bradenton. Affordable tickets, family-friendly concerts, professional musicians.',
-    images: [
-      'https://firebasestorage.googleapis.com/v0/b/the-pops-orchestra.firebasestorage.app/o/images%2Frich-preview.png?alt=media&token=9d743b9c-1d75-4290-a057-35f1b45e9e52'
-    ]
+    images: [OG_IMAGE]
   },
   robots: {
     index: true,
@@ -138,9 +137,6 @@ export const siteMetadata: Metadata = {
     title: 'The Pops Orchestra',
     statusBarStyle: 'default',
     capable: true
-  },
-  alternates: {
-    canonical: 'https://thepopsorchestra.org'
   },
   verification: {
     // Add these when you verify

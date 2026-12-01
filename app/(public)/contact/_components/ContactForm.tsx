@@ -9,6 +9,7 @@ import { pageContent } from '@/app/lib/constants/page-content/contact'
 import { createQuestion } from '@/app/lib/actions/question/createQuestion'
 import { CharCount, FormError, FormField, FormInput, FormTextarea, FormWordsProvider } from '@/app/(public)/_components/FormField'
 import { EMPTY_QUESTION, QuestionFormInput, QuestionFormValues, questionSchema } from '@/app/lib/schemas/question.schema'
+import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
 
 const MAX_MESSAGE = 500
 
@@ -91,6 +92,7 @@ export function ContactForm({ btnClassName, content }: { btnClassName?: string; 
         aria-label={t('contact_sr_form_label')}
         className="grid grid-cols-12 gap-y-8 990:gap-8 w-full max-w-3xl"
       >
+        <HoneypotField registration={register('website')} />
         <div className="col-span-12 990:col-span-6">
           <FormField label={t('contact_name_label')} required error={msg(errors.name?.message)}>
             <FormInput {...register('name')} placeholder={t('contact_name_placeholder')} autoComplete="name" />

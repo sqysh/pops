@@ -1,9 +1,10 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import Link, { useLinkStatus } from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { TeamMember } from '@prisma/client'
 import Picture from '@/components/common/Picture'
+import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { TEAM_PAGES, type TeamRole } from './TeamMemberPages'
 
@@ -15,16 +16,28 @@ interface Props {
   content?: unknown
 }
 
+/** A dot in the page dots: pulses while its page loads. */
+function PageDot({ current }: { current: boolean }) {
+  const { pending } = useLinkStatus()
+  return (
+    <span
+      aria-hidden="true"
+      className={`block w-1.5 h-1.5 transition-all ${
+        pending ? 'bg-blaze animate-pulse scale-150' : current ? 'bg-blaze' : 'bg-white/10 group-hover:bg-white/20'
+      }`}
+    />
+  )
+}
+
 export default function TeamMemberClient({ member, allMembers, currentIndex, role, content }: Props) {
-  const router = useRouter()
   const { defs, prefix } = TEAM_PAGES[role]
   const { t } = pageCopy(content, defs)
 
   const hasPrev = currentIndex > 0
   const hasNext = currentIndex < allMembers.length - 1
 
-  const goToPrev = () => hasPrev && router.push(`/${role}/${allMembers[currentIndex - 1].id}`)
-  const goToNext = () => hasNext && router.push(`/${role}/${allMembers[currentIndex + 1].id}`)
+  const prevHref = hasPrev ? `/${role}/${allMembers[currentIndex - 1].id}` : null
+  const nextHref = hasNext ? `/${role}/${allMembers[currentIndex + 1].id}` : null
 
   const bioItems = member.bio?.split('|').filter(Boolean) ?? []
   const fullName = `${member.firstName} ${member.lastName}`
@@ -47,27 +60,37 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
       {/* Header */}
       <header className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-sm">
         <div className="flex items-center justify-between px-4 py-3 max-w-6xl mx-auto">
-          <button
-            onClick={goToPrev}
-            disabled={!hasPrev}
-            className={`p-1.5 transition-colors ${hasPrev ? 'text-white/60 hover:text-blaze-text' : 'text-white/10 cursor-not-allowed'}`}
-            aria-label={t(`${prefix}_sr_previous`)}
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+          {prevHref ? (
+            <Link
+              href={prevHref}
+              className="p-1.5 text-white/60 hover:text-blaze-text transition-colors"
+              aria-label={t(`${prefix}_sr_previous`)}
+            >
+              <LinkBody icon={<ChevronLeft className="w-4 h-4" />} spinnerClass="w-4 h-4" label={null} />
+            </Link>
+          ) : (
+            <button disabled className="p-1.5 text-white/10 cursor-not-allowed" aria-label={t(`${prefix}_sr_previous`)}>
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+          )}
 
           <div className="text-white/50 text-[11px] font-mono tracking-widest">
             {currentIndex + 1} / {allMembers.length}
           </div>
 
-          <button
-            onClick={goToNext}
-            disabled={!hasNext}
-            className={`p-1.5 transition-colors ${hasNext ? 'text-white/60 hover:text-blaze-text' : 'text-white/10 cursor-not-allowed'}`}
-            aria-label={t(`${prefix}_sr_next`)}
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          {nextHref ? (
+            <Link
+              href={nextHref}
+              className="p-1.5 text-white/60 hover:text-blaze-text transition-colors"
+              aria-label={t(`${prefix}_sr_next`)}
+            >
+              <LinkBody icon={<ChevronRight className="w-4 h-4" />} spinnerClass="w-4 h-4" label={null} />
+            </Link>
+          ) : (
+            <button disabled className="p-1.5 text-white/10 cursor-not-allowed" aria-label={t(`${prefix}_sr_next`)}>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </header>
 
@@ -104,12 +127,12 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
 
             {/* Back button */}
             <div className="pt-6 border-t border-white/5 mt-auto">
-              <button
-                onClick={() => router.push(`/${role}`)}
-                className="text-[11px] font-mono tracking-[0.2em] uppercase text-white/60 hover:text-white transition-colors"
+              <Link
+                href={`/${role}`}
+                className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.2em] uppercase text-white/60 hover:text-white transition-colors"
               >
-                {t(`${prefix}_member_back_label`)}
-              </button>
+                <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3" label={t(`${prefix}_member_back_label`)} />
+              </Link>
             </div>
           </div>
         </div>
@@ -120,12 +143,14 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
         <ul className="flex items-center gap-1.5 bg-black/80 backdrop-blur-sm px-3 py-2 border border-white/5">
           {allMembers.map((m, i) => (
             <li key={m.id}>
-              <button
-                onClick={() => router.push(`/${role}/${m.id}`)}
+              <Link
+                href={`/${role}/${m.id}`}
                 aria-label={t(`${prefix}_sr_go_to`, { name: `${m.firstName} ${m.lastName}` })}
                 aria-current={i === currentIndex ? 'true' : undefined}
-                className={`w-1.5 h-1.5 transition-all ${i === currentIndex ? 'bg-blaze' : 'bg-white/10 hover:bg-white/20'}`}
-              />
+                className="group block p-0.5"
+              >
+                <PageDot current={i === currentIndex} />
+              </Link>
             </li>
           ))}
         </ul>

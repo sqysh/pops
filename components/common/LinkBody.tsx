@@ -35,10 +35,21 @@ export function LinkBody({
  * with a trailing value. Renders nothing until the navigation is pending, so
  * drop it wherever the spinner should appear.
  */
-export function LinkSpinner({ className = 'w-3.5 h-3.5 text-neutral-400' }: { className?: string }) {
+export function LinkSpinner({
+  className = 'w-3.5 h-3.5 text-neutral-400',
+  floatClass
+}: {
+  className?: string
+  /**
+   * Positions the spinner over the link (the link needs `relative`) instead of in the flow,
+   * so a text-only link does not change size while it loads, e.g. 'absolute -right-5 top-1/2 -translate-y-1/2'.
+   */
+  floatClass?: string
+}) {
   const { pending } = useLinkStatus()
 
   if (!pending) return null
 
-  return <Loader2 className={`${className} animate-spin shrink-0`} aria-hidden="true" />
+  const spinner = <Loader2 className={`${className} animate-spin shrink-0`} aria-hidden="true" />
+  return floatClass ? <span className={floatClass}>{spinner}</span> : spinner
 }

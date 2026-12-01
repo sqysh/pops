@@ -45,7 +45,7 @@ export function BashSupport({ content }: { content: unknown }) {
         <p className="text-xl md:text-2xl font-semibold text-white mb-6">{t('bash_support_subheading')}</p>
         <div
           aria-hidden="true"
-          className="w-24 h-1 mx-auto rounded-full mb-10 bg-[linear-gradient(to_right,#d4af37,#f4d03f,#d4af37)] shadow-[0_0_10px_rgba(212,175,55,0.5)]"
+          className="w-24 h-1 mx-auto mb-10 bg-[linear-gradient(to_right,#d4af37,#f4d03f,#d4af37)] shadow-[0_0_10px_rgba(212,175,55,0.5)]"
         />
         <div className="space-y-4 text-gray-300 leading-relaxed text-base md:text-lg">
           {list('bash_support_intro').map((paragraph, i) => (
@@ -59,13 +59,13 @@ export function BashSupport({ content }: { content: unknown }) {
         {levels.map((level) => (
           <li
             key={level.key}
-            className="flex flex-col rounded-2xl border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_rgba(212,175,55,0.15)]"
+            className="flex flex-col border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_rgba(212,175,55,0.15)]"
           >
             <h4 className="font-changa text-2xl font-bold text-white">{level.name}</h4>
             <p className="mt-2 text-4xl font-bold text-gold-light">{level.price}</p>
             {level.availability && <p className="mt-3 text-sm uppercase tracking-widest text-gray-300">{level.availability}</p>}
             {level.credit && (
-              <p className="mt-4 self-center rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
+              <p className="mt-4 self-center border border-gold/60 bg-gold/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
                 {level.credit}
               </p>
             )}
@@ -92,12 +92,12 @@ export function BashSupport({ content }: { content: unknown }) {
         {underwriters.map((item) => (
           <li
             key={item.key}
-            className="flex flex-col rounded-2xl border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_rgba(212,175,55,0.15)]"
+            className="flex flex-col border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_rgba(212,175,55,0.15)]"
           >
             <h4 className="font-changa text-xl font-bold text-white">{item.name}</h4>
             <p className="mt-2 text-3xl font-bold text-gold-light">{item.price}</p>
             {item.credit && (
-              <p className="mt-4 self-center rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
+              <p className="mt-4 self-center border border-gold/60 bg-gold/10 px-4 py-1.5 text-sm font-semibold text-gold-light">
                 {item.credit}
               </p>
             )}

@@ -731,6 +731,13 @@ export const pageContent = {
       section: 'Form Messages'
     },
     {
+      id: 'camp_error_too_many',
+      type: 'text',
+      label: 'Message when too many applications have been sent to the site in the last hour',
+      value: 'We are receiving a lot of applications right now. Please try again in a little while, or call us.',
+      section: 'Form Messages'
+    },
+    {
       id: 'camp_error_save_failed',
       type: 'text',
       label: 'Message when the application could not be saved',

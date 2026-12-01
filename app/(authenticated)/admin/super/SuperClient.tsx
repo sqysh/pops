@@ -1,5 +1,6 @@
 'use client'
 
+import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, RefreshCw, AlertCircle, FileText, CheckCircle, AlertTriangle } from 'lucide-react'
@@ -7,6 +8,7 @@ import type { CustomRequest } from '@prisma/client'
 import { formatDate } from '@/app/utils/date.functions'
 import { LogoutButton } from '@/components/common/LogoutButton'
 import { Section } from '@/components/common/Section'
+import { LinkBody } from '@/components/common/LinkBody'
 
 interface Props {
   customRequests: Pick<
@@ -19,9 +21,10 @@ interface Props {
 export default function SuperClient({ dbHealth }: Props) {
   const router = useRouter()
 
-  const handleRefresh = () => {
-    router.refresh()
-  }
+  const [refreshing, startRefresh] = useTransition()
+
+  // stays "refreshing" until the new data has arrived
+  const handleRefresh = () => startRefresh(() => router.refresh())
 
   return (
     <div className="min-h-screen bg-bg-dark text-text-dark">
@@ -33,7 +36,7 @@ export default function SuperClient({ dbHealth }: Props) {
             className="text-muted-dark hover:text-text-dark transition-colors"
             aria-label="Back to dashboard"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <LinkBody icon={<ArrowLeft className="w-3.5 h-3.5" />} spinnerClass="w-3.5 h-3.5" label={null} />
           </Link>
           <div className="w-px h-4 bg-border-dark" />
           <AlertCircle className="w-3.5 h-3.5 text-primary-dark" />
@@ -45,16 +48,16 @@ export default function SuperClient({ dbHealth }: Props) {
             href="/admin/super/logs"
             className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors border border-border-dark hover:border-primary-dark"
           >
-            <FileText className="w-3 h-3" />
-            View Logs
+            <LinkBody icon={<FileText className="w-3 h-3" />} spinnerClass="w-3 h-3" label="View Logs" />
           </Link>
           <div className="w-px h-4 bg-border-dark" />
           <button
             onClick={handleRefresh}
-            className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors"
+            disabled={refreshing}
+            className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors disabled:opacity-60 disabled:cursor-wait"
           >
-            <RefreshCw className="w-3 h-3" />
-            Refresh
+            <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+            {refreshing ? 'Refreshing' : 'Refresh'}
           </button>
           <div className="w-px h-4 bg-border-dark" />
           <LogoutButton />

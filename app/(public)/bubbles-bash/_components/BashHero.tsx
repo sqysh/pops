@@ -81,7 +81,7 @@ export function BashHero({ content, paused }: { content: unknown; paused: boolea
         <button
           type="button"
           aria-label={t('bash_sr_scroll_button')}
-          className="animate-bash-fade-in motion-reduce:animate-none absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 cursor-pointer z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-md"
+          className="animate-bash-fade-in motion-reduce:animate-none absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 cursor-pointer z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
         >
           <p

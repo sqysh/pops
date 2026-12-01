@@ -170,6 +170,20 @@ export const pageContent = {
       section: 'No Concerts'
     },
     {
+      id: 'concerts_error_heading',
+      type: 'text',
+      label: 'Heading when the ticketing system cannot be reached',
+      value: "We can't load the concerts right now",
+      section: 'No Concerts'
+    },
+    {
+      id: 'concerts_error_message',
+      type: 'text',
+      label: 'Message when the ticketing system cannot be reached ({phone} is the bottom strip phone number)',
+      value: 'Please try again in a few minutes, or call our box office at {phone} and we will be happy to help.',
+      section: 'No Concerts'
+    },
+    {
       id: 'concerts_footer_label',
       type: 'text',
       label: 'Bottom strip season line',

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import { pageMetadata } from '@/app/lib/config/seo'
 import { listCueBoxEvents } from '@/app/lib/actions/cuebox/listCueBoxEvents'
 import { listCueBoxEventInstances } from '@/app/lib/actions/cuebox/listCueBoxEventInstances'
 import { getSubscriptions } from '@/app/lib/actions/subscription'
@@ -9,10 +9,11 @@ import { PageField } from '@/app/types/page.types'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: 'Sundays@Neel | The Pops Orchestra',
-  description: 'Sunday afternoon performances at Neel Performing Arts Center.'
-}
+export const metadata = pageMetadata({
+  title: 'Sundays@Neel',
+  description: 'Sunday afternoon performances at Neel Performing Arts Center.',
+  path: '/sundays-at-neel'
+})
 
 /** CueBox caps the range at two years. Anchor it to now so it doesn't go stale. */
 function seasonRange() {
@@ -25,8 +26,8 @@ function seasonRange() {
 
 export default async function SundaysAtNeelPage() {
   const [events, instances, subs, page] = await Promise.all([
-    listCueBoxEvents().catch(() => ({ success: false as const, data: [] })),
-    listCueBoxEventInstances(seasonRange()).catch(() => ({ success: false as const, data: [] })),
+    listCueBoxEvents({ cacheSeconds: 60 }).catch(() => ({ success: false as const, data: [] })),
+    listCueBoxEventInstances({ ...seasonRange(), cacheSeconds: 60 }).catch(() => ({ success: false as const, data: [] })),
     getSubscriptions().catch(() => ({ success: false as const, data: [] })),
     prisma.page.findUnique({ where: { slug: 'sundays-at-neel' } }).catch(() => null)
   ])

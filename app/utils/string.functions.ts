@@ -13,7 +13,6 @@ export const toggleHeaderFooter = (pathname: string) => {
     '/staff',
     '/contact',
     '/education',
-    '/support',
     '/advertise-with-us',
     '/subscribe',
     '/camp-application',

@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { getPage } from '@/app/lib/actions/page/getPage'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/accessibility'
+import { pageMetadata } from '@/app/lib/config/seo'
 
 /** Puts elements where the wording has {name} markers, e.g. "pressing the {key} key". */
 const withParts = (text: string, parts: Record<string, ReactNode>) =>
@@ -103,5 +104,11 @@ const Accessibility = async () => {
     </>
   )
 }
+
+export const metadata = pageMetadata({
+  title: 'Accessibility',
+  description: 'Our commitment to making our website and our concerts accessible to everyone.',
+  path: '/accessibility'
+})
 
 export default Accessibility

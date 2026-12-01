@@ -1,10 +1,10 @@
 {
   "name": "popsorch",
-  "version": "3.21.0",
+  "version": "3.22.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/guard-dev-db.js && next dev",
     "build": "npm run generate && next build",
     "start": "next start",
     "lint": "eslint",

@@ -6,11 +6,14 @@ import prisma from '@/prisma/client'
 import { createLog } from '../../../utils/logHelper'
 import { campApplicationTemplate } from '../../email-templates/camp-application'
 import { resend } from '../../resend'
+import { isBotSubmission } from '@/app/lib/utils/spam-guard'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { ActionResult } from '@/app/action.types'
 import { CampApplicationFormInput, campApplicationSchema } from '../../schemas/camp-application.schema'
 
-const MIN_FILL_MS = 2000
+// applications arrive a few a day in season, so a burst is a bot
+const WINDOW_MS = 60 * 60 * 1000
+const MAX_IN_TOTAL = 40
 
 const orNull = (value?: string) => value?.trim() || null
 
@@ -28,8 +31,15 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
 
   const application = parsed.data
 
-  if (Date.now() - application.renderedAt < MIN_FILL_MS) {
+  if (isBotSubmission(application)) {
     return { success: true, data: null }
+  }
+
+  const recent = await prisma.campApplication
+    .count({ where: { createdAt: { gte: new Date(Date.now() - WINDOW_MS) } } })
+    .catch(() => 0)
+  if (recent >= MAX_IN_TOTAL) {
+    return { success: false, error: 'camp_error_too_many', data: null }
   }
 
   const context = await getRequestContext()

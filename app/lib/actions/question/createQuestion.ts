@@ -5,13 +5,17 @@ import { revalidateTag } from 'next/cache'
 import { resend } from '../../resend'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { detectSpam } from '@/app/utils/detectSpam'
+import { isBotSubmission } from '@/app/lib/utils/spam-guard'
 import { ActionResult } from '@/app/action.types'
 import { QuestionFormInput, questionSchema } from '../../schemas/question.schema'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { contactSubmissionTemplate } from '../../email-templates/contact-submission'
 
-const MIN_FILL_MS = 2000
+// a flood of submissions fills the inbox and the database, and each one sends an email
+const WINDOW_MS = 60 * 60 * 1000
+const MAX_PER_EMAIL = 3
+const MAX_IN_TOTAL = 30
 
 /** Errors are page content ids (contact page, 'Form Messages'); the form shows them with msg(). */
 export async function createQuestion(data: QuestionFormInput): Promise<ActionResult<null>> {
@@ -26,12 +30,22 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
     }
   }
 
-  const { name, email, message, renderedAt } = parsed.data
+  const { name, email, message, website, renderedAt } = parsed.data
 
-  // a real person cannot read the page, type a question and submit inside two
-  // seconds, so report success without writing anything and let the bot leave
-  if (Date.now() - renderedAt < MIN_FILL_MS) {
+  // a filled hidden box, or a submission faster than anyone can read and type:
+  // report success without writing anything and let the bot leave
+  if (isBotSubmission({ website, renderedAt })) {
     return { success: true, data: null }
+  }
+
+  const since = new Date(Date.now() - WINDOW_MS)
+  const [fromThisEmail, inTotal] = await Promise.all([
+    prisma.question.count({ where: { email: { equals: email, mode: 'insensitive' }, createdAt: { gte: since } } }),
+    prisma.question.count({ where: { createdAt: { gte: since } } })
+  ]).catch(() => [0, 0])
+
+  if (fromThisEmail >= MAX_PER_EMAIL || inTotal >= MAX_IN_TOTAL) {
+    return { success: false, error: 'contact_error_too_many', data: null }
   }
 
   const context = await getRequestContext()

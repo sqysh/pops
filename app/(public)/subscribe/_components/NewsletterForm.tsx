@@ -10,6 +10,8 @@ import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/subscribe'
 import { subscribeToMailchimp } from '@/app/lib/actions/mailchimp/subscribe'
 import { FormError, FormField, FormInput, FormToggle, FormWordsProvider } from '@/app/(public)/_components/FormField'
+import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
+import { LinkBody } from '@/components/common/LinkBody'
 import {
   EMPTY_NEWSLETTER,
   NewsletterFormInput,
@@ -111,9 +113,9 @@ export default function NewsletterForm({ content }: { content: unknown }) {
 
         <Link
           href="/concerts"
-          className="bg-blaze hover:bg-blazehover w-fit px-8 py-3.5 font-changa text-sm uppercase font-semibold tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="inline-flex items-center gap-2 bg-blaze hover:bg-blazehover w-fit px-8 py-3.5 font-changa text-sm uppercase font-semibold tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          {t('newsletter_success_button')}
+          <LinkBody icon={null} iconAfter spinnerClass="w-4 h-4 shrink-0" label={t('newsletter_success_button')} />
         </Link>
 
         <button
@@ -145,6 +147,7 @@ export default function NewsletterForm({ content }: { content: unknown }) {
         aria-label={t('newsletter_sr_form_label')}
         className="w-full px-5 760:px-8 990:px-12"
       >
+        <HoneypotField registration={register('website')} />
         <div className="max-w-3xl w-full mx-auto py-14 760:py-16 990:py-20 flex flex-col gap-y-12 760:gap-y-14">
           {SECTIONS.map(({ legend, fields }) => (
             <fieldset key={legend} className="border-0 p-0 m-0">

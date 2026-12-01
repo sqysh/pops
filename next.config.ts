@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/connect-with-us', destination: '/subscribe', permanent: true },
+      // the footer used to link here, but there has never been a /support page; giving is on /donate
+      { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.
       // Temporary, so browsers do not remember it if the page comes back next season
       { source: '/subscriptions', destination: '/concerts', permanent: false },

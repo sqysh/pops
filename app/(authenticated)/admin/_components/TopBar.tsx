@@ -83,7 +83,7 @@ export function TopBar({ userRole, userEmail }: { userRole: UserRole; userEmail:
               className="font-medium text-blaze-text hover:underline underline-offset-2 px-1 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
               title="Super dashboard"
             >
-              Super
+              <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-1.5 inline" label="Super" />
             </Link>
           </>
         )}

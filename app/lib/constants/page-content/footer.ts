@@ -203,7 +203,7 @@ export const pageContent = {
       id: 'footer_involved_link_3_url',
       type: 'text',
       label: 'Get involved link 3 address',
-      value: '/support',
+      value: '/donate',
       section: 'Get Involved Links'
     },
     {
@@ -218,7 +218,7 @@ export const pageContent = {
       id: 'footer_involved_link_4_url',
       type: 'text',
       label: 'Get involved link 4 address',
-      value: '/connect-with-us',
+      value: '/subscribe',
       section: 'Get Involved Links'
     },
     {

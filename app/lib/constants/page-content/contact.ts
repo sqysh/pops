@@ -269,6 +269,13 @@ export const pageContent = {
       section: 'Form Messages'
     },
     {
+      id: 'contact_error_too_many',
+      type: 'text',
+      label: 'Message when too many questions have been sent from one address, or to the site, in the last hour',
+      value: 'We have received several messages already. Please wait a little while and try again, or call us.',
+      section: 'Form Messages'
+    },
+    {
       id: 'contact_error_save_failed',
       type: 'text',
       label: 'Message when the question could not be saved',

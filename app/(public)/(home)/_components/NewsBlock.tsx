@@ -7,6 +7,7 @@ import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
+import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
 
 export function NewsBlock({ news, content }: { news: News[]; content?: unknown }) {
   const { t } = pageCopy(content, pageContent)
@@ -99,10 +100,16 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
                     <p className="font-heebo text-white/60 text-sm leading-relaxed line-clamp-3 mb-5">{featured.excerpt}</p>
                   )}
                   <div className="flex items-center gap-2 font-heebo text-sm uppercase tracking-[0.2em] text-blaze-text">
-                    {t('news_read_more')}
-                    <ArrowUpRight
-                      className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                      aria-hidden="true"
+                    <LinkBody
+                      iconAfter
+                      icon={
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                          aria-hidden="true"
+                        />
+                      }
+                      spinnerClass="w-3.5 h-3.5"
+                      label={t('news_read_more')}
                     />
                   </div>
                 </div>
@@ -122,7 +129,7 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
             >
               <Link
                 href={`/news/${article.id}`}
-                className="group flex gap-5 p-6 sm:p-8 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset"
+                className="group relative flex gap-5 p-6 sm:p-8 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset"
                 aria-label={article.title}
               >
                 {/* Thumbnail */}
@@ -155,6 +162,7 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
                     <p className="font-heebo text-white/80 text-sm leading-relaxed line-clamp-3 mb-5">{article.excerpt}</p>
                   )}
                 </div>
+                <LinkSpinner className="w-4 h-4 text-white/70" floatClass="absolute right-4 top-4" />
               </Link>
             </motion.div>
           ))}

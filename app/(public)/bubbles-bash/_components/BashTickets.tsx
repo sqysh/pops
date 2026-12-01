@@ -39,15 +39,12 @@ export function BashTickets({ content }: { content: unknown }) {
           </h2>
           <div
             aria-hidden="true"
-            className="w-24 h-1 mx-auto rounded-full mb-10 bg-[linear-gradient(to_right,#d4af37,#f4d03f,#d4af37)] shadow-[0_0_10px_rgba(212,175,55,0.5)]"
+            className="w-24 h-1 mx-auto mb-10 bg-[linear-gradient(to_right,#d4af37,#f4d03f,#d4af37)] shadow-[0_0_10px_rgba(212,175,55,0.5)]"
           />
 
           <ul className="max-w-2xl mx-auto grid gap-6 sm:grid-cols-2 mb-8">
             {prices.map((tier) => (
-              <li
-                key={tier.key}
-                className="rounded-2xl border border-gold/40 bg-white/5 px-6 py-8 shadow-[0_0_25px_rgba(212,175,55,0.15)]"
-              >
+              <li key={tier.key} className=" border border-gold/40 bg-white/5 px-6 py-8 shadow-[0_0_25px_rgba(212,175,55,0.15)]">
                 <p className="text-gray-300 italic text-lg mb-2">{tier.label}</p>
                 <p className="text-4xl font-bold text-white">{tier.price}</p>
                 {tier.note && <p className="mt-3 text-sm text-gray-400 leading-relaxed">{tier.note}</p>}

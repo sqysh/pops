@@ -20,6 +20,7 @@ import {
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/camp-application'
 import { COLS, DAYS, FieldName, LAST_STEP, STEP_ROWS } from './_constants/camp-application.constants'
+import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
 
 export default function CampApplicationClient({
   data
@@ -177,6 +178,7 @@ export default function CampApplicationClient({
                   }}
                 >
                   <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col">
+                    <HoneypotField registration={register('website')} />
                     <div className="border-b border-white/10 px-5 990:px-8 py-4">
                       <div
                         className="flex items-center max-w-sm mx-auto 990:mx-0"

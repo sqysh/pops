@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
+import { LinkBody } from '@/components/common/LinkBody'
 
 type ChangeType = 'new' | 'improved' | 'fixed' | 'removed'
 
@@ -20,6 +21,46 @@ interface ChangelogEntry {
 }
 
 const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '3.22.0',
+    date: '2026-12-01',
+    summary:
+      'The Concerts page keeps working when the ticketing system is down, the contact forms are better protected, search engines can read the site properly, and the Bubbles Bash page and menus are easier to use.',
+    changes: [
+      {
+        type: 'fixed',
+        text: 'If the ticketing system (CueBox) is slow or down, the Concerts page now says so and gives the box office number instead of showing an error page. Ticket information is also kept for a minute so the page loads faster, and a sold out show date shows within a minute.'
+      },
+      {
+        type: 'new',
+        text: 'A sold out show date now says so and invites people to the added performance while another show of the same concert is still on sale. The wording can be edited under Concerts in Page Content.'
+      },
+      {
+        type: 'improved',
+        text: 'The contact, newsletter and camp forms now turn away automated spam more reliably, and the contact and camp forms pause if far too many arrive in an hour. The messages people see can be edited under Form Messages.'
+      },
+      {
+        type: 'improved',
+        text: 'Every page now has its own title and description for search results and shared links, the sitemap lists the real pages (news articles, musicians, staff and board pages too), and the old sitemap full of broken addresses is gone. The footer link to a missing Support page now goes to Donate.'
+      },
+      {
+        type: 'new',
+        text: 'Search engines can now see the orchestra details and every concert date, plus the Bubbles Bash date and venue.'
+      },
+      {
+        type: 'new',
+        text: 'The Bubbles Bash page has a menu that stays at the top while you scroll, big Get Tickets and Become a Sponsor buttons, and a Pause Animation button for the moving video and bubbles. It starts paused for visitors whose device is set to reduce motion.'
+      },
+      {
+        type: 'improved',
+        text: 'The slide-out menu now shows every link on one screen without scrolling, and its section headings no longer turn red. Only the page you are on does.'
+      },
+      {
+        type: 'improved',
+        text: 'Links and buttons that take a moment now show a spinner while the next page loads. Musician, staff, board and news cards are now proper links.'
+      }
+    ]
+  },
   {
     version: '3.21.0',
     date: '2026-12-01',
@@ -755,7 +796,7 @@ export function ChangelogClient() {
               href="/admin/dashboard"
               className="text-[10px] font-mono uppercase tracking-widest text-muted-dark hover:text-primary-dark transition-colors"
             >
-              ← Dashboard
+              <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-2" label="← Dashboard" />
             </Link>
             <div className="w-px h-3 bg-border-dark" aria-hidden="true" />
             <span className="text-[10px] font-mono text-muted-dark uppercase tracking-widest">[ CHANGELOG ]</span>
@@ -810,7 +851,7 @@ export function ChangelogClient() {
           href="/admin/dashboard"
           className="text-[10px] font-mono uppercase tracking-widest text-muted-dark hover:text-primary-dark transition-colors"
         >
-          ← Dashboard
+          <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-2" label="← Dashboard" />
         </Link>
         <span className="text-[10px] font-mono uppercase tracking-widest text-muted-dark">Built by Sqysh · sqysh.io</span>
       </div>

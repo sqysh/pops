@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 
@@ -31,8 +32,12 @@ export function BubblesBashPromo({ content }: { content?: unknown }) {
           aria-label={`${t('bash_promo_button')}: ${title}`}
           className="inline-flex items-center gap-2 px-6 py-3 border border-gold bg-gold hover:bg-gold-light text-black font-changa text-sm uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          {t('bash_promo_button')}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <LinkBody
+            iconAfter
+            icon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
+            spinnerClass="w-4 h-4"
+            label={t('bash_promo_button')}
+          />
         </Link>
       </div>
     </section>

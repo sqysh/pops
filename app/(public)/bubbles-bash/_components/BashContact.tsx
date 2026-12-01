@@ -3,7 +3,7 @@ import { publicUrlProblem } from '@/app/lib/page-content/url'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 
 const LINK =
-  'text-gold hover:text-yellow-300 underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm'
+  'text-gold hover:text-yellow-300 underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
 /** Closing line, website and phone, and the copyright footer. */
 export function BashContact({ content }: { content: unknown }) {

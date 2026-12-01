@@ -7,8 +7,7 @@ import getInterestsMapping from '@/app/utils/mailchimp.getInterestsMapping'
 import { subscribeUser } from '@/app/utils/mailchimp.subscribeUser'
 import { ActionResult } from '@/app/action.types'
 import { NewsletterFormInput, newsletterSchema } from '@/app/lib/schemas/newsletter.schema'
-
-const MIN_FILL_MS = 2000
+import { isBotSubmission } from '@/app/lib/utils/spam-guard'
 
 const INTEREST_IDS = ['05e5e5fd1e', '23e4855071', 'f02e8752c1', '4d63e535d9']
 const PRIVACY_INTEREST_ID = '21dd6933b9'
@@ -42,12 +41,13 @@ export async function subscribeToMailchimp(data: NewsletterFormInput): Promise<A
     isOption4,
     isNewPatron,
     agreedToPrivacyStatement,
+    website,
     renderedAt
   } = parsed.data
 
   // nobody fills in a name, address and interests inside two seconds, so report
   // success without writing anything and let the bot leave
-  if (Date.now() - renderedAt < MIN_FILL_MS) {
+  if (isBotSubmission({ website, renderedAt })) {
     return { success: true, data: null }
   }
 

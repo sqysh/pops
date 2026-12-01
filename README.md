@@ -12,6 +12,19 @@ Website and internal management platform for **The Pops Orchestra of Bradenton a
 
 ---
 
+## Local development
+
+There is one database, and it is the live one: `npm run dev` reads and writes real data. Opening
+pages writes error logs and form submissions, and anything saved in the admin is saved for real, so
+test form submissions and admin edits with that in mind. `scripts/guard-dev-db.js` prints a reminder
+whenever the dev server starts against a database that is not on this computer.
+
+To work against a copy instead, point `DATABASE_URL` and `DIRECT_URL` in `.env.local` at a local
+Postgres (Next loads `.env.local` over `.env`, and it is never committed), then create the tables with
+`npx prisma db push` and add the default wording with `npm run seed:page-content`.
+
+---
+
 ## Notice
 
 **This is proprietary software.**

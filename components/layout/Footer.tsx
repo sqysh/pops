@@ -6,6 +6,7 @@ import { FacebookIcon, InstagramIcon, YouTubeIcon } from '@/public/data/home.dat
 import Picture from '@/components/common/Picture'
 import { FooterDataParsed } from '@/app/types/footer.types'
 import { FloatingParticles } from './FloatingParticles'
+import { LinkSpinner } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/footer'
 
@@ -174,9 +175,10 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
                       href={href}
                       target={href.startsWith('http') ? '_blank' : undefined}
                       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                     >
                       {text}
+                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
                     </Link>
                   </li>
                 ))}
@@ -199,9 +201,10 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
                     />
                     <Link
                       href={href}
-                      className="font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                     >
                       {text}
+                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
                     </Link>
                   </li>
                 ))}
@@ -213,9 +216,10 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
                     />
                     <Link
                       href="/bubbles-bash"
-                      className="font-lato text-sm text-[#d4af37] hover:text-[#f4d03f] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                      className="relative font-lato text-sm text-[#d4af37] hover:text-[#f4d03f] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                     >
                       {bubblesBashTitle}
+                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
                     </Link>
                   </li>
                 )}
@@ -238,9 +242,10 @@ const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bub
                     />
                     <Link
                       href={href}
-                      className="font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                     >
                       {text}
+                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
                     </Link>
                   </li>
                 ))}

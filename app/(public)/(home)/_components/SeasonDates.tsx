@@ -7,6 +7,7 @@ import { FloatingParticles } from '@/components/layout/FloatingParticles'
 import Link from 'next/link'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
+import { LinkSpinner } from '@/components/common/LinkBody'
 
 // Wording for each concert lives in the page content (season_concert_<n>_name/_date).
 // A concert keeps its number for the whole season, so taking one off the page
@@ -192,6 +193,10 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
                   className="relative overflow-hidden bg-black group aspect-3/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                 >
                   {card}
+                  <LinkSpinner
+                    className="w-8 h-8 text-white"
+                    floatClass="absolute inset-0 z-10 flex items-center justify-center bg-black/50"
+                  />
                 </Link>
               ) : (
                 <div key={i} className="relative overflow-hidden bg-black group aspect-3/4">

@@ -2,6 +2,7 @@
 
 import exportCampApplications from '@/app/lib/utils/exportCampApplications'
 import Link from 'next/link'
+import { LinkSpinner } from '@/components/common/LinkBody'
 
 interface Props {
   campApplications: { createdAt: Date }[]
@@ -23,15 +24,7 @@ const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 const CELL = 9
 const GAP = 2
 
-function YearHeatmap({
-  year,
-  countsByDay,
-  colorIdx
-}: {
-  year: number
-  countsByDay: Record<string, number>
-  colorIdx: number
-}) {
+function YearHeatmap({ year, countsByDay, colorIdx }: { year: number; countsByDay: Record<string, number>; colorIdx: number }) {
   const palette = YEAR_PALETTES[colorIdx % 5]
   const accent = ACCENT_TEXT[colorIdx % 5]
   const allCounts = Object.values(countsByDay)
@@ -132,8 +125,7 @@ function YearHeatmap({
                 const date = week[di]
                 const key = date.toISOString().slice(0, 10)
                 const count = countsByDay[key] ?? 0
-                const inRange =
-                  date.getFullYear() === year && date.getMonth() >= minMonth && date.getMonth() <= maxMonth
+                const inRange = date.getFullYear() === year && date.getMonth() >= minMonth && date.getMonth() <= maxMonth
                 return (
                   <div
                     key={wi}
@@ -176,9 +168,7 @@ function YearHeatmap({
 }
 
 export function CampHeatmapCard({ campApplications, campApplicationsEnabled, newApplicationsCount }: Props) {
-  const allYears = Array.from(new Set(campApplications.map((a) => new Date(a.createdAt).getFullYear()))).sort(
-    (a, b) => b - a
-  )
+  const allYears = Array.from(new Set(campApplications.map((a) => new Date(a.createdAt).getFullYear()))).sort((a, b) => b - a)
 
   const countsByYear = allYears.reduce<Record<number, Record<string, number>>>((acc, yr) => {
     acc[yr] = campApplications.reduce<Record<string, number>>((inner, a) => {
@@ -199,7 +189,10 @@ export function CampHeatmapCard({ campApplications, campApplicationsEnabled, new
       <div className="bg-surface-dark border border-border-dark flex flex-col h-full hover:border-white/10 transition-colors">
         {/* Header */}
         <div className="flex items-center justify-between px-3 py-2 border-b border-border-dark shrink-0">
-          <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-muted-dark">[ Camp Activity ]</span>
+          <span className="flex items-center gap-2 text-[9px] font-mono tracking-[0.2em] uppercase text-muted-dark">
+            [ Camp Activity ]
+            <LinkSpinner className="w-3 h-3 text-muted-dark" />
+          </span>
           <div className="flex items-center gap-2">
             {newApplicationsCount > 0 && (
               <span className="text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 border text-sky-400 border-sky-400/30 bg-sky-400/5 flex items-center gap-1">
@@ -228,9 +221,7 @@ export function CampHeatmapCard({ campApplications, campApplicationsEnabled, new
           <div className="font-mono font-bold text-3xl leading-none" style={{ color: '#a78bfa' }}>
             {totalAllTime}
           </div>
-          <div className="text-[9px] font-mono uppercase tracking-[0.15em] text-muted-dark/80 mt-1">
-            total applications
-          </div>
+          <div className="text-[9px] font-mono uppercase tracking-[0.15em] text-muted-dark/80 mt-1">total applications</div>
         </div>
 
         {/* Heatmaps stacked */}
