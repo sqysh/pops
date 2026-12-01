@@ -69,13 +69,13 @@ export default function CompactPageHero({
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className="text-white/40 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze rounded-sm"
+                      className="text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze rounded-sm"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
                     <span
-                      className={`truncate ${isLast ? 'text-blaze-text' : 'text-white/40'}`}
+                      className={`truncate ${isLast ? 'text-blaze-text' : 'text-white/60'}`}
                       aria-current={isLast ? 'page' : undefined}
                     >
                       {crumb.label}

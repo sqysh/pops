@@ -72,6 +72,7 @@ export const SponsorsBlock = ({ content, sponsors }) => {
                 <a
                   href={sponsor.externalLink}
                   target="_blank"
+                  tabIndex={-1}
                   key={`${sponsor.id}-${i}`}
                   className="shrink-0 w-28 h-16 bg-white/95 border border-white/10 flex items-center justify-center p-3"
                 >
@@ -90,11 +91,19 @@ export const SponsorsBlock = ({ content, sponsors }) => {
         </div>
 
         {/* Screen reader list */}
-        <ul className="sr-only" aria-label={t('sponsors_list_label')}>
+        <ul
+          className="sr-only focus-within:not-sr-only focus-within:flex focus-within:flex-wrap focus-within:justify-center focus-within:gap-x-6 focus-within:gap-y-2 focus-within:mt-6 text-white/80"
+          aria-label={t('sponsors_list_label')}
+        >
           {sortedSponsors.map((sponsor) => (
             <li key={sponsor.id}>
               {sponsor.externalLink ? (
-                <a href={sponsor.externalLink} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={sponsor.externalLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                >
                   {sponsor.name}
                 </a>
               ) : (

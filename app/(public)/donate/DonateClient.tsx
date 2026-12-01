@@ -144,7 +144,7 @@ export default function DonateClient({ content }: { content: unknown }) {
           <div className="flex-1 flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <div className="w-5 h-px bg-blaze shrink-0" aria-hidden="true" />
-              <span className="font-changa text-sm uppercase tracking-[0.3em] text-white/30">{t('donate_ways_eyebrow')}</span>
+              <span className="font-changa text-sm uppercase tracking-[0.3em] text-white/60">{t('donate_ways_eyebrow')}</span>
             </div>
             <p className="font-lato text-white/70 text-base 760:text-lg leading-relaxed">{t('donate_ways_body')}</p>
           </div>
@@ -211,7 +211,7 @@ export default function DonateClient({ content }: { content: unknown }) {
 
       {/* Florida statute */}
       <section className="border-t border-border-dark/40 px-6 py-6">
-        <p className="text-sm font-mono text-muted-dark/80 leading-relaxed max-w-4xl mx-auto uppercase tracking-wider">
+        <p className="text-sm font-mono text-muted-dark leading-relaxed max-w-4xl mx-auto uppercase tracking-wider">
           {t('donate_legal_notice')}
         </p>
       </section>

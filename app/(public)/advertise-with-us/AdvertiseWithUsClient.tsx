@@ -70,7 +70,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
               </section>
 
               {/* Stats + Download */}
-              <aside aria-label={t('advertise_sr_stats')} className="990:col-span-4 bg-black flex flex-col gap-px">
+              <section aria-label={t('advertise_sr_stats')} className="990:col-span-4 bg-black flex flex-col gap-px">
                 {/* Stats */}
                 <div className="bg-black p-5 990:p-8">
                   <div className="flex items-center gap-2 mb-6">
@@ -111,7 +111,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
                     {t('advertise_program_book_download_label')}
                   </a>
                 </div>
-              </aside>
+              </section>
             </div>
 
             {/* ── Rates ── */}
@@ -134,7 +134,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
                       <li key={i} className="flex items-start justify-between gap-4 py-2 border-b border-white/5 last:border-0">
                         <div className="min-w-0">
                           <p className="font-changa text-white text-sm">{item.name}</p>
-                          <p className="font-mono text-sm text-white/40 mt-0.5">{item.spec}</p>
+                          <p className="font-mono text-sm text-white/60 mt-0.5">{item.spec}</p>
                         </div>
                         <span className="font-changa text-blaze-text text-sm shrink-0">{item.price}</span>
                       </li>
@@ -152,7 +152,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
                       <li key={i} className="flex items-start justify-between gap-4 py-2 border-b border-white/5 last:border-0">
                         <div className="min-w-0">
                           <p className="font-changa text-white text-sm">{item.name}</p>
-                          <p className="font-mono text-sm text-white/40 mt-0.5">{item.spec}</p>
+                          <p className="font-mono text-sm text-white/60 mt-0.5">{item.spec}</p>
                         </div>
                         <span className="font-changa text-blaze-text text-sm shrink-0">{item.price}</span>
                       </li>
@@ -168,7 +168,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
                       <li key={i} className="flex items-start justify-between gap-4 py-2 border-b border-white/5 last:border-0">
                         <div className="min-w-0">
                           <p className="font-changa text-white text-sm">{item.name}</p>
-                          <p className="font-mono text-sm text-white/40 mt-0.5">{item.spec}</p>
+                          <p className="font-mono text-sm text-white/60 mt-0.5">{item.spec}</p>
                         </div>
                         <span className="font-changa text-blaze-text text-sm shrink-0">{item.price}</span>
                       </li>

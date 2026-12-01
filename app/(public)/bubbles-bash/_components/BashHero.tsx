@@ -1,22 +1,12 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 import { GOLD_BUTTON, GOLD_OUTLINE_BUTTON, GOLD_TEXT } from './gold'
 import { ticketUrlFrom } from './links'
 
 /** The full-screen video hero: event name and date, with the two things a visitor most likely came to do. */
-export function BashHero({ content, paused }: { content: unknown; paused: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (paused) video.pause()
-    else video.play().catch(() => {})
-  }, [paused])
-
+export function BashHero({ content }: { content: unknown }) {
   const { t } = pageCopy(content, pageContent)
   const title = t('bash_title')
   const date = t('bash_date')
@@ -31,7 +21,6 @@ export function BashHero({ content, paused }: { content: unknown; paused: boolea
       >
         {/* Video Background */}
         <video
-          ref={videoRef}
           autoPlay
           loop
           muted

@@ -8,10 +8,10 @@ import { AlertCircle } from 'lucide-react'
  * so contact and newsletter never drift apart.
  */
 const FIELD =
-  'w-full bg-transparent border-b font-lato text-base text-white placeholder:text-white/40 py-3 min-h-12 transition-colors duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed'
+  'w-full bg-transparent border-b font-lato text-base text-white placeholder:text-white/60 py-3 min-h-12 transition-colors duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed'
 
 const FIELD_NORMAL = 'border-white/20 hover:border-white/40 focus:border-blaze'
-const FIELD_ERROR = 'border-blaze placeholder:text-blaze-text/40'
+const FIELD_ERROR = 'border-blaze placeholder:text-blaze-text/70'
 
 export const LABEL = 'font-changa text-sm uppercase tracking-[0.25em] text-white/60'
 
@@ -185,7 +185,7 @@ export function FormError({ error }: { error: string | null }) {
 export function CharCount({ value, max }: { value: string; max: number }) {
   const words = useFormWords()
   const used = value.length
-  const tone = used >= max ? 'text-blaze-text' : used > max * 0.9 ? 'text-sunburst' : 'text-white/40'
+  const tone = used >= max ? 'text-blaze-text' : used > max * 0.9 ? 'text-sunburst' : 'text-white/60'
 
   return (
     <div className="flex justify-end mt-2">
@@ -252,7 +252,7 @@ export function FormToggle({
         <span
           aria-hidden="true"
           className={`ml-auto shrink-0 font-changa text-sm uppercase tracking-[0.25em] transition-colors duration-200 ${
-            value ? 'text-white' : 'text-white/40'
+            value ? 'text-white' : 'text-white/60'
           }`}
         >
           {value ? words.yes : words.no}

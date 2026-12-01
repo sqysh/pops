@@ -108,7 +108,7 @@ export default function AuthErrorClient({ content }: { content: unknown }) {
           <div className="flex flex-col gap-3" role="group" aria-label={t('auth_error_actions_label')}>
             <Link
               href="/login"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary-dark hover:bg-secondary-light text-white text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-blaze hover:bg-blazehover text-white text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t('auth_error_back_to_sign_in')}
@@ -123,7 +123,7 @@ export default function AuthErrorClient({ content }: { content: unknown }) {
 
           {/* Error code */}
           {error && (
-            <p className="text-sm font-mono text-muted-dark/20 uppercase tracking-widest text-center mt-3">
+            <p className="text-sm font-mono text-muted-dark uppercase tracking-widest text-center mt-3">
               <span className="sr-only">{`${t('auth_error_code_label')} `}</span>
               {error}
             </p>

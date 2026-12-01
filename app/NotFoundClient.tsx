@@ -29,9 +29,10 @@ export default function NotFoundClient({ content }: { content: unknown }) {
 
           {/* 404 */}
           <motion.div className="mb-4" variants={itemVariants}>
-            <span className="font-changa text-[6rem] 430:text-[8rem] leading-none text-white/10 block" aria-hidden="true">
-              404
-            </span>
+            <span
+              className="font-changa text-[6rem] 430:text-[8rem] leading-none text-white/10 block before:content-['404']"
+              aria-hidden="true"
+            />
           </motion.div>
 
           {/* Heading */}
@@ -87,7 +88,7 @@ export default function NotFoundClient({ content }: { content: unknown }) {
 
           {/* Credits */}
           <motion.div className="mt-12 pt-6 border-t border-white/10" variants={itemVariants}>
-            <p className="font-lato text-sm uppercase tracking-widest text-white/40">
+            <p className="font-lato text-sm uppercase tracking-widest text-white/60">
               {t('nf_credits', { year: new Date().getFullYear() })}
             </p>
           </motion.div>

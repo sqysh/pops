@@ -172,7 +172,7 @@ export default function LoginClient({ content, authErrorContent }: { content: un
           >
             {t('login_back_link')}
           </Link>
-          <span className="text-muted-dark/60 text-[10px] font-mono uppercase tracking-widest">{t('login_admin_tag')}</span>
+          <span className="text-muted-dark text-[10px] font-mono uppercase tracking-widest">{t('login_admin_tag')}</span>
         </div>
       </motion.div>
     </main>

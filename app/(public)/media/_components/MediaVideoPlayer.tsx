@@ -153,14 +153,14 @@ export const MediaVideoPlayer = ({ content }: { content: unknown }) => {
             <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
             <p className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
               {t('media_playlist_label')}
-              <span className="ml-2 text-muted-dark/70">({videosWithThumbnails.length})</span>
+              <span className="ml-2 text-muted-dark">({videosWithThumbnails.length})</span>
             </p>
           </div>
 
           <ul
             role="list"
             aria-label={t('media_playlist_list_label')}
-            className="flex flex-row 990:flex-col overflow-x-auto 990:overflow-x-visible 990:overflow-y-auto 990:max-h-[calc(56.25vw*0.66)] divide-x 990:divide-x-0 990:divide-y divide-white/10"
+            className="flex flex-row 990:flex-col overflow-x-auto 990:overflow-x-visible 990:overflow-y-auto 990:max-h-[37.125vw] divide-x 990:divide-x-0 990:divide-y divide-white/10"
           >
             {videosWithThumbnails.map((video, i) => {
               const isActive = i === selectedIndex

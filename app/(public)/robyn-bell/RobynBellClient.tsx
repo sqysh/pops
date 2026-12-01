@@ -92,7 +92,7 @@ export const RobynBellClient = ({ data }: { data?: { content?: unknown } | null 
               </div>
 
               {/* Sidebar */}
-              <aside aria-label={t('robyn_bell_sr_sidebar')} className="1200:col-span-4 bg-black">
+              <section aria-label={t('robyn_bell_sr_sidebar')} className="1200:col-span-4 bg-black">
                 <div className="px-6 430:px-8 py-8 990:sticky 990:top-24 flex flex-col gap-6">
                   <div>
                     <div className="flex items-center gap-3 mb-5">
@@ -121,7 +121,7 @@ export const RobynBellClient = ({ data }: { data?: { content?: unknown } | null 
                     <div className="h-0.5 bg-blaze" aria-hidden="true" />
                   </div>
                 </div>
-              </aside>
+              </section>
             </div>
           </div>
         </section>

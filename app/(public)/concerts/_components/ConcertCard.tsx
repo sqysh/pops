@@ -17,9 +17,9 @@ const STATUS_FIELD: Record<string, string> = {
 const STATUS_COLOR: Record<string, string> = {
   ON_SALE: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/5',
   PRESALE: 'text-yellow-400 border-yellow-400/30 bg-yellow-400/5',
-  NOT_ON_SALE: 'text-white/40 border-white/10',
+  NOT_ON_SALE: 'text-white/60 border-white/10',
   SOLD_OUT: 'text-orange-400 border-orange-400/30 bg-orange-400/5',
-  CANCELED: 'text-white/20 border-white/10'
+  CANCELED: 'text-white/60 border-white/10'
 }
 
 /** CueBox sends UTC. The orchestra is in Florida, so pin display to its
@@ -63,7 +63,7 @@ const StatusChip = ({ status, label, size = 'sm' }: { status: string; label: str
   <span
     className={`inline-flex shrink-0 font-mono uppercase border ${
       size === 'xs' ? 'text-[9px] tracking-widest px-1.5 py-0.5' : 'text-[10px] tracking-[0.25em] px-2 py-1'
-    } ${STATUS_COLOR[status] ?? 'text-white/40 border-white/10'}`}
+    } ${STATUS_COLOR[status] ?? 'text-white/60 border-white/10'}`}
   >
     {label}
   </span>
@@ -135,7 +135,7 @@ export function ConcertCard({
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
             <div className="w-5 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <span className="font-changa text-[10px] uppercase tracking-[0.3em] text-white/30">{t('concerts_card_eyebrow')}</span>
+            <span className="font-changa text-[10px] uppercase tracking-[0.3em] text-white/60">{t('concerts_card_eyebrow')}</span>
           </div>
 
           {/* Title */}
@@ -159,7 +159,7 @@ export function ConcertCard({
             <div className="flex flex-col border-t border-white/10 pt-5">
               <div className="flex items-center gap-2 mb-3">
                 <Calendar className="w-3.5 h-3.5 text-blaze shrink-0" aria-hidden="true" />
-                <span className="font-changa text-[10px] uppercase tracking-[0.25em] text-white/30">
+                <span className="font-changa text-[10px] uppercase tracking-[0.25em] text-white/60">
                   {visibleInstances.length === 1
                     ? t('concerts_performance_single')
                     : t('concerts_performance_plural', { count: visibleInstances.length })}
@@ -180,7 +180,7 @@ export function ConcertCard({
                         <div className="flex items-center gap-2.5 flex-wrap">
                           <span
                             className={`font-lato text-sm 760:text-base leading-snug ${
-                              isOff ? 'text-white/35 line-through' : 'text-white'
+                              isOff ? 'text-white/60 line-through' : 'text-white'
                             }`}
                           >
                             {formatDate(inst.startsAt)}
@@ -252,7 +252,7 @@ export function ConcertCard({
               <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
           ) : buyable.length > 1 ? (
-            <p className="font-lato text-sm text-white/40">{t('concerts_choose_performance')}</p>
+            <p className="font-lato text-sm text-white/60">{t('concerts_choose_performance')}</p>
           ) : (
             <StatusChip status={status} label={statusLabel(status)} />
           )}

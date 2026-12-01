@@ -59,9 +59,9 @@ export default function TeamMemberCard({ teamMember, index, href }: Props) {
         </div>
 
         <div className="text-center">
-          <h3 className="font-changa text-xl 430:text-2xl text-white group-hover:text-blaze-text transition-colors mb-1">
+          <h2 className="font-changa text-xl 430:text-2xl text-white group-hover:text-blaze-text transition-colors mb-1">
             {teamMember.firstName} {teamMember.lastName}
-          </h3>
+          </h2>
           {teamMember.position && (
             <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/60">{teamMember.position}</p>
           )}

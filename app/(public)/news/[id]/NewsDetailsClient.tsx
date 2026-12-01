@@ -25,7 +25,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
   const paragraphs = article.body ? article.body.split('\n').filter(Boolean) : []
 
   return (
-    <div className="bg-black min-h-screen text-white">
+    <main id="main-content" className="bg-black min-h-screen text-white">
       {/* ── Hero ── */}
       <div className="relative">
         {article.imageUrl ? (
@@ -136,9 +136,9 @@ export default function NewsDetailsClient({ article, content }: Props) {
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
             {t('news_detail_footer_link')}
           </Link>
-          <p className="font-heebo text-sm uppercase tracking-widest text-white/40">{t('news_detail_footer_org')}</p>
+          <p className="font-heebo text-sm uppercase tracking-widest text-white/60">{t('news_detail_footer_org')}</p>
         </motion.div>
       </div>
-    </div>
+    </main>
   )
 }

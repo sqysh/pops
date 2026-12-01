@@ -77,7 +77,7 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
                     />
                   ) : (
                     <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                      <span className="font-heebo text-white/40 text-sm uppercase tracking-widest">
+                      <span className="font-heebo text-white/60 text-sm uppercase tracking-widest">
                         {t('news_image_placeholder')}
                       </span>
                     </div>

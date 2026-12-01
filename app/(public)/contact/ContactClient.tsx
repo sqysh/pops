@@ -41,7 +41,8 @@ export const ContactClient = ({ data }: { data?: { content?: unknown } | null })
             </div>
 
             {/* Sidebar */}
-            <aside
+            <div
+              role="group"
               aria-label={t('contact_sr_sidebar_label')}
               className="990:col-span-5 grid grid-cols-1 760:grid-cols-2 990:grid-cols-1 gap-12 760:gap-x-14"
             >
@@ -100,7 +101,7 @@ export const ContactClient = ({ data }: { data?: { content?: unknown } | null })
                     >
                       <div className="mt-0.5">{icon}</div>
                       <div>
-                        <p className="font-changa text-[10px] uppercase tracking-[0.2em] text-white/25 mb-1.5">{label}</p>
+                        <p className="font-changa text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1.5">{label}</p>
                         {content}
                       </div>
                     </div>
@@ -169,7 +170,7 @@ export const ContactClient = ({ data }: { data?: { content?: unknown } | null })
                   </div>
                 </dl>
               </section>
-            </aside>
+            </div>
           </div>
         </section>
       </div>

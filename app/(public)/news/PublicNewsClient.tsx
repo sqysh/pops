@@ -15,16 +15,16 @@ export default function PublicNewsClient({ news, content }: { news: News[]; cont
 
   if (!news.length) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+      <main id="main-content" className="min-h-screen bg-black text-white flex items-center justify-center px-4">
         <div className="text-center">
           <p className="text-sm font-mono tracking-[0.2em] uppercase text-white/60">{t('news_list_empty')}</p>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <main id="main-content" className="min-h-screen bg-black text-white">
       <div className="max-w-6xl mx-auto px-4 py-20">
         {/* Back Button */}
         <Link
@@ -108,6 +108,6 @@ export default function PublicNewsClient({ news, content }: { news: News[]; cont
           ))}
         </div>
       </div>
-    </div>
+    </main>
   )
 }

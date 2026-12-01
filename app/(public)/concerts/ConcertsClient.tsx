@@ -50,7 +50,10 @@ export default function ConcertsClient({ events, instances, loadFailed, concerts
 
   if (!concertsPageLive) {
     return (
-      <main className="min-h-[calc(100svh-1080px)] bg-black text-white flex flex-col items-center justify-center px-6 text-center">
+      <main
+        id="main-content"
+        className="min-h-[calc(100svh-1080px)] bg-black text-white flex flex-col items-center justify-center px-6 text-center"
+      >
         <div className="relative z-10 flex flex-col items-center gap-6 max-w-lg">
           <p className="font-mono text-sm tracking-[0.3em] uppercase text-blaze-text">{t('concerts_soon_eyebrow')}</p>
           <h1 className="font-changa text-6xl sm:text-7xl font-bold text-white leading-none">{t('concerts_soon_heading')}</h1>
@@ -68,7 +71,7 @@ export default function ConcertsClient({ events, instances, loadFailed, concerts
   }
 
   return (
-    <main className="min-h-screen bg-bg-dark text-text-dark">
+    <main id="main-content" className="min-h-screen bg-bg-dark text-text-dark">
       <CompactPageHero
         homeLabel={t('concerts_hero_home_crumb')}
         breadcrumbLabel={t('concerts_sr_breadcrumb')}
@@ -130,8 +133,8 @@ export default function ConcertsClient({ events, instances, loadFailed, concerts
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center py-40 gap-4 text-center px-6">
-          <p className="font-changa text-2xl text-white/20">{t('concerts_empty_heading')}</p>
-          <p className="font-lato text-base text-white/15">{t('concerts_empty_message')}</p>
+          <p className="font-changa text-2xl text-white/60">{t('concerts_empty_heading')}</p>
+          <p className="font-lato text-base text-white/60">{t('concerts_empty_message')}</p>
         </div>
       )}
 
@@ -140,27 +143,27 @@ export default function ConcertsClient({ events, instances, loadFailed, concerts
         <div className="max-w-5xl mx-auto px-4 760:px-6 flex flex-col 480:flex-row items-start 480:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <span className="font-changa text-[10px] uppercase tracking-[0.25em] text-white/30">
+            <span className="font-changa text-[10px] uppercase tracking-[0.25em] text-white/60">
               {t('concerts_footer_label')}
             </span>
           </div>
           <div className="flex items-center gap-5">
             <Link
               href="/"
-              className="font-changa text-[10px] uppercase tracking-widest text-white/25 hover:text-white transition-colors"
+              className="font-changa text-[10px] uppercase tracking-widest text-white/60 hover:text-white transition-colors"
             >
               {t('concerts_footer_home')}
             </Link>
             <Link
               href="/donate"
-              className="font-changa text-[10px] uppercase tracking-widest text-white/25 hover:text-white transition-colors"
+              className="font-changa text-[10px] uppercase tracking-widest text-white/60 hover:text-white transition-colors"
             >
               {t('concerts_footer_donate')}
             </Link>
 
             <a
               href={`tel:${phone.replace(/\D/g, '')}`}
-              className="font-changa text-[10px] uppercase tracking-widest text-white/25 hover:text-white transition-colors"
+              className="font-changa text-[10px] uppercase tracking-widest text-white/60 hover:text-white transition-colors"
             >
               {phone}
             </a>

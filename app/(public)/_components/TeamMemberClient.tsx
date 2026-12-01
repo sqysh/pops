@@ -95,7 +95,7 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
       </header>
 
       {/* Content */}
-      <main className="pt-14 pb-20 px-4 max-w-5xl mx-auto min-h-screen flex flex-col justify-center">
+      <main id="main-content" className="pt-14 pb-20 px-4 max-w-5xl mx-auto min-h-screen flex flex-col justify-center">
         <div className="flex flex-col md:flex-row md:items-start md:gap-10 gap-6">
           {/* Media — short on mobile, fixed column on desktop */}
           <div className="md:w-56 md:shrink-0">

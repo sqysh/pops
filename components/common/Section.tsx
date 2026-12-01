@@ -14,7 +14,7 @@ export function Section({
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border-dark">
         <span className="text-muted-dark">{icon}</span>
         <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark">{title}</span>
-        {count !== null && <span className="text-[10px] font-mono text-muted-dark/70">({count})</span>}
+        {count !== null && <span className="text-[10px] font-mono text-muted-dark">({count})</span>}
       </div>
       {children}
     </div>

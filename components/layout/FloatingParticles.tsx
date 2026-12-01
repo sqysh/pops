@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
 interface Particle {
   x: number
@@ -37,6 +38,7 @@ function makeParticle(w: number, h: number): Particle {
 
 export function FloatingParticles({ count = 80 }: { count?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { paused } = useMotionPaused()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -82,7 +84,8 @@ export function FloatingParticles({ count = 80 }: { count?: number }) {
         ctx.fill()
       }
 
-      animId = requestAnimationFrame(draw)
+      // paused: the frame just drawn stays on screen
+      if (!paused) animId = requestAnimationFrame(draw)
     }
 
     const ro = new ResizeObserver(resize)
@@ -94,7 +97,7 @@ export function FloatingParticles({ count = 80 }: { count?: number }) {
       cancelAnimationFrame(animId)
       ro.disconnect()
     }
-  }, [count])
+  }, [count, paused])
 
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />
 }

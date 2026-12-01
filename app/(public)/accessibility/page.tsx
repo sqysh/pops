@@ -23,7 +23,7 @@ const Accessibility = async () => {
             {t('accessibility_heading')}
           </h1>
           <p className="font-lato text-sm mb-10">
-            <time dateTime="2024-04">{t('accessibility_updated')}</time>
+            <time dateTime="2026-12">{t('accessibility_updated')}</time>
           </p>
 
           <p className="font-lato mb-6">{t('accessibility_intro')}</p>

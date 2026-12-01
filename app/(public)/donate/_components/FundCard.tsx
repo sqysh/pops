@@ -51,7 +51,7 @@ export function FundCard({ fund, content }) {
               >
                 <div className="flex flex-col">
                   <span className="text-[12px] font-mono text-text-dark">{label}</span>
-                  {note && <span className="text-[9px] font-mono text-muted-dark/70 italic">{note}</span>}
+                  {note && <span className="text-[9px] font-mono text-muted-dark italic">{note}</span>}
                 </div>
                 <span className={`text-base font-changa font-black tabular-nums shrink-0 ${fund.label_color}`}>{amount}</span>
               </div>
@@ -69,7 +69,7 @@ export function FundCard({ fund, content }) {
               >
                 <div className="flex flex-col">
                   <span className="text-[12px] font-mono text-text-dark">{size}</span>
-                  {note && <span className="text-[9px] font-mono text-muted-dark/70">{note}</span>}
+                  {note && <span className="text-[9px] font-mono text-muted-dark">{note}</span>}
                 </div>
                 <span className={`text-base font-changa font-black tabular-nums shrink-0 ${fund.label_color}`}>{price}</span>
               </div>
@@ -91,7 +91,7 @@ export function FundCard({ fund, content }) {
 
         {/* Note */}
         {fund.note && (
-          <p className="text-[9px] font-mono text-muted-dark/70 leading-relaxed border-t border-border-dark pt-3 mt-1">
+          <p className="text-[9px] font-mono text-muted-dark leading-relaxed border-t border-border-dark pt-3 mt-1">
             {fund.note}
           </p>
         )}
@@ -109,7 +109,7 @@ export function FundCard({ fund, content }) {
           <ExternalLink className="w-3 h-3 opacity-70" />
         </a>
         {!fund.href.startsWith('mailto') && (
-          <p className="text-[12px] font-mono text-muted-dark/85 uppercase tracking-widest text-center">
+          <p className="text-[12px] font-mono text-muted-dark uppercase tracking-widest text-center">
             {t('donate_secure_label')}
           </p>
         )}

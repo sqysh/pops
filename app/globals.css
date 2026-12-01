@@ -115,7 +115,7 @@
   --color-midnightblack: #121212;
   --color-blaze: #da0032; /* keep for buttons/borders/decorative */
   --color-blaze-text: #ff2952; /* use for text on dark backgrounds */
-  --color-blazehover: #ff2952; /* brightened */
+  --color-blazehover: #b8002a; /* darker on hover: white text stays readable (4.5:1 or better) */
   --color-sunburst: #ff9000;
   --color-sunbursthover: #e67f0a;
   --color-charcoalblue: #283035;
@@ -283,7 +283,9 @@ input:-webkit-autofill:active {
   caret-color: #ededed;
 }
 
-/* Bubbles Bash: the pause button freezes the drifting bubbles and the scroll cue where they are */
-[data-bash-paused="true"] [class*="animate-bash"] {
-  animation-play-state: paused;
+/* The pause button (or a device set to reduce motion) freezes every CSS animation where it is */
+html[data-motion-paused="true"] *,
+html[data-motion-paused="true"] *::before,
+html[data-motion-paused="true"] *::after {
+  animation-play-state: paused !important;
 }

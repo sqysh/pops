@@ -19,7 +19,7 @@ export default function TeamMemberGrid({ content, teamMembers, headingId, role }
   const heading = t(`${prefix}_hero_heading`)
 
   return (
-    <>
+    <main id="main-content">
       <CompactPageHero
         homeLabel={t(`${prefix}_hero_home_crumb`)}
         breadcrumbLabel={t(`${prefix}_sr_breadcrumb`)}
@@ -43,6 +43,6 @@ export default function TeamMemberGrid({ content, teamMembers, headingId, role }
           </ul>
         </div>
       </section>
-    </>
+    </main>
   )
 }

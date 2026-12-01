@@ -1,6 +1,27 @@
 export const pageContent = {
   slug: 'navigation',
   content: [
+    {
+      id: 'nav_skip_link',
+      type: 'text',
+      label: 'Link that jumps past the menu to the page content (shown when tabbing with a keyboard)',
+      value: 'Skip to main content',
+      section: 'Accessibility'
+    },
+    {
+      id: 'nav_motion_pause',
+      type: 'text',
+      label: 'Button that stops moving videos and animations',
+      value: 'Pause animations',
+      section: 'Accessibility'
+    },
+    {
+      id: 'nav_motion_play',
+      type: 'text',
+      label: 'Button that starts moving videos and animations again',
+      value: 'Play animations',
+      section: 'Accessibility'
+    },
     { id: 'nav_home', type: 'text', label: 'Home link', value: 'Home', section: 'Main Menu' },
     { id: 'nav_concerts', type: 'text', label: 'Concerts link', value: 'Concerts', section: 'Main Menu' },
     { id: 'nav_sundays_at_neel', type: 'text', label: 'Sundays@Neel link', value: 'Sundays@Neel', section: 'Main Menu' },

@@ -22,6 +22,38 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.23.0',
+    date: '2026-12-01',
+    summary:
+      'The public site is now much easier to use with a keyboard or a screen reader, and anyone can stop the moving videos and animations.',
+    changes: [
+      {
+        type: 'new',
+        text: 'A "Skip to main content" link is the first stop when tabbing through any page, so keyboard users can jump past the menu.'
+      },
+      {
+        type: 'new',
+        text: 'A pause button in the top bar stops the moving videos, the sponsor scroller, the floating particles and the shimmering headings, and the choice is remembered. The site also starts still for visitors whose device is set to reduce motion. Bubbles Bash uses the same button.'
+      },
+      {
+        type: 'fixed',
+        text: 'The slide-out menu now works properly with a keyboard: its links cannot be reached while it is closed, opening it moves focus inside, Tab stays inside it, Escape closes it, and focus goes back to the menu button.'
+      },
+      {
+        type: 'fixed',
+        text: 'Small gray text, the footer credit and form hints were too faint to read comfortably. They are now clearer, and the red button hover is darker so white text stays readable.'
+      },
+      {
+        type: 'fixed',
+        text: 'Every page now has a main content area and tidier headings, the team and news cards are proper links, and the sponsor scroller no longer traps keyboard users on hidden links.'
+      },
+      {
+        type: 'improved',
+        text: 'The Accessibility Statement defaults now describe what the site really does. The saved wording on the live site still describes an accessibility widget that is not installed, so please update it under Accessibility in Page Content.'
+      }
+    ]
+  },
+  {
     version: '3.22.0',
     date: '2026-12-01',
     summary:

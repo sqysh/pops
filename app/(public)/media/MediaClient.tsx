@@ -46,7 +46,7 @@ export const MediaClient = ({
         <div className="w-full bg-black border-b border-white/10 px-4 990:px-12 xl:px-4 py-4 flex items-center gap-3">
           <div className="w-6 h-px bg-blaze shrink-0" aria-hidden="true" />
           <h2 className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text">{t('media_gallery_heading')}</h2>
-          <span className="text-sm font-mono text-muted-dark/70">({photoGalleryImages?.length ?? 0})</span>
+          <span className="text-sm font-mono text-muted-dark">({photoGalleryImages?.length ?? 0})</span>
         </div>
 
         {/* ── Photo grid ── */}
@@ -109,7 +109,7 @@ export const MediaClient = ({
               </button>
 
               {/* Counter */}
-              <p className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-white/40 text-sm font-mono tracking-[0.2em]">
+              <p className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-white/60 text-sm font-mono tracking-[0.2em]">
                 {lightboxIndex + 1} / {photoGalleryImages.length}
               </p>
 
@@ -146,7 +146,7 @@ export const MediaClient = ({
                   sizes="90vw"
                 />
                 {photoGalleryImages[lightboxIndex].imageFilename && (
-                  <p className="absolute -bottom-7 left-0 right-0 text-center text-sm font-mono text-white/30 truncate px-4">
+                  <p className="absolute -bottom-7 left-0 right-0 text-center text-sm font-mono text-white/60 truncate px-4">
                     {photoGalleryImages[lightboxIndex].imageFilename}
                   </p>
                 )}

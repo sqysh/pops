@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { MotionConfig } from 'framer-motion'
 import useScrollToTop from '@/app/lib/hooks/useScrollToTop'
 import { toggleHeaderFooter } from '@/app/utils/string.functions'
 import Footer from '@/components/layout/Footer'
@@ -10,6 +11,8 @@ import { SiteSetting } from '@prisma/client'
 import { FooterDataParsed } from '@/app/types/footer.types'
 import { PageField } from '@/app/types/page.types'
 import { AdminBar } from '@/components/layout/AdminBar'
+import { MotionPreference } from '@/components/layout/MotionPreference'
+import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
 export default function RootLayoutShell({
   children,
@@ -28,19 +31,24 @@ export default function RootLayoutShell({
 }) {
   useScrollToTop()
   const pathname = usePathname()
+  const { paused } = useMotionPaused()
 
   const showChrome = toggleHeaderFooter(pathname)
 
   const navSettings = { campApplicationsSetting, concertsPageLive, bubblesBashTitle, navContent }
 
   return (
-    <div className="main-content">
-      <NavigationDrawer {...navSettings} />
-      <AdminBar />
+    // "always" while paused stops scripted movement (the sponsor scroller); otherwise follow the device's setting
+    <MotionConfig reducedMotion={paused ? 'always' : 'user'}>
+      <MotionPreference />
+      <div className="main-content">
+        <NavigationDrawer {...navSettings} />
+        <AdminBar />
 
-      {showChrome && <Header {...navSettings} />}
-      {children}
-      {showChrome && <Footer data={footerData} bubblesBashTitle={bubblesBashTitle} />}
-    </div>
+        {showChrome && <Header {...navSettings} />}
+        {children}
+        {showChrome && <Footer data={footerData} bubblesBashTitle={bubblesBashTitle} />}
+      </div>
+    </MotionConfig>
   )
 }

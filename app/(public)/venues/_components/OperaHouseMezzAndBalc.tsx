@@ -359,7 +359,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
         {ROWS.map((row, rowIdx) => (
           <div key={row.label} className={`flex items-center gap-0.5 760:gap-1 ${row.label === 'CC' ? 'mt-10 760:mt-14' : ''}`}>
             {/* Left label */}
-            <span className="text-[9px] 760:text-[9px] font-mono text-muted-dark/70 w-5 760:w-6 text-right shrink-0">
+            <span className="text-[9px] 760:text-[9px] font-mono text-muted-dark w-5 760:w-6 text-right shrink-0">
               {row.label}
             </span>
 
@@ -441,7 +441,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
             </div>
 
             {/* Right label */}
-            <span className="text-[9px] 760:text-[9px] font-mono text-muted-dark/70 w-5 760:w-6 shrink-0">{row.label}</span>
+            <span className="text-[9px] 760:text-[9px] font-mono text-muted-dark w-5 760:w-6 shrink-0">{row.label}</span>
           </div>
         ))}
       </div>
@@ -453,7 +453,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="w-48 760:w-80 h-5 bg-surface-dark border border-border-dark flex items-center justify-center mt-6 760:mt-10"
       >
-        <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-dark/70">Stage</span>
+        <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-dark">Stage</span>
       </motion.div>
 
       {/* Legend */}

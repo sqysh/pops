@@ -33,7 +33,7 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
         <section aria-labelledby="scholarships-heading" className="relative z-10 py-20 990:py-32">
           <div className="max-w-[320px] 430:max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 mx-auto grid grid-cols-1 1200:grid-cols-12 gap-px bg-white/10">
             {/* Sidebar */}
-            <aside
+            <section
               aria-label={t('about_sr_sidebar')}
               className="order-2 1200:order-1 1200:col-span-4 bg-black p-7 430:p-10 flex flex-col gap-8"
             >
@@ -74,7 +74,7 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
                   ))}
                 </ul>
               )}
-            </aside>
+            </section>
 
             {/* Body */}
             <motion.div

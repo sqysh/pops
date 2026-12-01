@@ -81,7 +81,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
 
         {/* Content sits on top */}
         <div className="relative z-10">
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -89,7 +89,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             className="font-changa text-sm uppercase tracking-[0.4em] text-blaze-text mb-6"
           >
             {t('season_eyebrow')}
-          </motion.h1>
+          </motion.h2>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

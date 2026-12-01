@@ -36,7 +36,7 @@ function SeatInfo({ data, content }: { data: SVGSeatProps; content?: unknown }) 
 
   if (!fields.length) {
     return (
-      <p className="text-center text-[10px] font-changa tracking-[0.2em] uppercase text-white/40 py-4">
+      <p className="text-center text-[10px] font-changa tracking-[0.2em] uppercase text-white/60 py-4">
         {t('venues_seat_info_empty')}
       </p>
     )

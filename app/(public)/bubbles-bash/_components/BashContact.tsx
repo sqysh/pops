@@ -49,7 +49,7 @@ export function BashContact({ content }: { content: unknown }) {
       )}
 
       {/* FOOTER */}
-      <footer className="mt-20 text-center text-gray-500 text-sm border-t border-inkblack pt-6">
+      <footer className="mt-20 text-center text-gray-400 text-sm border-t border-inkblack pt-6">
         {t('bash_footer_copyright', { year: new Date().getFullYear() })}
       </footer>
     </>

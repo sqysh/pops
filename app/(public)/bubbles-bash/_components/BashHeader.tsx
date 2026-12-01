@@ -68,7 +68,6 @@ export function BashHeader({ content, paused, onTogglePaused }: BashHeaderProps)
           <button
             type="button"
             onClick={onTogglePaused}
-            aria-pressed={paused}
             className={`inline-flex items-center gap-2 whitespace-nowrap border border-white/30 px-3 py-2 font-changa text-sm uppercase tracking-widest text-white/80 transition-colors hover:border-gold hover:text-gold-light ${FOCUS}`}
           >
             {paused ? (

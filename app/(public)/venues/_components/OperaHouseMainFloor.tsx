@@ -459,7 +459,7 @@ export default function OperaHouseMainFloor({ content }: { content?: unknown }) 
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="w-80 h-5 bg-surface-dark border border-border-dark flex items-center justify-center mt-10"
               >
-                <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-dark/70">Stage</span>
+                <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-dark">Stage</span>
               </motion.div>
             </div>
 

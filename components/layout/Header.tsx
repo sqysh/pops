@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Menu } from 'lucide-react'
+import { Menu, Pause, Play } from 'lucide-react'
 import { SiteSetting } from '@prisma/client'
 import { getNavigationLinks, NavigationLinksProps } from '@/app/utils/navigation.utils'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -13,6 +13,7 @@ import { useHeaderAtTop } from '@/app/lib/hooks/useHeaderAtTop'
 import LogoSVG from './LogoSVG'
 import { useAppStore } from '@/stores/useAppStore'
 import { LinkSpinner } from '@/components/common/LinkBody'
+import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
 const NAV_LINK =
   'relative group font-changa text-sm uppercase tracking-[0.2em] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm'
@@ -124,6 +125,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
   const { headerRef } = useHeaderAtTop()
   const open = useAppStore((s) => s.openNavigationDrawer)
   const { t } = pageCopy(navContent, pageContent)
+  const { paused, toggle } = useMotionPaused()
 
   return (
     <nav ref={headerRef} aria-label={t('nav_header_label')} className="relative z-50 px-3 430:px-4 990:px-8 1200:px-12">
@@ -162,6 +164,16 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           transition={{ duration: 0.6, delay: 0.75 }}
           className="flex items-center gap-1.5 430:gap-2 shrink-0"
         >
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={paused ? t('nav_motion_play') : t('nav_motion_pause')}
+            title={paused ? t('nav_motion_play') : t('nav_motion_pause')}
+            className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text transition-colors duration-300 rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+          >
+            {paused ? <Play className="w-5 h-5" aria-hidden="true" /> : <Pause className="w-5 h-5" aria-hidden="true" />}
+          </button>
+
           <button
             type="button"
             onClick={() => open()}

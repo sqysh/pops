@@ -22,7 +22,7 @@ const HomeHero = dynamic(() => import('@/app/(public)/(home)/_components/HomeHer
 
 export function HomeClient({ pageData, sponsors, testimonials, events, news, concertsPageLive, bubblesBashContent }) {
   return (
-    <>
+    <main id="main-content">
       <HomeHero content={pageData} />
       {bubblesBashContent && <BubblesBashPromo content={bubblesBashContent} />}
       <SeasonSection concertsPageLive={concertsPageLive} content={pageData} />
@@ -32,6 +32,6 @@ export function HomeClient({ pageData, sponsors, testimonials, events, news, con
       <TestimonialsBlock testimonials={testimonials} content={pageData} />
       <EventsBlock events={events} content={pageData} />
       <NewsBlock news={news} content={pageData} />
-    </>
+    </main>
   )
 }

@@ -12,7 +12,7 @@ export const pageContent = {
       id: 'accessibility_updated',
       type: 'text',
       label: 'Updated date line',
-      value: 'Updated: April 2024.',
+      value: 'Updated: December 2026.',
       section: 'Introduction'
     },
     {
@@ -35,14 +35,14 @@ export const pageContent = {
       type: 'textarea',
       label: 'Website section text',
       value:
-        'We use the UserWay Website Accessibility Widget powered by a dedicated server. This helps ThePopsOrchestra.org improve compliance with the Web Content Accessibility Guidelines (WCAG 2.1).',
+        'We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. Our pages use real headings and page landmarks, every form field has a label, text is kept readable against its background, and the whole site works with a keyboard alone. We check it with automated accessibility testing and by using it with only a keyboard.',
       section: 'On Our Website'
     },
     {
       id: 'accessibility_menu_heading',
       type: 'text',
       label: 'Accessibility menu heading',
-      value: 'Enabling the Accessibility Menu',
+      value: 'Using the site with a keyboard',
       section: 'Accessibility Menu'
     },
     {
@@ -50,7 +50,7 @@ export const pageContent = {
       type: 'textarea',
       label: 'Accessibility menu text ({key} marks where the key name is shown)',
       value:
-        'You can activate our accessibility menu by pressing the {key} key when the page first loads or by clicking the accessibility icon in the page corner. Please allow a moment for the menu to load fully.',
+        'Press {key} to move through each page. The first stop on every page is a "Skip to main content" link that jumps past the menu. In the slide-out menu, press Escape to close it. To stop the moving videos and animations, use the pause button in the top bar; the site also follows your device\'s reduce motion setting.',
       section: 'Accessibility Menu'
     },
     {
@@ -80,8 +80,9 @@ export const pageContent = {
       type: 'array',
       label: 'Disclaimer bullet points (one per line)',
       value: [
-        "We regularly scan ThePopsOrchestra.org using UserWay's Website Accessibility Scanner.",
-        "Some content may not yet meet the strictest accessibility standards — we're actively identifying the best solutions for improvement."
+        'We test ThePopsOrchestra.org with automated accessibility tools and by hand, using a keyboard.',
+        'Some content may not yet meet every guideline, such as videos from other sites and older PDF documents. We are working to improve them.',
+        "Ticket purchases and donations are completed on our ticketing partner's website, CueBox, which has its own accessibility."
       ],
       section: 'Disclaimer'
     },
@@ -91,7 +92,7 @@ export const pageContent = {
       type: 'textarea',
       label: 'Help text',
       value:
-        "If you're experiencing difficulty with any content or need help using our site, please don't hesitate to reach out during business hours.",
+        'If you have difficulty using any part of our site, tell us the page and what happened, and we will help you directly or give you the information another way. Please contact us during business hours.',
       section: 'Help'
     },
     { id: 'accessibility_contact_heading', type: 'text', label: 'Contact heading', value: 'Contact Us', section: 'Contact' },

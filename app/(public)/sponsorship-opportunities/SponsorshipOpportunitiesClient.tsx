@@ -125,7 +125,7 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
                       if (!items.length) return null
                       return (
                         <div key={cat.key}>
-                          <p className="font-mono text-sm uppercase tracking-[0.2em] text-white/40 mb-2">{cat.label}</p>
+                          <p className="font-mono text-sm uppercase tracking-[0.2em] text-white/60 mb-2">{cat.label}</p>
                           <ul role="list" className="flex flex-col gap-1.5">
                             {items.map((item, i) => (
                               <li key={i} className="flex items-start gap-2">

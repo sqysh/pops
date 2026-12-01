@@ -37,7 +37,44 @@ const NavigationDrawer = ({
   const navigationDrawerOpen = useAppStore((s) => s.navigationDrawerOpen)
   const closeDrawer = useAppStore((s) => s.closeNavigationDrawer)
 
-  const overlayRef = useRef(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  // Keyboard: focus moves into the menu when it opens, Tab stays inside it, Escape closes it,
+  // and focus goes back to the button that opened it.
+  useEffect(() => {
+    if (!navigationDrawerOpen) return
+
+    const opener = document.activeElement as HTMLElement | null
+    closeButtonRef.current?.focus()
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeDrawer()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const focusable = overlayRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      if (!focusable?.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      opener?.focus?.()
+    }
+  }, [navigationDrawerOpen, closeDrawer])
 
   // the menu stays open while a page loads, so its spinner shows, and closes once the new page arrives
   useEffect(() => {
@@ -60,6 +97,8 @@ const NavigationDrawer = ({
       {/* Panel */}
       <div
         ref={overlayRef}
+        // closed, it sits off screen: inert keeps its links out of the Tab order and away from screen readers
+        inert={!navigationDrawerOpen}
         role="dialog"
         aria-modal="true"
         aria-label={t('nav_drawer_label')}
@@ -86,6 +125,7 @@ const NavigationDrawer = ({
             />
           </Link>
           <button
+            ref={closeButtonRef}
             onClick={closeDrawer}
             aria-label={t('nav_drawer_close_label')}
             className="w-9 h-9 flex items-center justify-center border border-white/10 hover:border-white/30 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
@@ -108,7 +148,7 @@ const NavigationDrawer = ({
                   <Link
                     onClick={link.active ? closeDrawer : undefined}
                     href={link.linkKey}
-                    className={`${ROW} ${link.isBubblesBash ? 'text-[#d4af37]' : link.active ? 'text-blaze-text' : 'text-white'}`}
+                    className={`${ROW} ${link.isBubblesBash ? 'text-gold' : link.active ? 'text-blaze-text' : 'text-white'}`}
                   >
                     {link.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                     {link.textKey}

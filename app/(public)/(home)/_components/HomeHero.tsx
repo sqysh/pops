@@ -18,7 +18,6 @@ export function HomeHero({ content }: { content?: unknown }) {
 
   return (
     <motion.section
-      role="banner"
       aria-label={t('hero_section_label')}
       initial={sectionVariants(shouldReduceMotion).initial}
       animate={sectionVariants(shouldReduceMotion).animate}

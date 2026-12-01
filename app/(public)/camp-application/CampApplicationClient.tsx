@@ -107,7 +107,7 @@ export default function CampApplicationClient({
       <div className="px-4 990:px-12 xl:px-4 py-12">
         <div className="max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 1590:max-w-7xl mx-auto">
           <div className="grid grid-cols-1 990:grid-cols-12 gap-px bg-white/10">
-            <aside
+            <section
               aria-label={t('camp_schedule_aside_label')}
               className="990:col-span-3 bg-black 990:sticky 990:top-6 self-start"
             >
@@ -137,7 +137,7 @@ export default function CampApplicationClient({
                   <p className="font-lato text-[11px] text-white/60 leading-snug">{t('camp_schedule_requirement')}</p>
                 </div>
               </div>
-            </aside>
+            </section>
 
             <div className="990:col-span-9 bg-black flex flex-col">
               {submitted ? (
@@ -222,7 +222,7 @@ export default function CampApplicationClient({
                                     <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                                   ) : (
                                     <Icon
-                                      className={`w-3.5 h-3.5 ${active ? 'text-blaze-text' : 'text-white/30'}`}
+                                      className={`w-3.5 h-3.5 ${active ? 'text-blaze-text' : 'text-white/60'}`}
                                       aria-hidden="true"
                                     />
                                   )}
@@ -230,7 +230,7 @@ export default function CampApplicationClient({
 
                                 <span
                                   className={`text-sm font-mono uppercase tracking-wider ${
-                                    active ? 'text-white' : done ? 'text-blaze-text' : 'text-white/30'
+                                    active ? 'text-white' : done ? 'text-blaze-text' : 'text-white/60'
                                   }`}
                                 >
                                   {stepLabel(s)}
