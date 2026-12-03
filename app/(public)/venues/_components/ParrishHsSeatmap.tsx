@@ -233,7 +233,7 @@ const SeatBlock = ({
         offsetY={curveOffset(startSlot + i, slots)}
         onHover={onHover}
         onLeave={onLeave}
-        delay={rowIdx * 0.04 + i * 0.006}
+        delay={rowIdx * 0.02 + i * 0.003}
       />
     ))}
   </div>

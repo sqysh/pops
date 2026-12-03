@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, useMotionValue, useTransform } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import Picture from '@/components/common/Picture'
 import { useEffect } from 'react'
 import { FloatingParticles } from '@/components/layout/FloatingParticles'
@@ -84,18 +85,18 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
           <motion.h2
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter()}
             className="font-changa text-sm uppercase tracking-[0.4em] text-blaze-text mb-6"
           >
             {t('season_eyebrow')}
           </motion.h2>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter(0.05)}
             className="mb-8"
           >
             <Picture
@@ -113,8 +114,8 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
                 key={i}
                 initial={{ opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 + i * 0.1, duration: 0.5 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={enter(stagger(i + 1))}
                 className="font-changa text-sm 430:text-base uppercase tracking-[0.15em]"
                 style={{
                   background: 'linear-gradient(90deg, #b8860b 0%, #ffd700 30%, #fffacd 50%, #ffd700 70%, #b8860b 100%)',
@@ -134,8 +135,8 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.8 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter(0.1)}
             className="font-lato text-sm text-white/80 max-w-lg mx-auto leading-relaxed"
           >
             {t('season_intro')}
@@ -150,8 +151,8 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter()}
             className="flex items-center gap-3 mb-8"
           >
             <div className="w-6 h-px bg-blaze" aria-hidden="true" />
@@ -161,8 +162,8 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter()}
             className="grid grid-cols-2 990:grid-cols-4 gap-px bg-white/10"
           >
             {concerts.map((concert, i) => {

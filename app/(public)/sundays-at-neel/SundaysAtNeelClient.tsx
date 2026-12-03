@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
@@ -101,10 +102,10 @@ export const SundaysAtNeelClient = ({ concerts, instances, subscriptions, conten
               {cards.map(({ concert, inst }, i) => (
                 <motion.li
                   key={concert.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+                  viewport={REVEAL_VIEWPORT}
+                  transition={enter(stagger(i))}
                   className="flex flex-col gap-4 760:grid 760:grid-rows-subgrid 760:row-span-4"
                 >
                   {/* square box, contain: CueBox artwork is square and carries

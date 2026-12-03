@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { enter } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/venues'
 
@@ -371,7 +372,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
                   seat={{ row: row.label, number, tier, section: 'left' }}
                   onHover={handleHover}
                   onLeave={() => setTooltip(null)}
-                  delay={rowIdx * 0.08 + i * 0.012}
+                  delay={rowIdx * 0.03 + i * 0.005}
                 />
               ))}
             </div>
@@ -387,7 +388,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
                       seat={{ row: row.label, number, tier, section: 'left' }}
                       onHover={handleHover}
                       onLeave={() => setTooltip(null)}
-                      delay={rowIdx * 0.08 + i * 0.012}
+                      delay={rowIdx * 0.03 + i * 0.005}
                     />
                   ))}
                 </div>
@@ -403,7 +404,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
                   seat={{ row: row.label, number, tier, section: 'left' }}
                   onHover={handleHover}
                   onLeave={() => setTooltip(null)}
-                  delay={rowIdx * 0.08 + i * 0.012}
+                  delay={rowIdx * 0.03 + i * 0.005}
                 />
               ))}
             </div>
@@ -419,7 +420,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
                       seat={{ row: row.label, number, tier, section: 'left' }}
                       onHover={handleHover}
                       onLeave={() => setTooltip(null)}
-                      delay={rowIdx * 0.08 + i * 0.012}
+                      delay={rowIdx * 0.03 + i * 0.005}
                     />
                   ))}
                 </div>
@@ -435,7 +436,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
                   seat={{ row: row.label, number, tier, section: 'left' }}
                   onHover={handleHover}
                   onLeave={() => setTooltip(null)}
-                  delay={rowIdx * 0.08 + i * 0.012}
+                  delay={rowIdx * 0.03 + i * 0.005}
                 />
               ))}
             </div>
@@ -460,7 +461,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
+        transition={enter(0.3)}
         className="flex flex-wrap gap-3 760:gap-6 mt-6 760:mt-10 justify-center"
       >
         {(Object.entries(TIER_COLORS) as [Tier, (typeof TIER_COLORS)[Tier]][]).map(([tier, colors]) => (

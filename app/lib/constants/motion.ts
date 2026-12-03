@@ -1,3 +1,5 @@
+import type { Transition } from 'framer-motion'
+
 export const drawerVariants = {
   initial: { x: '100%' },
   animate: { x: 0 },
@@ -78,3 +80,12 @@ export const seatInfoVariants = {
   hidden: { opacity: 0, y: 4 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.2 } }
 }
+
+/* Entrance animations. They stay short and scroll reveals fire a little before the
+   element reaches the screen, so nothing sits invisible while someone scrolls. */
+export const REVEAL_VIEWPORT = { once: true, margin: '0px 0px 160px 0px' }
+
+export const enter = (delay = 0): Transition => ({ duration: 0.35, ease: [0.16, 1, 0.3, 1], delay })
+
+/** Delay for the nth item in a list, capped so long lists don't trail behind. */
+export const stagger = (index: number, step = 0.04) => Math.min(index * step, 0.2)

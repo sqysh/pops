@@ -5,6 +5,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { enter } from '@/app/lib/constants/motion'
 import { CheckCircle } from 'lucide-react'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/subscribe'
@@ -99,7 +100,7 @@ export default function NewsletterForm({ content }: { content: unknown }) {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={enter()}
         role="status"
         aria-live="polite"
         className="flex flex-col items-center justify-center text-center gap-5 py-16 760:py-20 px-5"

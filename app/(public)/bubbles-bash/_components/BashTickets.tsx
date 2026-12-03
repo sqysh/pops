@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 import { GOLD_BUTTON, GOLD_TEXT } from './gold'
@@ -23,7 +24,8 @@ export function BashTickets({ content }: { content: unknown }) {
       aria-labelledby="tickets-heading"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
+      viewport={REVEAL_VIEWPORT}
+      transition={enter()}
       className="mt-32 relative scroll-mt-28"
     >
       {/* Background bubbles */}
@@ -33,7 +35,12 @@ export function BashTickets({ content }: { content: unknown }) {
       </div>
 
       <div className="text-center mb-16 relative">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
+        >
           <h2 id="tickets-heading" className={`text-4xl md:text-5xl font-bold mb-6 font-changa ${GOLD_TEXT}`}>
             {t('bash_tickets_heading')}
           </h2>

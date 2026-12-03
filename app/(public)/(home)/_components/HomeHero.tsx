@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
+import { enter } from '@/app/lib/constants/motion'
 import { ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
@@ -97,7 +98,7 @@ export function HomeHero({ content }: { content?: unknown }) {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, delay: 0.1 }}
+            transition={shouldReduceMotion ? { duration: 0 } : enter()}
             className="mb-2"
           >
             <Link
@@ -110,9 +111,9 @@ export function HomeHero({ content }: { content?: unknown }) {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
+            transition={shouldReduceMotion ? { duration: 0 } : enter(0.05)}
             className="font-changa text-white leading-none drop-shadow-2xl mb-0"
             style={{ fontSize: 'clamp(2.75rem, 6vw, 5.5rem)' }}
           >
@@ -120,9 +121,9 @@ export function HomeHero({ content }: { content?: unknown }) {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.7, delay: 0.35 }}
+            transition={shouldReduceMotion ? { duration: 0 } : enter(0.1)}
             className="font-changa leading-none mb-4"
             style={{ fontSize: 'clamp(1rem, 2.2vw, 1.75rem)' }}
           >
@@ -135,16 +136,16 @@ export function HomeHero({ content }: { content?: unknown }) {
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.55 }}
+            transition={shouldReduceMotion ? { duration: 0 } : enter(0.15)}
             className="w-16 h-px bg-blaze mb-4 430:mb-6 origin-left"
             aria-hidden="true"
           />
 
           {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, delay: 0.75 }}
+            transition={shouldReduceMotion ? { duration: 0 } : enter(0.2)}
             className="flex flex-wrap items-center gap-3 430:gap-4"
           >
             <motion.div
@@ -181,7 +182,7 @@ export function HomeHero({ content }: { content?: unknown }) {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { delay: 1.2, duration: 0.6 }}
+          transition={shouldReduceMotion ? { duration: 0 } : enter(0.3)}
           className="absolute bottom-6 430:bottom-8 right-4 430:right-8 z-10 flex flex-col items-center gap-2"
           aria-hidden="true"
         >

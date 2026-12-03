@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import Picture from '@/components/common/Picture'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/donate'
@@ -10,8 +11,8 @@ export function FundCard({ fund, content }) {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      viewport={REVEAL_VIEWPORT}
+      transition={enter()}
       className={`group relative bg-surface-dark border border-border-dark transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden`}
     >
       <div className="relative aspect-3/2 overflow-hidden shrink-0">

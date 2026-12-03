@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { enter } from '@/app/lib/constants/motion'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, ExternalLink } from 'lucide-react'
 import type { News } from '@prisma/client'
@@ -46,7 +47,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={enter()}
           className="-mt-6 relative z-10 mb-12"
         >
           <Link
@@ -62,7 +63,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
         <motion.article
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={enter(0.05)}
           aria-labelledby="article-heading"
         >
           {/* Meta */}
@@ -126,7 +127,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={enter(0.1)}
           className="mt-16 pt-10 border-t border-white/10 flex items-center justify-between gap-4"
         >
           <Link

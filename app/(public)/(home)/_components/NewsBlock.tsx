@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { News } from '@prisma/client'
@@ -24,8 +25,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16"
         >
           <div>
@@ -57,8 +58,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter()}
               className="lg:row-span-2 bg-neutral-950"
             >
               <Link
@@ -123,8 +124,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
               key={article.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (i + 1) * 0.08 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter(stagger(i + 1))}
               className="bg-neutral-950"
             >
               <Link

@@ -3,6 +3,7 @@
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import Picture from '@/components/common/Picture'
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/about'
 
@@ -80,8 +81,8 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter(0.05)}
               className="order-1 1200:order-2 1200:col-span-8 bg-black p-7 430:p-10 990:p-14"
             >
               <div className="flex items-center gap-3 mb-6">
@@ -97,8 +98,8 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
                     key={index}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={REVEAL_VIEWPORT}
+                    transition={enter(stagger(index))}
                     className={`font-lato text-white text-sm 430:text-base leading-relaxed ${
                       index === 0 ? 'border-l-2 border-blaze pl-5 text-white/80' : ''
                     }`}

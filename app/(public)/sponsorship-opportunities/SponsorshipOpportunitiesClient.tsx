@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import { Award, Calendar, Eye, Mail, Music, TrendingUp, Users } from 'lucide-react'
 import Link from 'next/link'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
@@ -62,8 +63,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
                   key={n}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.06 }}
-                  viewport={{ once: true }}
+                  transition={enter(stagger(i))}
+                  viewport={REVEAL_VIEWPORT}
                   className="bg-black p-5 430:p-6 flex flex-col gap-2"
                 >
                   <Icon className="w-4 h-4 text-blaze-text" aria-hidden="true" />
@@ -97,8 +98,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
                   key={n}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
-                  viewport={{ once: true }}
+                  transition={enter(stagger(index))}
+                  viewport={REVEAL_VIEWPORT}
                   className="bg-black flex flex-col"
                 >
                   {/* Tier header */}
@@ -164,8 +165,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
                   key={n}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.06 }}
-                  viewport={{ once: true }}
+                  transition={enter(stagger(i))}
+                  viewport={REVEAL_VIEWPORT}
                   className="bg-black p-5 430:p-6 flex items-start gap-4"
                 >
                   <div

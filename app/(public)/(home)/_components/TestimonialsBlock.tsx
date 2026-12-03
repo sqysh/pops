@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import type { Testimonial } from '@prisma/client'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -46,8 +47,8 @@ export function TestimonialsBlock({ testimonials, content }: TestimonialsBlockPr
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-3 mb-5">

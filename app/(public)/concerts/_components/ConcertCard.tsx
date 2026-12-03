@@ -1,6 +1,7 @@
 import Picture from '@/components/common/Picture'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/concerts'
@@ -101,10 +102,10 @@ export function ConcertCard({
   return (
     <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.04 }}
+      viewport={REVEAL_VIEWPORT}
+      transition={enter(stagger(index))}
       aria-label={event.name}
       className="scroll-mt-6 grid grid-cols-1 760:grid-cols-[320px_1fr] 990:grid-cols-[400px_1fr] border-b border-white/10 last:border-0"
     >

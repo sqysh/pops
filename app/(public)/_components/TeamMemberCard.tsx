@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import type { TeamMember } from '@prisma/client'
 import Link from 'next/link'
 import Picture from '@/components/common/Picture'
@@ -15,10 +16,10 @@ interface Props {
 export default function TeamMemberCard({ teamMember, index, href }: Props) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      viewport={REVEAL_VIEWPORT}
+      transition={enter(stagger(index))}
     >
       <Link
         href={href}

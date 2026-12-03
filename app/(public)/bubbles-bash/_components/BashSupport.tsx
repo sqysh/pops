@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 import { GOLD_TEXT } from './gold'
@@ -65,8 +66,8 @@ export function BashSupport({ content }: { content: unknown }) {
       aria-labelledby="support-heading"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      viewport={REVEAL_VIEWPORT}
+      transition={enter()}
       className="mt-32 relative scroll-mt-28"
     >
       <div className="max-w-3xl mx-auto text-center mb-16">

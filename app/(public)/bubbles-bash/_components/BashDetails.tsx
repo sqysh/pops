@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
 import { BashBubbles } from './BashBubbles'
@@ -26,7 +27,8 @@ export function BashDetails({ content }: { content: unknown }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="mb-8"
           aria-hidden="true"
         >
@@ -38,9 +40,10 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Main Title */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="mb-8"
         >
           <h2 id="gala-details-heading" className={`text-5xl md:text-6xl font-bold mb-3 font-changa ${GOLD_TEXT}`}>
@@ -50,9 +53,10 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Event Description */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter(0.05)}
           className="mb-12 space-y-4 text-gray-300 leading-relaxed text-base md:text-lg"
         >
           {description.map((paragraph, i) => (
@@ -67,9 +71,10 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Date, Time, Location */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter(0.1)}
           className="mb-12"
         >
           <address className="not-italic space-y-2">
@@ -98,7 +103,8 @@ export function BashDetails({ content }: { content: unknown }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="mt-8"
           aria-hidden="true"
         >

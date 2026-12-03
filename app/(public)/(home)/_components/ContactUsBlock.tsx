@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowRightIcon, Mail, MapPin, Phone } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
 
@@ -29,10 +30,10 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
         <div className="max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 1590:max-w-7xl mx-auto w-full">
           {/* Section header */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter()}
             className="flex flex-col items-center text-center mb-16 430:mb-20"
           >
             <p className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text mb-4">{t('question_eyebrow')}</p>
@@ -80,10 +81,10 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
               return (
                 <motion.li
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={REVEAL_VIEWPORT}
+                  transition={enter(stagger(index))}
                   className="bg-black/60 backdrop-blur-sm p-6 430:p-8 flex flex-col gap-5 group"
                 >
                   {/* Icon + title row */}
@@ -119,10 +120,10 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
 
           {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={enter(0.1)}
             className="flex justify-center"
           >
             <Link

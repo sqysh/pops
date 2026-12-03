@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
 import Picture from '@/components/common/Picture'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/home'
@@ -29,10 +30,10 @@ export const SponsorsBlock = ({ content, sponsors }) => {
       <div className="relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="flex flex-col items-center text-center mb-14 px-4"
         >
           <p className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text mb-4">{t('sponsors_eyebrow')}</p>

@@ -11,7 +11,7 @@ import OperaHouseMezzAndBalc from '@/app/(public)/venues/_components/OperaHouseM
 import OperaHouseMainFloor from '@/app/(public)/venues/_components/OperaHouseMainFloor'
 import { IVenue } from '@/app/types/entities/venue'
 import Picture from '@/components/common/Picture'
-import { seatInfoVariants } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, seatInfoVariants } from '@/app/lib/constants/motion'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import ParrishHsSeatmap from './_components/ParrishHsSeatmap'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -212,10 +212,10 @@ function VenueCard({ venue, index, content }: { venue: any; index: number; conte
   return (
     <li>
       <motion.article
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewport={REVEAL_VIEWPORT}
+        transition={enter()}
         aria-labelledby={`venue-heading-${seatMapId}`}
         className="border border-white/10"
       >

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import Link from 'next/link'
 import { Calendar, MapPin, ArrowRight } from 'lucide-react'
 import type { Event } from '@prisma/client'
@@ -25,8 +26,8 @@ export function EventsBlock({ events, content }: EventsBlockProps) {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={enter()}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16"
         >
           <div>
@@ -58,8 +59,8 @@ export function EventsBlock({ events, content }: EventsBlockProps) {
               key={event.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter(stagger(i))}
             >
               <article
                 aria-label={event.title}

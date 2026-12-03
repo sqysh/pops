@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { enter } from '@/app/lib/constants/motion'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/venues'
 
@@ -295,7 +296,7 @@ function SeatRowUI({
   onActivate: (row: string, seat: SeatConfig, e: React.MouseEvent | React.TouchEvent) => void
   onDeactivate: () => void
 }) {
-  const baseDelay = rowIdx * 0.025
+  const baseDelay = rowIdx * 0.015
   return (
     <div className="flex items-center gap-0.5 justify-center">
       <span className="text-[9px] font-mono text-white w-3 text-right shrink-0">{row.label}</span>
@@ -485,7 +486,7 @@ export default function OperaHouseMainFloor({ content }: { content?: unknown }) 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
+        transition={enter(0.3)}
         className="flex flex-wrap gap-3 760:gap-4 mt-4 760:mt-6 justify-center px-4"
       >
         {(Object.entries(TIER_COLORS) as [Tier, (typeof TIER_COLORS)[Tier]][]).map(([tier, colors]) => (

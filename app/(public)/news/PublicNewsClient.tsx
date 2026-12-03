@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Calendar, ArrowRight } from 'lucide-react'
 import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
-import { itemVariants } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
 import Link from 'next/link'
 import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -49,11 +49,10 @@ export default function PublicNewsClient({ news, content }: { news: News[]; cont
           {news.map((article, index) => (
             <motion.article
               key={article.id}
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={itemVariants}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter(stagger(index))}
             >
               <Link
                 href={`/news/${article.id}`}
