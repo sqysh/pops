@@ -319,7 +319,7 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
   return (
     <div className="flex bg-black flex-col items-center py-8 760:py-16 px-2 760:px-4">
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-6 760:mb-10">
+      <motion.div initial={{ y: -10 }} animate={{ y: 0 }} className="text-center mb-6 760:mb-10">
         <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-primary-dark">
           {t('venues_seatmap_opera_eyebrow')}
         </span>
@@ -449,8 +449,8 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
 
       {/* Stage */}
       <motion.div
-        initial={{ opacity: 0, scaleX: 0.5 }}
-        animate={{ opacity: 1, scaleX: 1 }}
+        initial={{ scaleX: 0.5 }}
+        animate={{ scaleX: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="w-48 760:w-80 h-5 bg-surface-dark border border-border-dark flex items-center justify-center mt-6 760:mt-10"
       >
@@ -459,8 +459,8 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
 
       {/* Legend */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{ y: 12 }}
+        animate={{ y: 0 }}
         transition={enter(0.3)}
         className="flex flex-wrap gap-3 760:gap-6 mt-6 760:mt-10 justify-center"
       >

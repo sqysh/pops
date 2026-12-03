@@ -45,8 +45,8 @@ export default function NewsDetailsClient({ article, content }: Props) {
       <div className="max-w-3xl mx-auto px-6 sm:px-10 pb-24 sm:pb-32">
         {/* Back link */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 8 }}
+          animate={{ y: 0 }}
           transition={enter()}
           className="-mt-6 relative z-10 mb-12"
         >
@@ -61,8 +61,8 @@ export default function NewsDetailsClient({ article, content }: Props) {
 
         {/* Article */}
         <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={enter(0.05)}
           aria-labelledby="article-heading"
         >
@@ -125,8 +125,8 @@ export default function NewsDetailsClient({ article, content }: Props) {
 
         {/* Footer */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={enter(0.1)}
           className="mt-16 pt-10 border-t border-white/10 flex items-center justify-between gap-4"
         >

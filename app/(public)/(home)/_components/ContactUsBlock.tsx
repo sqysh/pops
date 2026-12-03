@@ -30,8 +30,8 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
         <div className="max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 1590:max-w-7xl mx-auto w-full">
           {/* Section header */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            whileInView={{ y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={enter()}
             className="flex flex-col items-center text-center mb-16 430:mb-20"
@@ -81,8 +81,8 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
               return (
                 <motion.li
                   key={index}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  whileInView={{ y: 0 }}
                   viewport={REVEAL_VIEWPORT}
                   transition={enter(stagger(index))}
                   className="bg-black/60 backdrop-blur-sm p-6 430:p-8 flex flex-col gap-5 group"
@@ -120,8 +120,8 @@ export const ContactUsBlock = ({ content }: { content?: unknown }) => {
 
           {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            whileInView={{ y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={enter(0.1)}
             className="flex justify-center"

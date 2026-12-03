@@ -25,8 +25,8 @@ export function BashDetails({ content }: { content: unknown }) {
       <div className="relative max-w-4xl mx-auto px-6 text-center">
         {/* Top flourish */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.9 }}
+          whileInView={{ scale: 1 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="mb-8"
@@ -40,8 +40,8 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Main Title */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="mb-8"
@@ -53,8 +53,8 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Event Description */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter(0.05)}
           className="mb-12 space-y-4 text-gray-300 leading-relaxed text-base md:text-lg"
@@ -71,8 +71,8 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Date, Time, Location */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter(0.1)}
           className="mb-12"
@@ -101,8 +101,8 @@ export function BashDetails({ content }: { content: unknown }) {
 
         {/* Bottom flourish */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.9 }}
+          whileInView={{ scale: 1 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="mt-8"

@@ -23,8 +23,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
       <div className="max-w-[320px] 430:max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 1590:max-w-300 mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16"
@@ -56,8 +56,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
           {/* Featured */}
           {featured && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={enter()}
               className="lg:row-span-2 bg-neutral-950"
@@ -122,8 +122,8 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
           {rest.map((article, i) => (
             <motion.div
               key={article.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={enter(stagger(i + 1))}
               className="bg-neutral-950"

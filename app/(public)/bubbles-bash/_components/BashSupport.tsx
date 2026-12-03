@@ -64,8 +64,8 @@ export function BashSupport({ content }: { content: unknown }) {
     <motion.section
       id="support"
       aria-labelledby="support-heading"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={enter()}
       className="mt-32 relative scroll-mt-28"

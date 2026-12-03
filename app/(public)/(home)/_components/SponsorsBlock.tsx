@@ -30,8 +30,8 @@ export const SponsorsBlock = ({ content, sponsors }) => {
       <div className="relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="flex flex-col items-center text-center mb-14 px-4"

@@ -49,8 +49,8 @@ export default function PublicNewsClient({ news, content }: { news: News[]; cont
           {news.map((article, index) => (
             <motion.article
               key={article.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 12 }}
+              whileInView={{ y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={enter(stagger(index))}
             >

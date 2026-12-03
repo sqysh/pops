@@ -98,8 +98,8 @@ export default function NewsletterForm({ content }: { content: unknown }) {
   if (submitted) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 12 }}
+        animate={{ y: 0 }}
         transition={enter()}
         role="status"
         aria-live="polite"

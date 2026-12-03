@@ -61,8 +61,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
               return (
                 <motion.li
                   key={n}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  whileInView={{ y: 0 }}
                   transition={enter(stagger(i))}
                   viewport={REVEAL_VIEWPORT}
                   className="bg-black p-5 430:p-6 flex flex-col gap-2"
@@ -96,8 +96,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
               return (
                 <motion.li
                   key={n}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  whileInView={{ y: 0 }}
                   transition={enter(stagger(index))}
                   viewport={REVEAL_VIEWPORT}
                   className="bg-black flex flex-col"
@@ -163,8 +163,8 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
               return (
                 <motion.li
                   key={n}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  whileInView={{ y: 0 }}
                   transition={enter(stagger(i))}
                   viewport={REVEAL_VIEWPORT}
                   className="bg-black p-5 430:p-6 flex items-start gap-4"

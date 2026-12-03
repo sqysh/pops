@@ -131,7 +131,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
   return (
     <nav ref={headerRef} aria-label={t('nav_header_label')} className="relative z-50 px-3 430:px-4 990:px-8 1200:px-12">
       <div className="w-full flex items-center justify-between h-14 430:h-16 sm:h-20 gap-2">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={enter()} className="shrink-0">
+        <motion.div initial={{ y: 10 }} animate={{ y: 0 }} transition={enter()} className="shrink-0">
           <Link
             href="/"
             aria-label={t('nav_header_logo_label')}
@@ -145,8 +145,8 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           {navLinks.map((link, i) => (
             <motion.div
               key={link.textKey}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: -8 }}
+              animate={{ y: 0 }}
               transition={enter(stagger(i, 0.03))}
             >
               <HeaderNavLink link={link} openTextKey={openTextKey} setOpenTextKey={setOpenTextKey} navContent={navContent} />
@@ -155,8 +155,8 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={enter(0.1)}
           className="flex items-center gap-1.5 430:gap-2 shrink-0"
         >

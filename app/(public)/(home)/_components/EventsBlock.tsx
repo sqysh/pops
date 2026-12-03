@@ -24,8 +24,8 @@ export function EventsBlock({ events, content }: EventsBlockProps) {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16"
@@ -57,8 +57,8 @@ export function EventsBlock({ events, content }: EventsBlockProps) {
           {published.map((event, i) => (
             <motion.li
               key={event.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={enter(stagger(i))}
             >

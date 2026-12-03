@@ -358,7 +358,7 @@ export default function ParrishHsSeatmap({ content }: { content?: unknown }) {
   return (
     <div className="flex bg-black flex-col items-center py-8 760:py-16 px-2 760:px-4">
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-6 760:mb-10">
+      <motion.div initial={{ y: -10 }} animate={{ y: 0 }} className="text-center mb-6 760:mb-10">
         <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-primary-dark">
           {t('venues_seatmap_parrish_eyebrow')}
         </span>
@@ -393,8 +393,8 @@ export default function ParrishHsSeatmap({ content }: { content?: unknown }) {
 
       {/* Stage */}
       <motion.div
-        initial={{ opacity: 0, scaleX: 0.9 }}
-        animate={{ opacity: 1, scaleX: 1 }}
+        initial={{ scaleX: 0.9 }}
+        animate={{ scaleX: 1 }}
         transition={{ duration: 0.35 }}
         className="w-56 760:w-80 bg-surface-dark border border-border-dark py-4 760:py-6 text-center mb-8 760:mb-12"
       >

@@ -81,8 +81,9 @@ export const seatInfoVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.2 } }
 }
 
-/* Entrance animations. They stay short and scroll reveals fire a little before the
-   element reaches the screen, so nothing sits invisible while someone scrolls. */
+/* Entrance animations. They only slide (no fade from opacity 0) so content is visible in the
+   server HTML before JS loads and never sits blank while someone scrolls. They stay short and
+   scroll reveals fire a little before the element reaches the screen. */
 export const REVEAL_VIEWPORT = { once: true, margin: '0px 0px 160px 0px' }
 
 export const enter = (delay = 0): Transition => ({ duration: 0.35, ease: [0.16, 1, 0.3, 1], delay })

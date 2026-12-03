@@ -71,8 +71,8 @@ export default function LoginClient({ content, authErrorContent }: { content: un
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 16 }}
+        animate={{ y: 0 }}
         transition={enter()}
         className="relative z-10 w-full max-w-[320px] sm:max-w-sm"
       >

@@ -362,7 +362,7 @@ export default function OperaHouseMainFloor({ content }: { content?: unknown }) 
   return (
     <div className="bg-black text-text-dark flex flex-col items-center py-6 760:py-8 px-2">
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-4 760:mb-6">
+      <motion.div initial={{ y: -10 }} animate={{ y: 0 }} className="text-center mb-4 760:mb-6">
         <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-primary-dark">
           {t('venues_seatmap_opera_eyebrow')}
         </span>
@@ -455,8 +455,8 @@ export default function OperaHouseMainFloor({ content }: { content?: unknown }) 
               </div>
 
               <motion.div
-                initial={{ opacity: 0, scaleX: 0.5 }}
-                animate={{ opacity: 1, scaleX: 1 }}
+                initial={{ scaleX: 0.5 }}
+                animate={{ scaleX: 1 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="w-80 h-5 bg-surface-dark border border-border-dark flex items-center justify-center mt-10"
               >
@@ -484,8 +484,8 @@ export default function OperaHouseMainFloor({ content }: { content?: unknown }) 
 
       {/* Legend */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{ y: 12 }}
+        animate={{ y: 0 }}
         transition={enter(0.3)}
         className="flex flex-wrap gap-3 760:gap-4 mt-4 760:mt-6 justify-center px-4"
       >

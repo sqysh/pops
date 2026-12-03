@@ -22,8 +22,8 @@ export function BashTickets({ content }: { content: unknown }) {
     <motion.section
       id="tickets"
       aria-labelledby="tickets-heading"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={enter()}
       className="mt-32 relative scroll-mt-28"
@@ -36,8 +36,8 @@ export function BashTickets({ content }: { content: unknown }) {
 
       <div className="text-center mb-16 relative">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={enter()}
         >

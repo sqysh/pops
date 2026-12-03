@@ -30,8 +30,8 @@ export const StudentPerformersClient = ({ data }) => {
             <div className="grid grid-cols-1 1200:grid-cols-2 gap-0 items-stretch">
               {/* Image Side */}
               <motion.div
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ x: -16 }}
+                animate={{ x: 0 }}
                 transition={enter()}
                 className="relative order-2 1200:order-1 overflow-hidden min-h-80 430:min-h-96 1200:min-h-0"
               >
@@ -75,8 +75,8 @@ export const StudentPerformersClient = ({ data }) => {
 
               {/* Text Side */}
               <motion.div
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ x: 16 }}
+                animate={{ x: 0 }}
                 transition={enter(0.05)}
                 className="order-1 1200:order-2 bg-black/60 backdrop-blur-sm py-12 990:py-16 flex flex-col justify-center border-t border-white/10 1200:border-t-0 1200:border-l 1200:pl-12"
               >

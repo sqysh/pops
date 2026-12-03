@@ -16,8 +16,8 @@ interface Props {
 export default function TeamMemberCard({ teamMember, index, href }: Props) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={enter(stagger(index))}
     >

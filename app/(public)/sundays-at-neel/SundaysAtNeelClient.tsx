@@ -102,8 +102,8 @@ export const SundaysAtNeelClient = ({ concerts, instances, subscriptions, conten
               {cards.map(({ concert, inst }, i) => (
                 <motion.li
                   key={concert.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  whileInView={{ y: 0 }}
                   viewport={REVEAL_VIEWPORT}
                   transition={enter(stagger(i))}
                   className="flex flex-col gap-4 760:grid 760:grid-rows-subgrid 760:row-span-4"

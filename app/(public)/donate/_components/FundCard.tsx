@@ -9,8 +9,8 @@ export function FundCard({ fund, content }) {
   const { t } = pageCopy(content, pageContent)
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={REVEAL_VIEWPORT}
       transition={enter()}
       className={`group relative bg-surface-dark border border-border-dark transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden`}

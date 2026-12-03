@@ -79,8 +79,8 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
 
             {/* Body */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: 20 }}
+              whileInView={{ x: 0 }}
               viewport={REVEAL_VIEWPORT}
               transition={enter(0.05)}
               className="order-1 1200:order-2 1200:col-span-8 bg-black p-7 430:p-10 990:p-14"
@@ -96,8 +96,8 @@ export const AboutClient = ({ data }: { data?: unknown }) => {
                 {bodyParagraphs.map((paragraph, index) => (
                   <motion.p
                     key={index}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ y: 10 }}
+                    whileInView={{ y: 0 }}
                     viewport={REVEAL_VIEWPORT}
                     transition={enter(stagger(index))}
                     className={`font-lato text-white text-sm 430:text-base leading-relaxed ${
