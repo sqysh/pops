@@ -222,6 +222,16 @@ export const pageContent = {
       section: 'Sponsor & Underwriter Intro'
     },
     {
+      id: 'bash_support_url',
+      type: 'text',
+      label:
+        'Sponsor and underwriter link: every sponsorship and underwriting box opens this public CueBox page, starting with https:// (the boxes are not clickable while this is blank)',
+      value: 'https://thepopsorchestra.app.getcuebox.com/o/21NL0B8D/shows/TFW6M4LD/showtimes/SCKS1L1W/ticket-selection',
+      section: 'Sponsor & Underwriter Intro',
+      optional: true,
+      url: true
+    },
+    {
       id: 'bash_levels_heading',
       type: 'text',
       label: 'Sponsorships heading',
@@ -370,6 +380,14 @@ export const pageContent = {
       section: 'Sponsorship Opportunities'
     },
     {
+      id: 'bash_level_button',
+      type: 'text',
+      label: 'Text at the bottom of each sponsorship box that is still available (leave blank to hide)',
+      value: 'Become a Sponsor',
+      section: 'Sponsorship Opportunities',
+      optional: true
+    },
+    {
       id: 'bash_underwriting_heading',
       type: 'text',
       label: 'Underwriting heading',
@@ -499,6 +517,14 @@ export const pageContent = {
       label: 'Underwriting 4 description',
       value: 'Help set the stage for a spectacular celebration with recognition on event décor signage.',
       section: 'Underwriting Opportunities'
+    },
+    {
+      id: 'bash_underwriter_button',
+      type: 'text',
+      label: 'Text at the bottom of each underwriting box that is still available (leave blank to hide)',
+      value: 'Become an Underwriter',
+      section: 'Underwriting Opportunities',
+      optional: true
     },
     {
       id: 'bash_closing',

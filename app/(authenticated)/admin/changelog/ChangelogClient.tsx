@@ -22,6 +22,17 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.25.0',
+    date: '2026-12-03',
+    summary: 'The Bubbles Bash sponsorship and underwriting boxes are now clickable.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Each sponsorship and underwriting box on the Bubbles Bash page now opens the Bubbles Bash page on the ticketing site, so sponsors and underwriters can sign up without looking for the Get Tickets button. Boxes that are still available say "Become a Sponsor" or "Become an Underwriter". The link and that wording can be changed under Bubbles Bash in Page Content.'
+      }
+    ]
+  },
+  {
     version: '3.24.1',
     date: '2026-12-01',
     summary: 'The staff bar at the top of the public site is now readable by screen readers.',
