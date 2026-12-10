@@ -51,6 +51,12 @@ enum SubscriptionStatus {
   ON_SALE
 }
 
+// LEGACY pages render from their own code and `Page.content`; BLOCKS pages render `Page.published`.
+enum PageMode {
+  LEGACY
+  BLOCKS
+}
+
 // MODELS -------------------------------------
 
 model User {
@@ -212,6 +218,37 @@ model Page {
   createdBy String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  // Page builder. A row with a path is a page on the public site; rows without one
+  // (navigation, footer, error messages) only hold site text in `content`.
+  path  String?  @unique
+  title String   @default("")
+  mode  PageMode @default(LEGACY)
+
+  // `draft` and `published` each hold a page document: { theme, accent, seo, blocks }.
+  // Block shapes are checked in app code, one schema per block type.
+  draft          Json?
+  draftRevision  Int       @default(0) // bumped on every save; a save based on an older revision is refused
+  draftUpdatedAt DateTime?
+  draftUpdatedBy String?
+  published      Json? // null until the first publish, and after the page is taken offline
+  publishedAt    DateTime?
+  publishedBy    String?
+
+  versions PageVersion[]
+}
+
+// Every publish, restore and migration leaves a copy here, so any earlier version can be restored.
+model PageVersion {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  document  Json
+  note      String   @default("") // what made this version, e.g. "Published" or "Migrated from page content"
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  @@index([pageId, createdAt])
 }
 
 model Sponsor {

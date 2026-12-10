@@ -28,6 +28,8 @@ const eslintConfig = defineConfig([
     "types/cache-life.d.ts",
     "types/routes.d.ts",
     "types/validator.ts",
+    // Reference material, not app code (the Studio prototype runs on browser-global React).
+    "docs/**",
   ]),
 ]);
 
