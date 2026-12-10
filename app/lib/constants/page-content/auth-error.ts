@@ -1,7 +1,6 @@
 export const pageContent = {
   slug: 'auth-error',
   content: [
-    { id: 'auth_error_loading', type: 'text', label: 'Text shown while the page loads', value: 'Loading…', section: 'Loading' },
     { id: 'auth_error_logo_text', type: 'text', label: 'Name at the top', value: 'The Pops Orchestra', section: 'Heading' },
     { id: 'auth_error_eyebrow', type: 'text', label: 'Small label above the heading', value: 'All Access', section: 'Heading' },
     { id: 'auth_error_heading', type: 'text', label: 'Heading', value: 'Sign In Error', section: 'Heading' },
