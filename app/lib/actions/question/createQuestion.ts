@@ -6,6 +6,7 @@ import { resend } from '../../resend'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { detectSpam } from '@/app/utils/detectSpam'
 import { isBotSubmission } from '@/app/lib/utils/spam-guard'
+import { recentFromIp } from '@/app/lib/utils/rate-limit'
 import { ActionResult } from '@/app/action.types'
 import { QuestionFormInput, questionSchema } from '../../schemas/question.schema'
 import prisma from '@/prisma/client'
@@ -15,6 +16,7 @@ import { contactSubmissionTemplate } from '../../email-templates/contact-submiss
 // a flood of submissions fills the inbox and the database, and each one sends an email
 const WINDOW_MS = 60 * 60 * 1000
 const MAX_PER_EMAIL = 3
+const MAX_PER_IP = 5
 const MAX_IN_TOTAL = 30
 
 /** Errors are page content ids (contact page, 'Form Messages'); the form shows them with msg(). */
@@ -38,17 +40,18 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
     return { success: true, data: null }
   }
 
+  const context = await getRequestContext()
   const since = new Date(Date.now() - WINDOW_MS)
-  const [fromThisEmail, inTotal] = await Promise.all([
+  const [fromThisEmail, fromThisIp, inTotal] = await Promise.all([
     prisma.question.count({ where: { email: { equals: email, mode: 'insensitive' }, createdAt: { gte: since } } }),
+    recentFromIp(context.ip, 'new question submitted by', WINDOW_MS),
     prisma.question.count({ where: { createdAt: { gte: since } } })
-  ]).catch(() => [0, 0])
+  ]).catch(() => [0, 0, 0])
 
-  if (fromThisEmail >= MAX_PER_EMAIL || inTotal >= MAX_IN_TOTAL) {
+  if (fromThisEmail >= MAX_PER_EMAIL || fromThisIp >= MAX_PER_IP || inTotal >= MAX_IN_TOTAL) {
     return { success: false, error: 'contact_error_too_many', data: null }
   }
 
-  const context = await getRequestContext()
   const isPotentialSpam = detectSpam(message)
 
   const question = await prisma.question

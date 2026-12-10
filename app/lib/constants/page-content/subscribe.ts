@@ -325,6 +325,13 @@ export const pageContent = {
       section: 'Form Messages'
     },
     {
+      id: 'newsletter_error_too_many',
+      type: 'text',
+      label: 'Message when several sign-ups have come from one address in the last hour',
+      value: 'We have received several sign-ups from you already. Please wait a little while and try again.',
+      section: 'Form Messages'
+    },
+    {
       id: 'newsletter_error_generic',
       type: 'text',
       label: 'Message when sending fails for an unknown reason',

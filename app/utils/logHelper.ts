@@ -6,7 +6,9 @@ export async function createLog(level: string, message: string, metadata?: any) 
       data: {
         level,
         message,
-        metadata: metadata ? JSON.stringify(metadata) : undefined
+        // stored as a JSON object (not a string) so it can be searched, e.g. by request.ip;
+        // the round trip turns dates into strings and drops undefined, as before
+        metadata: metadata ? JSON.parse(JSON.stringify(metadata)) : undefined
       }
     })
   } catch (error) {

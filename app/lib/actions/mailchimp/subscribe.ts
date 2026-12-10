@@ -8,6 +8,14 @@ import { subscribeUser } from '@/app/utils/mailchimp.subscribeUser'
 import { ActionResult } from '@/app/action.types'
 import { NewsletterFormInput, newsletterSchema } from '@/app/lib/schemas/newsletter.schema'
 import { isBotSubmission } from '@/app/lib/utils/spam-guard'
+import { recentFromIp } from '@/app/lib/utils/rate-limit'
+import { getRequestContext } from '@/app/utils/parseUserAgent'
+
+// people are added straight to the list with no confirmation email, so one
+// visitor must not be able to sign up address after address
+const WINDOW_MS = 60 * 60 * 1000
+const MAX_PER_IP = 5
+const LOG_MESSAGE = 'new newsletter subscriber'
 
 const INTEREST_IDS = ['05e5e5fd1e', '23e4855071', 'f02e8752c1', '4d63e535d9']
 const PRIVACY_INTEREST_ID = '21dd6933b9'
@@ -49,6 +57,11 @@ export async function subscribeToMailchimp(data: NewsletterFormInput): Promise<A
   // success without writing anything and let the bot leave
   if (isBotSubmission({ website, renderedAt })) {
     return { success: true, data: null }
+  }
+
+  const context = await getRequestContext()
+  if ((await recentFromIp(context.ip, LOG_MESSAGE, WINDOW_MS)) >= MAX_PER_IP) {
+    return { success: false, error: 'newsletter_error_too_many', data: null }
   }
 
   const API_KEY = process.env.MAILCHIMP_API_KEY
@@ -138,10 +151,11 @@ export async function subscribeToMailchimp(data: NewsletterFormInput): Promise<A
     return { success: false, error: 'newsletter_error_subscribe_failed', data: null }
   }
 
-  await createLog('info', `new newsletter subscriber "${firstName} ${lastName}"`, {
+  await createLog('info', `${LOG_MESSAGE} "${firstName} ${lastName}"`, {
     email,
     isNewPatron,
-    interests: [isOption1, isOption2, isOption3, isOption4]
+    interests: [isOption1, isOption2, isOption3, isOption4],
+    request: context
   }).catch(() => null)
 
   return { success: true, data: null }
