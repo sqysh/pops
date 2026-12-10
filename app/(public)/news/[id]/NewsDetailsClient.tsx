@@ -51,7 +51,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
           className="-mt-6 relative z-10 mb-12"
         >
           <Link
-            href="/"
+            href="/news"
             className="inline-flex items-center gap-2 font-heebo text-sm tracking-[0.2em] uppercase text-white/60 hover:text-blaze-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
           className="mt-16 pt-10 border-t border-white/10 flex items-center justify-between gap-4"
         >
           <Link
-            href="/"
+            href="/news"
             className="group inline-flex items-center gap-3 font-heebo text-sm uppercase tracking-[0.25em] text-blaze-text hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
           >
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
