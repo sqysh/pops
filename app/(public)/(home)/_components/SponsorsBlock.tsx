@@ -16,7 +16,23 @@ export const SponsorsBlock = ({ content, sponsors }) => {
 
   const sortedSponsors = sponsors ? [...sponsors].sort((a, b) => parseAmount(b.amount) - parseAmount(a.amount)) : []
 
-  const doubled = [...sortedSponsors, ...sortedSponsors]
+  // Two lanes moving opposite ways: the main sponsors on larger tiles, media sponsors on smaller ones.
+  // Each lane repeats its logos COPIES times and slides by one copy, so even a wide screen never sees
+  // the end of a lane; the speed is set in pixels per second so both lanes feel steady whatever their length.
+  const COPIES = 4
+  const isMedia = (sponsor) => /media/i.test(sponsor.level ?? '')
+  const lanes = [
+    {
+      key: 'main',
+      sponsors: sortedSponsors.filter((s) => !isMedia(s)),
+      tile: 'w-36 h-20 430:w-44 430:h-24 p-4',
+      width: 176,
+      speed: 30,
+      reverse: false
+    },
+    { key: 'media', sponsors: sortedSponsors.filter(isMedia), tile: 'w-28 h-16 p-3', width: 112, speed: 45, reverse: true }
+  ].filter((lane) => lane.sponsors.length > 0)
+  const shift = `-${100 / COPIES}%`
 
   return (
     <section aria-labelledby="sponsors-heading" className="relative py-20 990:py-32 bg-black overflow-hidden">
@@ -62,32 +78,44 @@ export const SponsorsBlock = ({ content, sponsors }) => {
             aria-hidden="true"
           />
 
-          <div className="overflow-hidden" aria-hidden="true">
-            <motion.div
-              className="flex gap-4 items-center"
-              animate={{ x: ['0%', '-50%'] }}
-              transition={{ duration: 40, repeat: Infinity, ease: 'linear', repeatType: 'loop' }}
-              style={{ width: 'max-content' }}
-            >
-              {doubled.map((sponsor, i) => (
-                <a
-                  href={sponsor.externalLink}
-                  target="_blank"
-                  tabIndex={-1}
-                  key={`${sponsor.id}-${i}`}
-                  className="shrink-0 w-28 h-16 bg-white/95 border border-white/10 flex items-center justify-center p-3"
+          <div className="flex flex-col gap-4 430:gap-5" aria-hidden="true">
+            {lanes.map((lane) => (
+              <div key={lane.key} className="overflow-hidden">
+                <motion.div
+                  className="flex gap-4 items-center"
+                  animate={{ x: lane.reverse ? [shift, '0%'] : ['0%', shift] }}
+                  transition={{
+                    duration: (lane.sponsors.length * (lane.width + 16)) / lane.speed,
+                    repeat: Infinity,
+                    ease: 'linear',
+                    repeatType: 'loop'
+                  }}
+                  style={{ width: 'max-content' }}
                 >
-                  <Picture
-                    src={sponsor.filePath}
-                    alt=""
-                    width={112}
-                    height={64}
-                    className="w-full h-full object-contain"
-                    sizes="112px"
-                  />
-                </a>
-              ))}
-            </motion.div>
+                  {Array.from({ length: COPIES }, () => lane.sponsors)
+                    .flat()
+                    .map((sponsor, i) => (
+                      <a
+                        href={sponsor.externalLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={-1}
+                        key={`${sponsor.id}-${i}`}
+                        className={`shrink-0 ${lane.tile} bg-white/95 border border-white/10 flex items-center justify-center`}
+                      >
+                        <Picture
+                          src={sponsor.filePath}
+                          alt=""
+                          width={lane.width}
+                          height={Math.round((lane.width * 9) / 16)}
+                          className="w-full h-full object-contain"
+                          sizes={`${lane.width}px`}
+                        />
+                      </a>
+                    ))}
+                </motion.div>
+              </div>
+            ))}
           </div>
         </div>
 
