@@ -22,6 +22,57 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.26.0',
+    date: '2026-12-10',
+    summary: 'A security tune-up, junk messages kept out of the inbox, cleaner sign-in pages, and better search listings.',
+    changes: [
+      {
+        type: 'fixed',
+        text: 'The photos and videos the site uses can no longer be listed, replaced or deleted by anyone outside the admin. Uploads work as before, and each upload gets its own name so a new file never replaces an old one by accident.'
+      },
+      {
+        type: 'improved',
+        text: 'The website software and its building blocks are updated to versions that close known security problems.'
+      },
+      {
+        type: 'fixed',
+        text: 'Names and messages typed into the public forms can no longer add links or buttons to the emails the orchestra sends, including replies to inquiries.'
+      },
+      {
+        type: 'improved',
+        text: 'Junk messages from the contact form, such as sales pitches and gibberish from automated programs, no longer email info@, appear in Questions or count on the dashboard. They are kept, so a real message caught by mistake can still be found. Questions about tickets, transfers and seats always come through.'
+      },
+      {
+        type: 'improved',
+        text: 'One person can send the contact, camp application and newsletter forms at most 5 times an hour, so a single source can no longer flood them or use up the room meant for everyone else.'
+      },
+      {
+        type: 'fixed',
+        text: 'Staff, musician and board member profiles that are not published no longer show on the public site, including in the previous and next links.'
+      },
+      {
+        type: 'improved',
+        text: 'Signing in with Google now requires an email address Google has confirmed. Everyone was signed out once and needs to sign in again.'
+      },
+      {
+        type: 'fixed',
+        text: 'The sign-in and sign-in problem pages no longer flash the word "Loading…" before they appear. The unused "Text shown while the page loads" wording is gone from both in Page Content.'
+      },
+      {
+        type: 'removed',
+        text: 'The dashboard no longer lists flagged messages, since there is nothing to do with them.'
+      },
+      {
+        type: 'improved',
+        text: 'Search engines now see one name everywhere, The Pops Orchestra of Bradenton and Sarasota, and the home page title and description fit in a search result. Sundays@Neel performances can appear as event listings, and Dr. Robyn Bell, the venues and news articles are described to search engines in more detail.'
+      },
+      {
+        type: 'improved',
+        text: 'Entries on the Logs page are easier to read, laid out field by field.'
+      }
+    ]
+  },
+  {
     version: '3.25.0',
     date: '2026-12-03',
     summary: 'The Bubbles Bash sponsorship and underwriting boxes are now clickable.',
