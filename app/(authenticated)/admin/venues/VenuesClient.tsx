@@ -3,7 +3,7 @@
 import { TableEmptyState, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
 import { COL, COLUMNS } from '@/lib/constants/venue.constants'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
-import { IVenue } from '@/app/types/entities/venue'
+import { IVenue } from '@/types/entities/venue'
 import { useState } from 'react'
 import { VenueRow } from './_components/VenueRow'
 import { VenueDrawer } from '@/app/(authenticated)/admin/venues/_components/VenueDrawer'

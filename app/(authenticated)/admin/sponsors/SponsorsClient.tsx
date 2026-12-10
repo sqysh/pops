@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { formatLevel } from '@/lib/constants/sponsor.constants'
-import { ISponsor } from '@/app/types/entities/sponsor'
+import { ISponsor } from '@/types/entities/sponsor'
 import { ACTIVE_OPTIONS, COL, COLUMNS, LEVEL_ORDER } from '@/lib/constants/sponsor.constants'
 import { SponsorRow } from './_components/SponsorRow'
 import { formatAmount } from '@/app/utils/currency.utils'

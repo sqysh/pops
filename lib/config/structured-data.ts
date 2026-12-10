@@ -1,4 +1,4 @@
-import type { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import type { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { SITE_NAME, SITE_URL, absoluteUrl } from './seo'
 
 const SCHEMA = 'https://schema.org'

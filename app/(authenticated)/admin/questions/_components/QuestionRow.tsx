@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { COL } from '@/lib/constants/question.constants'
-import { IQuestion } from '@/app/types/entities/question'
+import { IQuestion } from '@/types/entities/question'
 import { formatDate } from '@/lib/utils/date.utils'
 
 export function QuestionRow({

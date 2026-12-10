@@ -3,7 +3,7 @@
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
 import { COL, COLUMNS, STATUS_OPTIONS } from '@/lib/constants/question.constants'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
-import { IQuestion } from '@/app/types/entities/question'
+import { IQuestion } from '@/types/entities/question'
 import { useState } from 'react'
 import { QuestionRow } from './_components/QuestionRow'
 import { QuestionDrawer } from './_components/QuestionDrawer'

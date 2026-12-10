@@ -6,7 +6,7 @@ import { AlertCircle, GripVertical, Info, Loader2, Pencil, Plus, Search, X } fro
 import { useSession } from 'next-auth/react'
 import type { TeamMember } from '@prisma/client'
 import { updateTeamMembersOrder } from '@/lib/actions/team/updateTeamMemberOrder'
-import { Role, ROLE_LABELS, ROLES, TeamClientProps } from '@/app/types/entities/team-member'
+import { Role, ROLE_LABELS, ROLES, TeamClientProps } from '@/types/entities/team-member'
 import { TeamMemberDrawer } from '@/app/(authenticated)/admin/team/_components/TeamMemberDrawer'
 import { COL } from '@/lib/constants/team-member.constants'
 import { PROTECTED_TEAM_MEMBER_ID as PROTECTED_MEMBER_ID } from '@/lib/auth/permissions'

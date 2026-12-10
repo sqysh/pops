@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import { COL, formatLevel, levelColor } from '@/lib/constants/sponsor.constants'
-import { ISponsor } from '@/app/types/entities/sponsor'
+import { ISponsor } from '@/types/entities/sponsor'
 import { formatAmount } from '@/app/utils/currency.utils'
 import { formatDate } from '@/lib/utils/date.utils'
 

@@ -3,7 +3,7 @@
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { getActor } from '../user/getActor'
-import { NewsInput } from '@/app/types/entities/news'
+import { NewsInput } from '@/types/entities/news'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'

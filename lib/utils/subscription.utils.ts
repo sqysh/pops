@@ -1,4 +1,4 @@
-import { IPricingTier, ISubscription, ISubscriptionInput } from '@/app/types/entities/subscription.types'
+import { IPricingTier, ISubscription, ISubscriptionInput } from '@/types/entities/subscription.types'
 import { Subscription } from '@prisma/client'
 
 export function serialize(s: Subscription): ISubscription {

@@ -12,7 +12,7 @@ import {
   TYPE_OPTIONS,
   TYPE_ORDER
 } from '@/lib/constants/subscription.constants'
-import { ISubscription } from '@/app/types/entities/subscription.types'
+import { ISubscription } from '@/types/entities/subscription.types'
 import { SubscriptionDrawer } from '@/app/(authenticated)/admin/subscriptions/_components/SubscriptionDrawer'
 import { SubscriptionRow } from './_components/SubscriptionRow'
 

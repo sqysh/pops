@@ -8,7 +8,7 @@ import { getSubscriptions } from '@/lib/actions/subscription'
 import { SUNDAYS_AT_NEEL_PREFIX } from '@/lib/constants/subscription.constants'
 import { SundaysAtNeelClient } from './SundaysAtNeelClient'
 import prisma from '@/prisma/client'
-import { PageField } from '@/app/types/page.types'
+import { PageField } from '@/types/page.types'
 
 export const revalidate = 3600
 

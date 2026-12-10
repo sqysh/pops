@@ -5,7 +5,7 @@ import { Check, GraduationCap, Loader2, Mail, MapPin, Music, Phone, RotateCcw, U
 import { CampStatus } from '@prisma/client'
 import { deleteCampApplication } from '@/lib/actions/camp-applications/deleteCampApplication'
 import { updateCampApplicationStatus } from '@/lib/actions/camp-applications/updateCampApplicationStatus'
-import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
+import { CampApplicationWithRelations } from '@/types/entities/camp-application'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { FormError } from '@/app/(authenticated)/admin/_components/FormField'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'

@@ -2,7 +2,7 @@
 
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
-import { UpdateVenueInput } from '@/app/types/entities/venue'
+import { UpdateVenueInput } from '@/types/entities/venue'
 import { getActor } from '../user/getActor'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'

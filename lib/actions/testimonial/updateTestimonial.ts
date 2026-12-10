@@ -1,6 +1,6 @@
 'use server'
 
-import { TestimonialInput } from '@/app/types/entities/testimonial'
+import { TestimonialInput } from '@/types/entities/testimonial'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'

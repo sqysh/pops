@@ -12,7 +12,7 @@ import {
   MapPin,
   MessageSquare
 } from 'lucide-react'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { formatDateLong, formatTime } from '@/lib/utils/date.utils'
 import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
 import { buildConcertViews, nextBookable, readClientNow, readServerNow, subscribeToNothing } from './_lib/concert-health'

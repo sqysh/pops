@@ -1,4 +1,4 @@
-import { CueBoxEvent } from '@/app/types/cuebox.types'
+import { CueBoxEvent } from '@/types/cuebox.types'
 import { cueboxFetch } from '../../utils/cuebox.utils'
 
 export async function listCueBoxEvents(options?: {

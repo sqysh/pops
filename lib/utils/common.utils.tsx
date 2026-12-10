@@ -1,4 +1,4 @@
-import { SortDir } from '@/app/types/common.types'
+import { SortDir } from '@/types/common.types'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 export function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {

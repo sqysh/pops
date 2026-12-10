@@ -1,4 +1,4 @@
-import { ISubscription, SubscriptionStatus, SubscriptionType } from '@/app/types/entities/subscription.types'
+import { ISubscription, SubscriptionStatus, SubscriptionType } from '@/types/entities/subscription.types'
 
 // Grid template for the full-bleed table rows + header.
 // name (flex) · type · status · visible · updated

@@ -1,6 +1,6 @@
 'use server'
 
-import { NewsInput } from '@/app/types/entities/news'
+import { NewsInput } from '@/types/entities/news'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'

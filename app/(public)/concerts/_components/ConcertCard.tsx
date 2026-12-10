@@ -1,5 +1,5 @@
 import Picture from '@/components/common/Picture'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { motion } from 'framer-motion'
 import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'

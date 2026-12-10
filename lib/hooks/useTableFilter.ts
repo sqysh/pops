@@ -1,4 +1,4 @@
-import { SortDir } from '@/app/types/common.types'
+import { SortDir } from '@/types/common.types'
 import { useState, useMemo } from 'react'
 
 interface SortConfig<T> {

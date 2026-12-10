@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/config/seo'
 import { notFound } from 'next/navigation'
 import prisma from '@/prisma/client'
-import { PageField } from '@/app/types/page.types'
+import { PageField } from '@/types/page.types'
 import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
 import BubbleBashClient from './BubbleBashClient'
 import { JsonLd } from '@/lib/layout/JsonLd'

@@ -9,7 +9,7 @@ import {
   ISubscriptionInput,
   SubscriptionStatus,
   SubscriptionType
-} from '@/app/types/entities/subscription.types'
+} from '@/types/entities/subscription.types'
 import { createSubscription, deleteSubscription, updateSubscription } from '@/lib/actions/subscription'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { DrawerBody } from '@/app/(authenticated)/admin/_components/DrawerElements'

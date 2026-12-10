@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { SiteSetting } from '@prisma/client'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef } from 'react'

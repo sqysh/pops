@@ -1,4 +1,4 @@
-import { CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEventInstance } from '@/types/cuebox.types'
 import { cueboxFetch } from '../../utils/cuebox.utils'
 
 export async function getCueBoxEventInstances(eventId: string) {

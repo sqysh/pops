@@ -1,6 +1,6 @@
 'use server'
 
-import { EventInput } from '@/app/types/entities/event'
+import { EventInput } from '@/types/entities/event'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'

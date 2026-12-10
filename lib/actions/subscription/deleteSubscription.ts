@@ -1,6 +1,6 @@
 'use server'
 
-import { ActionResult } from '@/app/types/common.types'
+import { ActionResult } from '@/types/common.types'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidatePath } from 'next/cache'

@@ -3,7 +3,7 @@
 import { createLog } from '@/app/utils/logHelper'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
-import { TestimonialInput } from '@/app/types/entities/testimonial'
+import { TestimonialInput } from '@/types/entities/testimonial'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { requireStaff, denied } from '@/lib/auth/guards'
 

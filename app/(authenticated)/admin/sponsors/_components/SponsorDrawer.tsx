@@ -1,5 +1,5 @@
 import { EMPTY_SPONSOR_FORM, formatLevel, LEVEL_ORDER, levelColor } from '@/lib/constants/sponsor.constants'
-import { ISponsor } from '@/app/types/entities/sponsor'
+import { ISponsor } from '@/types/entities/sponsor'
 import { useState } from 'react'
 import { createSponsor } from '@/lib/actions/sponsor/createSponsor'
 import uploadFileToFirebase from '@/app/utils/firebase.upload'

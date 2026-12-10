@@ -1,4 +1,4 @@
-import { CustomRequestStatus } from '@/app/types/entities/custom-requests.types'
+import { CustomRequestStatus } from '@/types/entities/custom-requests.types'
 import { AlertCircle, CheckCircle2, Clock, XCircle } from 'lucide-react'
 
 export const STATUS_CONFIG: Record<CustomRequestStatus, { label: string; color: string; icon: React.ReactNode }> = {

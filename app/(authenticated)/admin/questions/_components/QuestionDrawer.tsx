@@ -3,7 +3,7 @@
 import { sendQuestionReply } from '@/lib/actions/question/sendQuestionReply'
 import { deleteQuestion } from '@/lib/actions/question/deleteQuestion'
 import { markQuestionAsResponded } from '@/lib/actions/question/markQuestionAsResponded'
-import { IQuestion } from '@/app/types/entities/question'
+import { IQuestion } from '@/types/entities/question'
 import { useState } from 'react'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { FormError, FormField, FormTextarea } from '@/app/(authenticated)/admin/_components/FormField'

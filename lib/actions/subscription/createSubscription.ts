@@ -1,11 +1,11 @@
 'use server'
 
-import { ISubscription, ISubscriptionInput } from '@/app/types/entities/subscription.types'
+import { ISubscription, ISubscriptionInput } from '@/types/entities/subscription.types'
 import { serialize, validate } from '../../utils/subscription.utils'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidatePath } from 'next/cache'
-import { ActionResult } from '@/app/types/common.types'
+import { ActionResult } from '@/types/common.types'
 import { SUBSCRIPTION_PAGES } from '../../constants/subscription.constants'
 import { requireStaff, deniedResult } from '@/lib/auth/guards'
 
