@@ -6,7 +6,7 @@ export type BlockType = keyof typeof blocks
 
 /** How the add-block menu is organized. Every block type appears exactly once. */
 export const BLOCK_GROUPS = [
-  { name: 'Page basics', types: ['pageHeader', 'hero', 'richText', 'textImage', 'features'] },
+  { name: 'Page basics', types: ['pageHeader', 'hero', 'richText', 'twoColumns', 'textImage', 'features', 'smallPrint'] },
   { name: 'Concerts and events', types: ['concerts', 'packages', 'venues', 'eventHero', 'eventDetails', 'schedule', 'tickets'] },
   { name: 'Fundraising', types: ['funds', 'tiers', 'stats'] },
   { name: 'Photos and video', types: ['video', 'photoGrid'] },
@@ -20,7 +20,7 @@ export const BLOCK_GROUPS = [
  * document only names one. `background` is what the page color is checked against.
  */
 export const THEMES = {
-  pops: { name: 'The Pops', background: '#000000' },
+  pops: { name: 'The Pops', background: '#000000' }, // background matches --color-bg-dark in globals.css
   gala: { name: 'Gala', background: '#040608' }
 } as const
 export type ThemeKey = keyof typeof THEMES

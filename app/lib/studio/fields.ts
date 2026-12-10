@@ -23,6 +23,12 @@ export interface VideoValue {
   src: string
   poster: string
 }
+/** A line in a price list: what it is, an optional note under it, and the amount. */
+export interface PriceRow {
+  label: string
+  note: string
+  amount: string
+}
 
 interface Base<K extends string> {
   key: string
@@ -46,6 +52,7 @@ export type ScalarField =
   | Base<'time'>
   | (Base<'select'> & { options: readonly (readonly [string, string])[] })
   | (Base<'lines'> & { max: number; itemMax?: number })
+  | (Base<'priceRows'> & { max: number })
   | Base<'url'>
   | Base<'youtube'>
 
@@ -79,9 +86,11 @@ type ValueOf<F> = F extends { kind: 'text' | 'textarea' | 'date' | 'time' | 'url
             ? VideoValue
             : F extends { kind: 'lines' }
               ? string[]
-              : F extends { kind: 'list'; itemFields: infer I extends readonly FieldSpec[] }
-                ? Array<{ id: string } & ContentOf<I>>
-                : never
+              : F extends { kind: 'priceRows' }
+                ? PriceRow[]
+                : F extends { kind: 'list'; itemFields: infer I extends readonly FieldSpec[] }
+                  ? Array<{ id: string } & ContentOf<I>>
+                  : never
 
 /** The content type of a block, worked out from its field declarations. */
 export type ContentOf<Fs extends readonly FieldSpec[]> = {
@@ -129,6 +138,11 @@ function scalarSchema(f: ScalarField): z.ZodType {
     }
     case 'lines':
       return z.array(z.string().max(f.itemMax ?? 120)).max(f.max).default([])
+    case 'priceRows':
+      return z
+        .array(z.object({ label: z.string().trim().max(60).default(''), note: z.string().trim().max(120).default(''), amount: z.string().trim().max(20).default('') }))
+        .max(f.max)
+        .default([])
     case 'url':
       return blankOr(safeHref, 'Links must start with https://, /, mailto: or tel:').default('')
     case 'youtube':

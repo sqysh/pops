@@ -220,7 +220,7 @@ import { richFromParagraphs } from './core/rich-text.js'
 
 const $ = (s) => document.querySelector(s)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-const KIND = { text: 'text', textarea: 'long text', rich: 'rich text', link: 'button / link', image: 'image', video: 'video', date: 'date', time: 'time', select: 'choice', lines: 'lines', url: 'web address', youtube: 'YouTube link', list: 'list', note: 'note' }
+const KIND = { text: 'text', textarea: 'long text', rich: 'rich text', link: 'button / link', image: 'image', video: 'video', date: 'date', time: 'time', select: 'choice', lines: 'lines', priceRows: 'price rows', url: 'web address', youtube: 'YouTube link', list: 'list', note: 'note' }
 
 /* ── Views ── */
 const VIEWS = ['blocks', 'documents', 'color']
@@ -242,7 +242,7 @@ function shownWhen(def, f) {
   }
   return parts.join('; ') || 'Always'
 }
-const limit = (f) => (f.kind === 'text' || f.kind === 'textarea' ? `${f.max} characters` : f.kind === 'lines' ? `${f.max} lines` : f.kind === 'list' ? `${f.min}–${f.max} items` : f.kind === 'select' ? f.options.map(([, l]) => l).join(' · ') : '')
+const limit = (f) => (f.kind === 'text' || f.kind === 'textarea' ? `${f.max} characters` : f.kind === 'lines' ? `${f.max} lines` : f.kind === 'priceRows' ? `${f.max} rows` : f.kind === 'list' ? `${f.min}–${f.max} items` : f.kind === 'select' ? f.options.map(([, l]) => l).join(' · ') : '')
 const required = (f) => (f.kind === 'note' ? '' : f.kind === 'list' ? (f.min ? `at least ${f.min}` : 'no') : f.optional ? 'no' : 'yes')
 const row = (def, f, sub) => `<tr>
   <td class="${sub ? 'sub-row' : ''}">${esc(f.label || '(note)')}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}${f.kind === 'note' ? `<span class="hint">${esc(f.text)}</span>` : ''}</td>
@@ -300,6 +300,8 @@ const SCENARIOS = [
   { label: 'CueBox admin link', expect: 'Saves, but publishing stops it: visitors can’t open the CueBox admin.', doc: () => { const b = finishedHero(); b.content.primary = { label: 'Tickets', href: 'https://app.getcuebox.com/o/21NL0B8D/shows' }; return page([b]) }, pass: (r) => r.save.ok && r.errors.some((p) => p.message.includes('CueBox')) },
   { label: 'Older block, missing fields', expect: 'Saves: fields added to a block later fill in with defaults, and unknown fields are dropped. Open “Stored as” to see.', doc: () => { const b = finishedHero(); return page([{ ...b, content: { ...without(b.content, 'secondary'), retired: 'old field' } }]) }, pass: (r) => r.save.ok && 'secondary' in r.save.doc.blocks[0].content && !('retired' in r.save.doc.blocks[0].content) },
   { label: 'One damaged block', expect: 'Save refuses it, but the public page still renders the good blocks and leaves the damaged one out.', doc: () => page([finishedHero(), { id: 'old-marquee', type: 'marquee', content: {} }, finishedText()]), pass: (r) => !r.save.ok && r.read.doc?.blocks.length === 2 && r.read.dropped.length === 1 },
+  { label: 'Two sections, one name', expect: 'Refused on save: two blocks can’t both be called “details”, or links to that section would be ambiguous.', doc: () => page([{ ...finishedHero(), anchor: 'details' }, { ...finishedText(), anchor: 'details' }]), pass: (r) => !r.save.ok },
+  { label: 'Event header, missing section', expect: 'Saves, but publishing stops it: the header’s “Tickets” link points at a section that isn’t on the page.', doc: () => page([{ ...finishedHero(), anchor: 'details' }], { header: 'event', eventHeader: { homeLabel: 'The Pops Home', links: [{ id: 'l1', label: 'Details', anchor: 'details' }, { id: 'l2', label: 'Tickets', anchor: 'tickets' }], button: { label: '', href: '' }, footer: '' } }), pass: (r) => r.save.ok && r.errors.some((p) => p.message.includes('Tickets')) },
   { label: 'Page color adjusted', expect: 'Ready to publish. The color correction is a note for her, not an error.', doc: () => page([finishedHero()], { accent: '#1b1f5c' }), pass: (r) => r.save.ok && r.errors.length === 0 && r.notes.length === 1 }
 ]
 

@@ -52,9 +52,41 @@ export const richText = defineBlock({
   blurb: 'Paragraphs with subheadings, lists and links.',
   variants: [
     { key: 'columns', label: 'Columns', options: [['one', 'One column'], ['two', 'Two columns']] },
-    { key: 'style', label: 'First paragraph', options: [['standard', 'Standard'], ['lead', 'Larger']] }
+    { key: 'style', label: 'First paragraph', options: [['standard', 'Standard'], ['lead', 'Larger']] },
+    { key: 'align', label: 'Alignment', options: [['left', 'Left'], ['center', 'Centered']] }
   ],
-  fields: [optionalHeading(), { key: 'body', kind: 'rich', label: 'Text', placeholder: 'Start writing…' }]
+  fields: [
+    optionalHeading(),
+    { key: 'subheading', kind: 'text', label: 'Line under the heading', max: 120, optional: true, placeholder: 'Line under the heading (optional)' },
+    { key: 'body', kind: 'rich', label: 'Text', placeholder: 'Start writing…' }
+  ]
+})
+
+export const twoColumns = defineBlock({
+  type: 'twoColumns',
+  name: 'Two columns',
+  blurb: 'Two short texts side by side, like a main message and a contact for questions.',
+  variants: [{ key: 'divider', label: 'Line between them', options: [['show', 'Show'], ['hide', 'Hide']] }],
+  fields: [
+    { key: 'leftEyebrow', kind: 'text', label: 'Left: small label', max: 40, optional: true, placeholder: 'Small label (optional)' },
+    { key: 'leftBody', kind: 'rich', label: 'Left: text', placeholder: 'Main message…' },
+    { key: 'rightEyebrow', kind: 'text', label: 'Right: small label', max: 40, optional: true, placeholder: 'Small label (optional)' },
+    { key: 'rightBody', kind: 'rich', label: 'Right: text', placeholder: 'Second message…' },
+    {
+      key: 'rightLinks', kind: 'list', label: 'Right: links', itemLabel: 'Link', min: 0, max: 4, optional: true,
+      note: 'Shown under the right-hand text, like an email address and a phone number.',
+      itemFields: [{ key: 'link', kind: 'link', label: 'Link' }]
+    },
+    { key: 'rightSignature', kind: 'text', label: 'Right: name under the links', max: 60, optional: true, placeholder: 'Contact name (optional)' }
+  ]
+})
+
+export const smallPrint = defineBlock({
+  type: 'smallPrint',
+  name: 'Small print',
+  blurb: 'Legal notices and registration statements, set small at the foot of a page.',
+  variants: [],
+  fields: [{ key: 'text', kind: 'textarea', label: 'Text', max: 1200, placeholder: 'Legal notice' }]
 })
 
 export const textImage = defineBlock({
@@ -181,7 +213,10 @@ export const eventDetails = defineBlock({
   type: 'eventDetails',
   name: 'Event details',
   blurb: 'Date, time and venue with a map link and add-to-calendar, made from what you type.',
-  variants: [{ key: 'layout', label: 'Layout', options: [['invitation', 'Invitation'], ['split', 'Text and card']] }],
+  variants: [
+    { key: 'layout', label: 'Layout', options: [['invitation', 'Invitation'], ['split', 'Text and card']] },
+    { key: 'links', label: 'Calendar and directions links', options: [['show', 'Show'], ['hide', 'Hide']] }
+  ],
   fields: [
     eyebrow,
     heading(70),
@@ -247,20 +282,23 @@ export const funds = defineBlock({
   variants: [{ key: 'layout', label: 'Layout', options: [['grid', 'Grid'], ['rows', 'Rows']] }],
   fields: [
     eyebrow,
-    heading(),
+    optionalHeading(),
     intro,
     {
       key: 'cards', kind: 'list', label: 'Ways to give', itemLabel: 'Way to give', min: 1, max: 8, library: 'photos',
       itemFields: [
+        { key: 'color', kind: 'select', label: 'Card color', options: [['accent', 'Page color'], ['violet', 'Violet'], ['sky', 'Sky'], ['amber', 'Amber'], ['emerald', 'Emerald'], ['neutral', 'Neutral']] },
         { key: 'image', kind: 'image', label: 'Photo', optional: true },
         { key: 'label', kind: 'text', label: 'Small label', max: 40, optional: true, placeholder: 'Small label (optional)' },
-        { key: 'title', kind: 'text', label: 'Title', max: 60, placeholder: 'Title' },
-        { key: 'description', kind: 'textarea', label: 'Description', max: 400, placeholder: 'What this gift does' },
-        { key: 'options', kind: 'lines', label: 'Options or amounts', max: 8, itemMax: 120, placeholder: 'Add an option, like “Section chair · $1,000”' },
-        { key: 'note', kind: 'text', label: 'Note', max: 200, optional: true, placeholder: 'Note (optional)' },
+        { key: 'title', kind: 'textarea', label: 'Title', max: 60, placeholder: 'Title', hint: 'Press Enter to break the title onto a second line.' },
+        { key: 'description', kind: 'textarea', label: 'Description', max: 600, placeholder: 'What this gift does' },
+        { key: 'prices', kind: 'priceRows', label: 'Prices', max: 8, optional: true, hint: 'Each row has a name, an optional note under it, and an amount.' },
+        { key: 'extras', kind: 'lines', label: 'Bullet points', max: 8, itemMax: 120, optional: true, placeholder: 'Add a point' },
+        { key: 'note', kind: 'textarea', label: 'Note', max: 300, optional: true, placeholder: 'Note (optional)' },
         { key: 'button', kind: 'link', label: 'Button' }
       ]
-    }
+    },
+    { key: 'secureNote', kind: 'text', label: 'Line under web buttons', max: 60, optional: true, placeholder: 'Secure checkout (optional)', hint: 'Shown under each button that opens a web page, not under email buttons.' }
   ]
 })
 
@@ -431,9 +469,10 @@ export const contact = defineBlock({
   type: 'contact',
   name: 'Contact',
   blurb: 'A closing line with phone, email and website. They become tap-to-call and email links.',
-  variants: [{ key: 'layout', label: 'Layout', options: [['strip', 'Closing line'], ['columns', 'Columns']] }],
+  variants: [{ key: 'layout', label: 'Layout', options: [['strip', 'Closing line'], ['columns', 'Columns'], ['bar', 'Questions bar']] }],
   fields: [
     { key: 'closing', kind: 'text', label: 'Closing line', max: 80 },
+    { key: 'body', kind: 'textarea', label: 'Text under it', max: 240, optional: true, placeholder: 'A sentence about who to call (optional)', when: (v) => v.layout === 'bar' },
     { key: 'phone', kind: 'text', label: 'Phone', max: 30, optional: true, placeholder: 'Phone (optional)', hint: 'Becomes a tap-to-call link once it has 10 digits.' },
     { key: 'email', kind: 'text', label: 'Email', max: 80, optional: true, placeholder: 'Email (optional)' },
     { key: 'website', kind: 'text', label: 'Website', max: 80, optional: true, placeholder: 'Website (optional)' },

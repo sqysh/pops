@@ -54,6 +54,8 @@ refuse('a layout the block does not offer', doc([{ ...hero, variant: { layout: '
 refuse('two blocks with one id', doc([hero, { ...newBlock('cta'), id: hero.id }]))
 refuse('raw HTML in rich text', doc([{ ...newBlock('richText'), content: { heading: '', body: '<p>hi</p>' } }]))
 refuse('an invalid page color', doc([hero], { accent: 'red' }))
+refuse('two sections with one name', doc([{ ...hero, anchor: 'details' }, { ...newBlock('cta'), anchor: 'details' }]))
+refuse('a section name with spaces or capitals', doc([{ ...hero, anchor: 'Event Details' }]))
 
 heading('Reading stored pages')
 const older = parseDocument(doc([{ id: 'a1', type: 'cta', content: { heading: 'Give', stray: 'x' } }]))
@@ -71,6 +73,11 @@ rule(messages(doc([newBlock('people', { source: 'live' })])).every((m) => !m.inc
 const admin = newBlock('tickets')
 admin.content.button = { label: 'Buy', href: 'https://app.getcuebox.com/o/123/shows' }
 rule(messages(doc([admin])).some((m) => m.includes('CueBox admin')), 'a CueBox admin link is caught before publishing')
+const eventPage = (blocks, links) => doc(blocks, { header: 'event', eventHeader: { homeLabel: 'Home', links, button: { label: '', href: '' }, footer: '' } })
+const details = { ...newBlock('divider'), anchor: 'details' }
+rule(!messages(eventPage([details], [{ id: 'l1', label: 'Details', anchor: 'details' }])).some((m) => m.startsWith('Event header')), 'an event header link to a section on the page is fine')
+rule(messages(eventPage([details], [{ id: 'l1', label: 'Tickets', anchor: 'tickets' }])).some((m) => m.includes('isn’t on the page')), 'an event header link to a missing section blocks publishing')
+rule(messages(eventPage([{ ...details, hidden: true }, newBlock('divider')], [{ id: 'l1', label: 'Details', anchor: 'details' }])).some((m) => m.includes('isn’t on the page')), 'an event header link to a hidden section blocks publishing')
 
 heading('Page color')
 for (const [hex, bg] of [['#1b1f5c', '#000000'], ['#ffd200', '#ffffff'], ['#d4af37', '#040608']]) {
