@@ -1,0 +1,413 @@
+<title>Studio Core Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky header with three views; each view is a two-pane workbench that stacks on phones. */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --sunk: #eef1f5; --line: #dbe0e8; --line-strong: #bcc4d0;
+  --ink: #141922; --muted: #586172; --faint: #8790a0;
+  --accent: #2150cf; --accent-soft: #e3e9fb;
+  --ok: #1d7a45; --ok-soft: #e3f4ea; --bad: #b4372a; --bad-soft: #fbe8e5; --note: #8a5b00; --note-soft: #fbf1dc;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1015; --panel: #151920; --sunk: #10141a; --line: #262c37; --line-strong: #3a4250;
+    --ink: #e6e9ef; --muted: #9aa3b2; --faint: #6c7584; --accent: #7d9cff; --accent-soft: #1c2643;
+    --ok: #5fd08f; --ok-soft: #13291d; --bad: #ff8576; --bad-soft: #33181a; --note: #f0bf5a; --note-soft: #2d2412;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1015; --panel: #151920; --sunk: #10141a; --line: #262c37; --line-strong: #3a4250;
+  --ink: #e6e9ef; --muted: #9aa3b2; --faint: #6c7584; --accent: #7d9cff; --accent-soft: #1c2643;
+  --ok: #5fd08f; --ok-soft: #13291d; --bad: #ff8576; --bad-soft: #33181a; --note: #f0bf5a; --note-soft: #2d2412;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 12.5px; }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.head-in { max-width: 1240px; margin: 0 auto; padding-block: 14px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 10px; }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+h1 { margin: 0; font-size: 17px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; }
+nav { display: flex; gap: 4px; overflow-x: auto; }
+nav a { padding: 9px 12px 11px; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+main { max-width: 1240px; margin: 0 auto; padding-block: 22px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.view { display: none; }
+.view.on { display: block; }
+.lede { margin: 0 0 18px; color: var(--muted); max-width: 72ch; }
+.lede code { color: var(--ink); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.card h3 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); display: flex; align-items: center; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font: 600 12px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.note { background: var(--note-soft); color: var(--note); }
+.pill.plain { background: var(--sunk); color: var(--muted); }
+pre { margin: 0; max-height: 420px; overflow: auto; padding: 12px; background: var(--sunk); border: 1px solid var(--line); border-radius: 9px; font: 12px/1.55 var(--mono); white-space: pre; }
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.list .msg { overflow-wrap: anywhere; }
+.empty { color: var(--muted); margin: 0; }
+
+/* Blocks */
+.blocks { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 18px; align-items: start; }
+.side { position: sticky; top: 112px; display: grid; gap: 14px; max-height: calc(100vh - 130px); overflow: auto; padding-right: 4px; }
+.side h4 { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.side button { display: block; width: 100%; text-align: left; padding: 6px 10px; border: 0; border-radius: 8px; background: none; cursor: pointer; color: var(--muted); }
+.side button:hover { background: var(--sunk); color: var(--ink); }
+.side button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.picker { display: none; }
+.block-head { display: grid; gap: 4px; margin-bottom: 14px; }
+.block-head h2 { margin: 0; font-size: 22px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.block-head p { margin: 0; color: var(--muted); }
+.stack { display: grid; gap: 14px; }
+.layouts { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.layouts div { display: grid; gap: 6px; }
+.layouts b { font-weight: 500; font-size: 13px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+td.sub-row { padding-left: 28px; color: var(--muted); }
+td .hint { display: block; color: var(--faint); font-size: 12px; margin-top: 2px; }
+.kind { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Save and publish */
+.scenarios { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.scenarios button { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 13px; }
+.scenarios button:hover { border-color: var(--line-strong); }
+.scenarios button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.all-row { display: grid; gap: 10px; margin-bottom: 14px; justify-items: start; }
+.run-all { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: var(--panel); font-weight: 500; cursor: pointer; }
+#all-out:empty { display: none; }
+#all-out { width: 100%; }
+.expect { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 11px 14px; margin-bottom: 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.expect span { color: var(--muted); }
+.bench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.editor { display: grid; gap: 8px; }
+.editor label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+textarea { width: 100%; min-height: 520px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font: 12px/1.55 var(--mono); resize: vertical; tab-size: 2; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.json-error { color: var(--bad); font-size: 13px; margin: 0; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 500; }
+details pre { margin-top: 10px; }
+
+/* Page color */
+.color { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field > label, .field > span { font-size: 12.5px; font-weight: 500; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row input[type="color"] { width: 44px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.row input[type="text"], select { height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatches button { width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+.chips { display: grid; gap: 10px; }
+.chip { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.chip i { width: 40px; height: 40px; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .35); }
+.chip small { display: block; color: var(--muted); }
+.preview { margin-top: 14px; border-radius: 12px; padding: 28px 22px; display: grid; gap: 14px; justify-items: start; font-family: var(--sans); }
+.preview .eyebrow { font: 700 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.preview .rule { width: 120px; height: 2px; }
+.preview .btn { padding: 12px 20px; font: 700 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; border-radius: 3px; }
+.preview .copy { color: #e9e6e0; max-width: 46ch; margin: 0; }
+
+@media (max-width: 860px) {
+  .blocks, .bench, .color { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .picker { display: block; margin-bottom: 14px; }
+  .picker select { width: 100%; }
+  textarea { min-height: 360px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header>
+  <div class="head-in">
+    <div class="title">
+      <h1>Studio Core Lab</h1>
+      <span class="sub">Runs the real <code>app/lib/studio</code> code from the <code>page-builder</code> branch, with zod 4.6.7.</span>
+    </div>
+    <nav aria-label="Views">
+      <a href="#blocks" data-view="blocks">Blocks</a>
+      <a href="#documents" data-view="documents">Save and publish</a>
+      <a href="#color" data-view="color">Page color</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="view-blocks" aria-labelledby="blocks-title">
+    <p class="lede" id="blocks-title">Every block Robyn can add, read straight from the registry. The fields table is what the editor's settings panel will show, the limits are what a save enforces, and “Required” is what publishing checks.</p>
+    <div class="picker"><select id="block-select" aria-label="Block"></select></div>
+    <div class="blocks">
+      <aside class="side" id="block-list" aria-label="Blocks"></aside>
+      <div id="block-detail" class="stack"><p class="empty">Loading the Studio code…</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-documents" aria-labelledby="docs-title">
+    <p class="lede" id="docs-title">Edit a page document and watch the three checks run on every keystroke: <b>Save</b> (<code>parseDocument</code>, the shape every save must have), <b>Publish</b> (<code>publishProblems</code>, what stops a draft going live) and <b>Public page</b> (<code>readDocument</code>, what visitors would get). Pick a scenario to load an example.</p>
+    <div class="scenarios" id="scenarios" role="group" aria-label="Scenarios"></div>
+    <div class="all-row"><button type="button" class="run-all" id="run-all">Check all scenarios</button><div id="all-out" aria-live="polite"></div></div>
+    <div class="expect" id="expect" aria-live="polite"></div>
+    <div class="bench">
+      <div class="editor">
+        <label for="doc">Page document (JSON)</label>
+        <textarea id="doc" spellcheck="false"></textarea>
+        <p class="json-error" id="json-error" role="alert" hidden></p>
+      </div>
+      <div class="stack" id="results"><p class="empty">Loading the Studio code…</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-color" aria-labelledby="color-title">
+    <p class="lede" id="color-title">The one color Robyn can pick per page. <code>accentColors</code> keeps buttons and rules at 3:1 contrast against the page and colored text at 4.5:1, lightening on dark pages and darkening on light ones. Try a dark navy on The Pops, or yellow on a white background.</p>
+    <div class="color">
+      <div class="card">
+        <div class="field">
+          <label for="theme">Theme</label>
+          <select id="theme"></select>
+        </div>
+        <div class="field">
+          <label for="bg">Page background</label>
+          <div class="row"><input type="color" id="bg-pick" aria-label="Pick background"><input type="text" id="bg" class="mono" maxlength="7"></div>
+        </div>
+        <div class="field">
+          <label for="pick">Page color she picks</label>
+          <div class="row"><input type="color" id="pick-color" aria-label="Pick page color"><input type="text" id="pick" class="mono" maxlength="7"></div>
+        </div>
+        <div class="field">
+          <span>Studio’s swatches</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+      </div>
+      <div class="card" id="color-out" aria-live="polite"><p class="empty">Loading the Studio code…</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Show the right view straight away; the module fills it in once the Studio code has loaded.
+  ;(function () {
+    var views = ['blocks', 'documents', 'color']
+    var h = location.hash.slice(1)
+    var v = views.indexOf(h) >= 0 ? h : h === 'run-all' ? 'documents' : 'blocks'
+    document.getElementById('view-' + v).classList.add('on')
+    var link = document.querySelector('nav a[data-view="' + v + '"]')
+    if (link) link.setAttribute('aria-current', 'page')
+  })()
+</script>
+<script type="module">
+import { BLOCKS, BLOCK_GROUPS, THEMES } from './core/registry.js'
+import { emptyDocument, newBlock, parseDocument, publishProblems, readDocument } from './core/document.js'
+import { accentColors, contrast } from './core/accent.js'
+import { richFromParagraphs } from './core/rich-text.js'
+
+const $ = (s) => document.querySelector(s)
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const KIND = { text: 'text', textarea: 'long text', rich: 'rich text', link: 'button / link', image: 'image', video: 'video', date: 'date', time: 'time', select: 'choice', lines: 'lines', url: 'web address', youtube: 'YouTube link', list: 'list', note: 'note' }
+
+/* ── Views ── */
+const VIEWS = ['blocks', 'documents', 'color']
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'blocks'
+  for (const id of VIEWS) $('#view-' + id).classList.toggle('on', id === v)
+  document.querySelectorAll('nav a').forEach((a) => (a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')))
+}
+addEventListener('hashchange', route)
+
+/* ── Blocks ── */
+const defaults = (def) => Object.fromEntries(def.variants.map((g) => [g.key, g.options[0][0]]))
+function shownWhen(def, f) {
+  if (!f.when) return 'Always'
+  const parts = []
+  for (const g of def.variants) {
+    const yes = g.options.filter(([v]) => f.when({ ...defaults(def), [g.key]: v })).map(([, l]) => l)
+    if (yes.length && yes.length < g.options.length) parts.push(`${g.label}: ${yes.join(', ')}`)
+  }
+  return parts.join('; ') || 'Always'
+}
+const limit = (f) => (f.kind === 'text' || f.kind === 'textarea' ? `${f.max} characters` : f.kind === 'lines' ? `${f.max} lines` : f.kind === 'list' ? `${f.min}–${f.max} items` : f.kind === 'select' ? f.options.map(([, l]) => l).join(' · ') : '')
+const required = (f) => (f.kind === 'note' ? '' : f.kind === 'list' ? (f.min ? `at least ${f.min}` : 'no') : f.optional ? 'no' : 'yes')
+const row = (def, f, sub) => `<tr>
+  <td class="${sub ? 'sub-row' : ''}">${esc(f.label || '(note)')}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}${f.kind === 'note' ? `<span class="hint">${esc(f.text)}</span>` : ''}</td>
+  <td><span class="kind">${KIND[f.kind]}</span></td>
+  <td class="tabular">${esc(limit(f))}</td>
+  <td>${required(f)}</td>
+  <td>${esc(shownWhen(def, f))}</td>
+</tr>`
+
+function showBlock(type) {
+  const def = BLOCKS[type]
+  document.querySelectorAll('#block-list button').forEach((b) => b.setAttribute('aria-current', b.dataset.type === type))
+  $('#block-select').value = type
+  const rows = def.fields.flatMap((f) => [row(def, f), ...(f.kind === 'list' ? f.itemFields.map((s) => row(def, s, true)) : [])]).join('')
+  $('#block-detail').innerHTML = `
+    <div class="block-head">
+      <h2>${esc(def.name)} <span class="pill plain mono">${esc(def.type)}</span>${def.live ? `<span class="pill note">reads ${esc(def.live)}</span>` : ''}</h2>
+      <p>${esc(def.blurb)}</p>
+    </div>
+    <div class="card"><h3>Layouts she can choose</h3>
+      <div class="layouts">${def.variants.map((g) => `<div><b>${esc(g.label)}</b><span class="opts">${g.options.map(([, l], i) => `<span class="pill ${i ? 'plain' : 'ok'}">${esc(l)}${i ? '' : ' · default'}</span>`).join('')}</span></div>`).join('') || '<p class="empty">None</p>'}</div>
+    </div>
+    <div class="card"><h3>Fields</h3>${def.fields.length ? `<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Limit</th><th>Required</th><th>Shown when</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">No fields. Only the layout choices above.</p>'}</div>
+    <div class="card"><h3>A new ${esc(def.name)} block, as stored</h3><pre>${esc(JSON.stringify(newBlock(type), null, 2))}</pre></div>`
+}
+$('#block-list').innerHTML = BLOCK_GROUPS.map((g) => `<div><h4>${esc(g.name)}</h4>${g.types.map((t) => `<button type="button" data-type="${t}">${esc(BLOCKS[t].name)}</button>`).join('')}</div>`).join('')
+$('#block-select').innerHTML = BLOCK_GROUPS.map((g) => `<optgroup label="${esc(g.name)}">${g.types.map((t) => `<option value="${t}">${esc(BLOCKS[t].name)}</option>`).join('')}</optgroup>`).join('')
+$('#block-list').addEventListener('click', (e) => e.target.dataset.type && showBlock(e.target.dataset.type))
+$('#block-select').addEventListener('change', (e) => showBlock(e.target.value))
+showBlock('hero')
+
+/* ── Save and publish ── */
+const page = (blocks, extra = {}) => ({ ...emptyDocument(), ...extra, blocks })
+const finishedHero = () => {
+  const b = newBlock('hero', { layout: 'type' })
+  Object.assign(b.content, { eyebrow: 'Annual fundraising dinner', heading: 'Bubbles Bash 2027', subheading: 'An evening of celebration, music and entertainment.', primary: { label: 'Get tickets', href: '/bubbles-bash' } })
+  return b
+}
+const finishedText = () => {
+  const b = newBlock('richText')
+  b.content.body = richFromParagraphs(['Join The Pops Orchestra for an unforgettable evening.', 'Celebrate the orchestra’s impact and help support its future.'])
+  return b
+}
+const without = (o, key) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== key))
+const SCENARIOS = [
+  { label: 'A finished page', expect: 'Saves and is ready to publish.', doc: () => page([finishedHero(), finishedText()]), pass: (r) => r.save.ok && r.errors.length === 0 },
+  { label: 'A brand-new hero', expect: 'Saves, but publishing lists every required field still empty.', doc: () => page([newBlock('hero')]), pass: (r) => r.save.ok && r.errors.length >= 2 },
+  { label: 'Text-only hero, no photo', expect: 'No photo needed: the photo field only applies to photo layouts.', doc: () => page([finishedHero()]), pass: (r) => r.save.ok && !r.errors.some((p) => p.message.includes('photo')) },
+  { label: 'Hidden block', expect: 'A hidden, unfinished block isn’t checked, because visitors won’t see it.', doc: () => page([finishedHero(), { ...newBlock('cta'), hidden: true }]), pass: (r) => r.save.ok && r.errors.length === 0 },
+  { label: 'Script in a link', expect: 'Refused on save: links must be web, email, phone or site addresses.', doc: () => { const b = finishedHero(); b.content.primary = { label: 'Tickets', href: 'javascript:alert(1)' }; return page([b]) }, pass: (r) => !r.save.ok },
+  { label: 'Pasted inline image', expect: 'Refused on save: images must be uploaded files, never data pasted into the page.', doc: () => { const b = finishedHero(); b.content.image = { src: 'data:image/png;base64,iVBORw0KGgo=', alt: '' }; return page([b]) }, pass: (r) => !r.save.ok },
+  { label: 'Heading too long', expect: 'Refused on save: a hero heading is limited to 64 characters so it can’t break the layout.', doc: () => { const b = finishedHero(); b.content.heading = 'An extraordinarily long heading that keeps going well past the limit'; return page([b]) }, pass: (r) => !r.save.ok },
+  { label: 'Raw HTML as text', expect: 'Refused on save: rich text is stored as data, never as HTML.', doc: () => { const b = finishedText(); b.content.body = '<p onclick="x()">Hello</p>'; return page([b]) }, pass: (r) => !r.save.ok },
+  { label: 'Layout that doesn’t exist', expect: 'Refused on save: a block only takes the layouts it offers.', doc: () => page([{ ...finishedHero(), variant: { layout: 'diagonal' } }]), pass: (r) => !r.save.ok },
+  { label: 'CueBox admin link', expect: 'Saves, but publishing stops it: visitors can’t open the CueBox admin.', doc: () => { const b = finishedHero(); b.content.primary = { label: 'Tickets', href: 'https://app.getcuebox.com/o/21NL0B8D/shows' }; return page([b]) }, pass: (r) => r.save.ok && r.errors.some((p) => p.message.includes('CueBox')) },
+  { label: 'Older block, missing fields', expect: 'Saves: fields added to a block later fill in with defaults, and unknown fields are dropped. Open “Stored as” to see.', doc: () => { const b = finishedHero(); return page([{ ...b, content: { ...without(b.content, 'secondary'), retired: 'old field' } }]) }, pass: (r) => r.save.ok && 'secondary' in r.save.doc.blocks[0].content && !('retired' in r.save.doc.blocks[0].content) },
+  { label: 'One damaged block', expect: 'Save refuses it, but the public page still renders the good blocks and leaves the damaged one out.', doc: () => page([finishedHero(), { id: 'old-marquee', type: 'marquee', content: {} }, finishedText()]), pass: (r) => !r.save.ok && r.read.doc?.blocks.length === 2 && r.read.dropped.length === 1 },
+  { label: 'Page color adjusted', expect: 'Ready to publish. The color correction is a note for her, not an error.', doc: () => page([finishedHero()], { accent: '#1b1f5c' }), pass: (r) => r.save.ok && r.errors.length === 0 && r.notes.length === 1 }
+]
+
+function check(input) {
+  const save = parseDocument(input)
+  const problems = save.ok ? publishProblems(save.doc) : []
+  return { save, errors: problems.filter((p) => p.severity === 'error'), notes: problems.filter((p) => p.severity === 'note'), read: readDocument(input) }
+}
+function runAll() {
+  const results = SCENARIOS.map((s) => ({ s, ok: s.pass(check(JSON.parse(JSON.stringify(s.doc())))) }))
+  const passed = results.filter((x) => x.ok).length
+  $('#all-out').innerHTML = `<div class="card"><h3>All scenarios <span class="pill ${passed === results.length ? 'ok' : 'bad'}" id="all-summary">${passed} of ${results.length} behave as expected</span></h3>
+    <ul class="list">${results.map(({ s, ok }) => `<li><span class="pill ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span><span class="msg"><b>${esc(s.label)}.</b> ${esc(s.expect)}</span></li>`).join('')}</ul></div>`
+}
+$('#run-all').addEventListener('click', runAll)
+
+let current = 0
+function run() {
+  const text = $('#doc').value
+  let input
+  try {
+    input = JSON.parse(text)
+    $('#json-error').hidden = true
+  } catch (e) {
+    $('#json-error').textContent = 'That isn’t valid JSON yet: ' + e.message
+    $('#json-error').hidden = false
+    return
+  }
+  const r = check(input)
+  const { save } = r
+  const problems = [...r.errors, ...r.notes]
+  const name = (b) => (BLOCKS[b.type]?.name ?? b.type) + (b.hidden ? ' (hidden)' : '')
+
+  const sc = SCENARIOS[current]
+  $('#expect').innerHTML = sc
+    ? `<span class="pill ${sc.pass(r) ? 'ok' : 'bad'}">${sc.pass(r) ? '✓ Behaves as expected' : '✗ Not what this scenario expects'}</span><span>${esc(sc.expect)}</span>`
+    : `<span class="pill plain">Your own document</span><span>Edit freely; every check reruns as you type.</span>`
+
+  $('#results').innerHTML = `
+    <div class="card"><h3>Save ${save.ok ? '<span class="pill ok">Saves</span>' : '<span class="pill bad">Refused</span>'}</h3>
+      ${save.ok ? '<p class="empty">The document has a valid shape, so the editor can store it as a draft.</p>' : `<ul class="list">${save.issues.map((i) => { const [path, ...m] = i.split(': '); return `<li><span class="pill bad mono">${esc(path)}</span><span class="msg">${esc(m.join(': '))}</span></li>` }).join('')}</ul>`}
+    </div>
+    <div class="card"><h3>Publish ${!save.ok ? '<span class="pill plain">Fix save first</span>' : r.errors.length ? `<span class="pill bad">${r.errors.length} to fix</span>` : '<span class="pill ok">Ready</span>'}</h3>
+      ${!save.ok ? '<p class="empty">Publishing is only checked once the document saves.</p>' : problems.length ? `<ul class="list">${problems.map((p) => `<li><span class="pill ${p.severity === 'error' ? 'bad' : 'note'}">${p.severity === 'error' ? 'Fix' : 'Note'}</span><span class="msg">${esc(p.message)}</span></li>`).join('')}</ul>` : '<p class="empty">Nothing stops this draft from going live.</p>'}
+    </div>
+    <div class="card"><h3>Public page ${r.read.doc ? `<span class="pill ok">${r.read.doc.blocks.filter((b) => !b.hidden).length} visible</span>` : '<span class="pill bad">Nothing to show</span>'}${r.read.dropped.length ? `<span class="pill bad">${r.read.dropped.length} left out</span>` : ''}</h3>
+      ${r.read.doc ? `<ul class="list">${r.read.doc.blocks.map((b, i) => `<li><span class="pill plain tabular">${i + 1}</span><span class="msg">${esc(name(b))}</span></li>`).join('')}${r.read.dropped.map((d) => `<li><span class="pill bad">Left out</span><span class="msg mono">${esc(d)}</span></li>`).join('')}</ul>` : '<p class="empty">This document can’t be rendered at all.</p>'}
+    </div>
+    ${save.ok ? `<div class="card"><details><summary>Stored as (after the save check fills defaults)</summary><pre>${esc(JSON.stringify(save.doc, null, 2))}</pre></details></div>` : ''}`
+}
+function load(i) {
+  current = i
+  document.querySelectorAll('#scenarios button').forEach((b, j) => b.setAttribute('aria-pressed', j === i))
+  $('#doc').value = JSON.stringify(SCENARIOS[i].doc(), null, 2)
+  run()
+}
+$('#scenarios').innerHTML = SCENARIOS.map((s, i) => `<button type="button" aria-pressed="false" data-i="${i}">${esc(s.label)}</button>`).join('')
+$('#scenarios').addEventListener('click', (e) => e.target.dataset.i && load(+e.target.dataset.i))
+let timer
+$('#doc').addEventListener('input', () => {
+  if (current !== -1) {
+    current = -1
+    document.querySelectorAll('#scenarios button').forEach((b) => b.setAttribute('aria-pressed', 'false'))
+  }
+  clearTimeout(timer)
+  timer = setTimeout(run, 200)
+})
+load(0)
+
+/* ── Page color ── */
+const PRESETS = ['#d4af37', '#e2c39b', '#ff6f5e', '#e3304a', '#e5679f', '#8f6df2', '#3f7be0', '#16a39b', '#2f9e5c', '#1b1f5c', '#ffd200']
+const state = { theme: 'gala', bg: THEMES.gala.background, pick: '#1b1f5c' }
+$('#theme').innerHTML = Object.entries(THEMES).map(([k, t]) => `<option value="${k}">${esc(t.name)} (${t.background})</option>`).join('') + '<option value="custom">Custom background</option>'
+$('#swatches').innerHTML = PRESETS.map((c) => `<button type="button" style="background:${c}" data-c="${c}" aria-label="${c}" title="${c}"></button>`).join('')
+const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v)
+function paint() {
+  $('#theme').value = state.theme
+  $('#bg').value = $('#bg-pick').value = state.bg
+  $('#pick').value = $('#pick-color').value = state.pick
+  const c = accentColors(state.pick, state.bg)
+  const line = (label, hex, target, use) => {
+    const ratio = contrast(hex, label === 'Button text' ? c.accent : state.bg)
+    return `<div class="chip"><i style="background:${hex}"></i><div><b class="mono">${hex}</b><small>${label}: ${use}</small></div><span class="pill ${ratio >= target ? 'ok' : 'bad'} tabular">${ratio.toFixed(2)} : 1</span></div>`
+  }
+  $('#color-out').innerHTML = `
+    <h3>What Studio uses ${c.adjusted ? '<span class="pill note">Adjusted to stay readable</span>' : '<span class="pill ok">Used as picked</span>'}</h3>
+    <div class="chips">
+      ${line('Fill', c.accent, 3, 'buttons, rules, ornaments (needs 3:1 against the page)')}
+      ${line('Text', c.text, 4.5, 'small labels and links in the color (needs 4.5:1)')}
+      ${line('Button text', c.ink, 4.5, 'words on top of the fill (needs 4.5:1 against it)')}
+    </div>
+    <div class="preview" style="background:${state.bg}">
+      <span class="eyebrow" style="color:${c.text}">Annual fundraising dinner</span>
+      <span class="rule" style="background:${c.accent}"></span>
+      <p class="copy" style="color:${contrast('#e9e6e0', state.bg) > 4.5 ? '#e9e6e0' : '#1d1d1d'}">Body text stays in the theme’s own color. Only the accent changes.</p>
+      <span class="btn" style="background:${c.accent};color:${c.ink}">Get tickets</span>
+    </div>`
+}
+$('#theme').addEventListener('change', (e) => { state.theme = e.target.value; if (THEMES[state.theme]) state.bg = THEMES[state.theme].background; paint() })
+$('#bg-pick').addEventListener('input', (e) => { state.bg = e.target.value; state.theme = 'custom'; paint() })
+$('#bg').addEventListener('change', (e) => { if (isHex(e.target.value)) { state.bg = e.target.value.toLowerCase(); state.theme = 'custom' } paint() })
+$('#pick-color').addEventListener('input', (e) => { state.pick = e.target.value; paint() })
+$('#pick').addEventListener('change', (e) => { if (isHex(e.target.value)) state.pick = e.target.value.toLowerCase(); paint() })
+$('#swatches').addEventListener('click', (e) => { if (e.target.dataset.c) { state.pick = e.target.dataset.c; paint() } })
+paint()
+if (location.hash === '#run-all') {
+  history.replaceState(null, '', '#documents')
+  runAll()
+}
+route()
+</script>

@@ -1,0 +1,157 @@
+import { z } from 'zod'
+import { safeHref, safeSrc, youtubeId } from './links.ts'
+import { richTextSchema } from './rich-text.ts'
+import type { RichText } from './rich-text.ts'
+
+/*
+ * A block declares its fields once. The same declaration drives the editor's
+ * settings panel, the validation schema (`contentSchema`) and the TypeScript
+ * type of the block's content (`ContentOf`).
+ */
+
+export type Variant = Record<string, string>
+
+export interface LinkValue {
+  label: string
+  href: string
+}
+export interface ImageValue {
+  src: string
+  alt: string
+}
+export interface VideoValue {
+  src: string
+  poster: string
+}
+
+interface Base<K extends string> {
+  key: string
+  kind: K
+  label: string
+  placeholder?: string
+  hint?: string
+  /** Blank is allowed when publishing; otherwise a blank field blocks the publish. */
+  optional?: boolean
+  /** Shown (and required) only for some layouts, e.g. a photo field when the layout has a photo. */
+  when?: (variant: Variant) => boolean
+}
+
+export type ScalarField =
+  | (Base<'text' | 'textarea'> & { max: number })
+  | Base<'rich'>
+  | Base<'link'>
+  | (Base<'image'> & { library?: 'photos' | 'logos'; altLabel?: string })
+  | Base<'video'>
+  | Base<'date'>
+  | Base<'time'>
+  | (Base<'select'> & { options: readonly (readonly [string, string])[] })
+  | (Base<'lines'> & { max: number; itemMax?: number })
+  | Base<'url'>
+  | Base<'youtube'>
+
+export type ListField = Base<'list'> & {
+  itemLabel: string
+  min: number
+  max: number
+  itemFields: readonly ScalarField[]
+  /** Kept in date or time order on the page, so the editor hides move up and down. */
+  sorted?: boolean
+  library?: 'photos' | 'logos'
+  note?: string
+}
+
+/** Text shown in the settings panel only; stores nothing. */
+export type NoteField = Base<'note'> & { text: string }
+
+export type FieldSpec = ScalarField | ListField | NoteField
+
+type ValueOf<F> = F extends { kind: 'text' | 'textarea' | 'date' | 'time' | 'url' | 'youtube' }
+  ? string
+  : F extends { kind: 'select'; options: readonly (readonly [infer V, string])[] }
+    ? V
+    : F extends { kind: 'rich' }
+      ? RichText
+      : F extends { kind: 'link' }
+        ? LinkValue
+        : F extends { kind: 'image' }
+          ? ImageValue
+          : F extends { kind: 'video' }
+            ? VideoValue
+            : F extends { kind: 'lines' }
+              ? string[]
+              : F extends { kind: 'list'; itemFields: infer I extends readonly FieldSpec[] }
+                ? Array<{ id: string } & ContentOf<I>>
+                : never
+
+/** The content type of a block, worked out from its field declarations. */
+export type ContentOf<Fs extends readonly FieldSpec[]> = {
+  [F in Fs[number] as F extends { kind: 'note' } ? never : F['key']]: ValueOf<F>
+}
+
+const blankOr = (check: (v: string) => boolean, message: string, max = 500) =>
+  z.string().trim().max(max).refine((v) => !v || check(v), message)
+
+export const linkSchema = z.object({
+  label: z.string().trim().max(40).default(''),
+  href: blankOr(safeHref, 'Links must start with https://, /, mailto: or tel:').default('')
+})
+export const imageSchema = z.object({
+  src: blankOr(safeSrc, 'Images must be uploaded files or site images', 2000).default(''),
+  alt: z.string().trim().max(200).default('')
+})
+export const videoSchema = z.object({
+  src: blankOr(safeSrc, 'Videos must be uploaded files or site videos', 2000).default(''),
+  poster: blankOr(safeSrc, 'The video still must be an uploaded file', 2000).default('')
+})
+
+const ID = z.string().regex(/^[\w-]{1,40}$/)
+
+function scalarSchema(f: ScalarField): z.ZodType {
+  switch (f.kind) {
+    case 'text':
+    case 'textarea':
+      return z.string().max(f.max).default('')
+    case 'rich':
+      return richTextSchema.default([])
+    case 'link':
+      return linkSchema.prefault({})
+    case 'image':
+      return imageSchema.prefault({})
+    case 'video':
+      return videoSchema.prefault({})
+    case 'date':
+      return z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]).default('')
+    case 'time':
+      return z.union([z.literal(''), z.string().regex(/^\d{2}:\d{2}$/)]).default('')
+    case 'select': {
+      const values = f.options.map(([v]) => v) as [string, ...string[]]
+      return z.enum(values).default(values[0])
+    }
+    case 'lines':
+      return z.array(z.string().max(f.itemMax ?? 120)).max(f.max).default([])
+    case 'url':
+      return blankOr(safeHref, 'Links must start with https://, /, mailto: or tel:').default('')
+    case 'youtube':
+      return blankOr((v) => !!youtubeId(v), 'That isn’t a YouTube link').default('')
+  }
+}
+
+function shapeOf(fields: readonly FieldSpec[]) {
+  const shape: Record<string, z.ZodType> = {}
+  for (const f of fields) {
+    if (f.kind === 'note') continue
+    if (f.kind === 'list') {
+      const item = z.object({ id: ID, ...shapeOf(f.itemFields) })
+      shape[f.key] = z.array(item).max(f.max).default([])
+    } else shape[f.key] = scalarSchema(f)
+  }
+  return shape
+}
+
+/**
+ * The stored shape of a block's content. Missing fields fill in with their
+ * defaults, so adding a field to a block never breaks pages saved before it.
+ * Whether required fields are filled in is a publish check (see `publishProblems`),
+ * not a shape check, so a half-finished draft always saves.
+ */
+export const contentSchema = (fields: readonly FieldSpec[]) => z.object(shapeOf(fields))
