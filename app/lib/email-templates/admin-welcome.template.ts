@@ -1,3 +1,5 @@
+import { escapeHtml } from './escape'
+
 export const adminWelcomeTemplate = (firstName: string, email: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -52,7 +54,7 @@ export const adminWelcomeTemplate = (firstName: string, email: string) => `
                     </table>
 
                     <h2 style="margin: 0 0 8px 0; font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; line-height: 1.1;">
-                      Hi ${firstName},
+                      Hi ${escapeHtml(firstName)},
                     </h2>
                     <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 24px;">
                       <tr>
@@ -75,7 +77,7 @@ export const adminWelcomeTemplate = (firstName: string, email: string) => `
                     <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 28px;">
                       <tr>
                         <td style="padding: 10px 16px; background-color: #111; border: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.05em;">
-                          ${email}
+                          ${escapeHtml(email)}
                         </td>
                       </tr>
                     </table>

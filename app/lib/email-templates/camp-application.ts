@@ -1,3 +1,5 @@
+import { escapeHtml } from './escape'
+
 export const campApplicationTemplate = (firstName: string, lastName: string, studentEmail: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -38,7 +40,7 @@ export const campApplicationTemplate = (firstName: string, lastName: string, stu
                     <h2 style="margin: 0 0 20px 0; color: #ffffff; font-size: 20px; font-weight: 700;">New Application Received</h2>
 
                     <p style="margin: 0 0 24px 0; color: #94a3b8; font-size: 15px; line-height: 1.7;">
-                      <strong style="color: #e2e8f0;">${firstName} ${lastName}</strong> (${studentEmail}) has submitted a camp application.
+                      <strong style="color: #e2e8f0;">${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong> (${escapeHtml(studentEmail)}) has submitted a camp application.
                     </p>
 
                     <a href="https://thepopsorchestra.org/admin/camp-applications" style="display: inline-block; padding: 13px 28px; background: linear-gradient(90deg, #da0032, #ff9000); color: white; text-decoration: none; border-radius: 8px; font-size: 15px; font-weight: 600;">

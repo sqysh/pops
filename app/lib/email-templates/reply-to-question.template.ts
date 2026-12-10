@@ -1,3 +1,5 @@
+import { escapeHtml } from './escape'
+
 export const replyToQuestionTemplate = (toName: string, replyMessage: string, originalMessage: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -52,7 +54,7 @@ export const replyToQuestionTemplate = (toName: string, replyMessage: string, or
                     </table>
 
                     <h2 style="margin: 0 0 8px 0; font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; line-height: 1.1;">
-                      Hi ${toName.split(' ')[0]},
+                      Hi ${escapeHtml(toName.split(' ')[0])},
                     </h2>
                     <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 24px;">
                       <tr>
@@ -64,7 +66,7 @@ export const replyToQuestionTemplate = (toName: string, replyMessage: string, or
                     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 32px;">
                       <tr>
                         <td style="border-left: 2px solid #ff4d6d; padding-left: 16px;">
-                          <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; white-space: pre-wrap;">${replyMessage}</p>
+                          <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; white-space: pre-wrap;">${escapeHtml(replyMessage)}</p>
                         </td>
                       </tr>
                     </table>
@@ -94,7 +96,7 @@ export const replyToQuestionTemplate = (toName: string, replyMessage: string, or
                       Your original message
                     </p>
                     <p style="margin: 0; font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.7; font-style: italic;">
-                      "${originalMessage}"
+                      "${escapeHtml(originalMessage)}"
                     </p>
                   </td>
                 </tr>

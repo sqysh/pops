@@ -1,3 +1,5 @@
+import { escapeHtml } from './escape'
+
 export const magicLinkTemplate = (url: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -74,7 +76,7 @@ export const magicLinkTemplate = (url: string) => `
                     <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 32px;">
                       <tr>
                         <td style="background: linear-gradient(90deg, #da0032 0%, #ff9000 100%);">
-                          <a href=${url} target="_blank" style="display: inline-block; padding: 14px 32px; color: #ffffff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; text-decoration: none;">
+                          <a href="${escapeHtml(url)}" target="_blank" style="display: inline-block; padding: 14px 32px; color: #ffffff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; text-decoration: none;">
                             Sign In to Your Account
                           </a>
                         </td>
@@ -106,7 +108,7 @@ export const magicLinkTemplate = (url: string) => `
                       Button not working?
                     </p>
                     <p style="margin: 0 0 20px 0; word-break: break-all;">
-                      <a href=${url} style="font-size: 11px; color: #ff9000; text-decoration: none; line-height: 1.6;">${url}</a>
+                      <a href="${escapeHtml(url)}" style="font-size: 11px; color: #ff9000; text-decoration: none; line-height: 1.6;">${escapeHtml(url)}</a>
                     </p>
                     <p style="margin: 0; font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.6;">
                       <span style="color: rgba(255,255,255,0.4);">Didn't request this?</span> You can safely ignore this email — your account will not be affected.
