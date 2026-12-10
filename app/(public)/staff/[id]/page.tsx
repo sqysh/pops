@@ -9,7 +9,7 @@ type Props = { params: Promise<{ id: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  const member = await prisma.teamMember.findUnique({ where: { id } }).catch(() => null)
+  const member = await prisma.teamMember.findFirst({ where: { id, role: 'STAFF', isPublished: true } }).catch(() => null)
   if (!member) return {}
 
   const name = `${member.firstName} ${member.lastName}`
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StaffPage({ params }: Props) {
   const { id } = await params
   const [member, allMembers, page] = await Promise.all([
-    prisma.teamMember.findUnique({ where: { id } }).catch(() => null),
-    prisma.teamMember.findMany({ orderBy: { displayOrder: 'asc' }, where: { role: 'STAFF' } }).catch(() => []),
+    prisma.teamMember.findFirst({ where: { id, role: 'STAFF', isPublished: true } }).catch(() => null),
+    prisma.teamMember.findMany({ orderBy: { displayOrder: 'asc' }, where: { role: 'STAFF', isPublished: true } }).catch(() => []),
     getPage('staff')
   ])
 

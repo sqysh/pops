@@ -27,7 +27,18 @@ const nextConfig: NextConfig = {
   // media in /public keeps its file name when it is replaced, so a week (not a year) is the safe length
   async headers() {
     const week = [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }]
-    return ['/videos', '/images', '/mp3'].map((folder) => ({ source: `${folder}/:path*`, headers: week }))
+    // no other site may frame these pages (so the admin cannot be clickjacked)
+    const security = [
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
+    ]
+    return [
+      { source: '/:path*', headers: security },
+      ...['/videos', '/images', '/mp3'].map((folder) => ({ source: `${folder}/:path*`, headers: week }))
+    ]
   },
   async redirects() {
     return [

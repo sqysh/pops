@@ -25,6 +25,9 @@ export async function handleGoogleCallback(
   account: Account,
   profile?: GoogleProfile
 ): Promise<boolean> {
+  // Accounts are matched by email, so only trust an address Google has verified
+  if (profile?.email_verified !== true) return false
+
   const existingUser = await prisma.user.findUnique({
     where: { email: user.email! },
     include: { accounts: true }

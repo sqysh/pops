@@ -19,6 +19,8 @@ export async function GET(request: Request) {
       time: new Date().toISOString()
     })
   } catch (error) {
-    return Response.json({ status: 'error', error: String(error) }, { status: 503 })
+    // the details stay in the server logs: database errors can name hosts and users
+    console.error('Health check failed:', error)
+    return Response.json({ status: 'error', db: 'unreachable' }, { status: 503 })
   }
 }
