@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { enter } from '@/app/lib/constants/motion'
 import { ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
-import { useSession } from 'next-auth/react'
 import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -30,8 +29,6 @@ export function HomeHero({ content }: { content?: unknown }) {
   const showVideo = pageLoaded && !paused
   // the video stays invisible until it is really playing, so the poster is the first (and largest) thing painted
   const [videoPlaying, setVideoPlaying] = useState(false)
-  const { data: session } = useSession()
-  const isAdmin = session?.user?.role && ['ADMIN', 'CONDUCTOR', 'SUPER_USER'].includes(session.user.role)
 
   const { t } = pageCopy(content, pageContent)
   const heading = t('hero_heading')
@@ -40,9 +37,7 @@ export function HomeHero({ content }: { content?: unknown }) {
     // visible in the page's HTML: fading the whole hero in from nothing hid it until the scripts had run
     <section
       aria-label={t('hero_section_label')}
-      className={`relative w-full min-h-200 h-dvh max-h-1000 overflow-hidden ${
-        isAdmin ? '-mt-16 sm:mt-[-79.5px]' : '-mt-23.5 sm:-mt-28'
-      }`}
+      className="relative w-full min-h-200 h-dvh max-h-1000 overflow-hidden -mt-23.5 sm:-mt-28"
     >
       {/* Poster: always there, and for reduced-motion visitors it is all there is. It is the video's
           first frame, so the video fades in over an identical picture; if the video is re-cut, take
@@ -66,7 +61,9 @@ export function HomeHero({ content }: { content?: unknown }) {
         <video
           key={showVideo ? 'playing' : 'poster'}
           onPlaying={() => setVideoPlaying(true)}
-          className={`absolute inset-x-0 top-0 bottom-[2px] w-full object-cover transition-opacity duration-700 ${
+          // a video ignores `bottom` and keeps its own 16:9 height, so the height is set outright;
+          // without it the video stopped partway down tall screens and sat off-centre on wide ones
+          className={`absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full object-cover transition-opacity duration-700 ${
             videoPlaying ? 'opacity-100' : 'opacity-0'
           }`}
           autoPlay
