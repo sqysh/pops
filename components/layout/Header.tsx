@@ -14,7 +14,7 @@ import { pageContent } from '@/app/lib/constants/page-content/navigation'
 import { useHeaderAtTop } from '@/app/lib/hooks/useHeaderAtTop'
 import LogoSVG from './LogoSVG'
 import { useAppStore } from '@/stores/useAppStore'
-import { LinkSpinner } from '@/components/common/LinkBody'
+import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
 import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
 const NAV_LINK =
@@ -174,7 +174,12 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
                 title="Staff dashboard"
                 className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
               >
-                <LayoutDashboard className="w-5 h-5" aria-hidden="true" />
+                {/* the dashboard takes a moment to load, so the icon turns into a spinner meanwhile */}
+                <LinkBody
+                  icon={<LayoutDashboard className="w-5 h-5" aria-hidden="true" />}
+                  label={null}
+                  spinnerClass="w-5 h-5"
+                />
               </Link>
             )}
           </div>

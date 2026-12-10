@@ -28,7 +28,7 @@ const CHANGELOG: ChangelogEntry[] = [
     changes: [
       {
         type: 'improved',
-        text: 'The staff bar across the top of the public pages is gone, so pages no longer shift down a moment after they load when you are signed in. The Dashboard link is now an icon in the main header, beside the pause button.'
+        text: 'The staff bar across the top of the public pages is gone, so pages no longer shift down a moment after they load when you are signed in. The Dashboard link is now an icon in the main header, beside the pause button. It spins while the dashboard loads, so you can tell it is working.'
       },
       {
         type: 'improved',
