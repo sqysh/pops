@@ -4,6 +4,8 @@ import { getPage } from '@/app/lib/actions/page/getPage'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { pageMetadata, summarize } from '@/app/lib/config/seo'
+import { JsonLd } from '@/app/lib/layout/JsonLd'
+import { newsArticleJsonLd } from '@/app/lib/config/structured-data'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -33,5 +35,10 @@ export default async function NewsDetailsPage({ params }: Props) {
 
   if (!article || !article.isPublished) notFound()
 
-  return <NewsDetailsClient article={article} content={page?.content} />
+  return (
+    <>
+      <JsonLd data={newsArticleJsonLd({ ...article, excerpt: summarize(article.excerpt || article.body) })} />
+      <NewsDetailsClient article={article} content={page?.content} />
+    </>
+  )
 }

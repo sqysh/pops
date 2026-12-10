@@ -362,9 +362,9 @@ export default function ParrishHsSeatmap({ content }: { content?: unknown }) {
         <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-primary-dark">
           {t('venues_seatmap_parrish_eyebrow')}
         </span>
-        <h1 className="font-quicksand font-black text-xl 760:text-2xl text-text-dark mt-1">
+        <h4 className="font-quicksand font-black text-xl 760:text-2xl text-text-dark mt-1">
           {t('venues_seatmap_parrish_heading')}
-        </h1>
+        </h4>
         <p className="text-muted-dark text-xs mt-2">{t('venues_seatmap_parrish_count', { count: allSeats.length })}</p>
       </motion.div>
 

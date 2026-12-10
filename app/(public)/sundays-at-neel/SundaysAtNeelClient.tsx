@@ -7,12 +7,10 @@ import Picture from '@/components/common/Picture'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { ISubscription } from '@/app/types/entities/subscription.types'
-import { formatDateLong, formatTime, isSunday } from '@/app/lib/utils/date.utils'
+import { formatDateLong, formatTime } from '@/app/lib/utils/date.utils'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/sundays-at-neel'
-
-/** The series is every Sunday performance at Neel Performing Arts Center. */
-const VENUE_MATCH = 'neel'
+import { sundaysAtNeelInstances } from './selection'
 
 /** She names them "Sundays@Neel-Two Show Series Subscription", and the heading
  *  above already says the series, so the prefix is noise on the card. */
@@ -44,14 +42,7 @@ export const SundaysAtNeelClient = ({ concerts, instances, subscriptions, conten
   // friendly while the link still dials
   const tel = `+1${phone.replace(/\D/g, '')}`
 
-  // Only what a patron is allowed to see: the concert and the performance both
-  // have to be visible in CueBox.
-  const visible = instances.filter((inst) => {
-    const concert = concerts.find((c) => c.id === inst.eventId)
-    return concert?.isVisibleOnline && inst.isVisibleOnline
-  })
-
-  const selected = visible.filter((inst) => inst.venue?.name?.toLowerCase().includes(VENUE_MATCH) && isSunday(inst.startsAt))
+  const selected = sundaysAtNeelInstances(concerts, instances)
 
   // One card per concert, showing its earliest qualifying performance
   const byEvent = new Map<string, CueBoxEventInstance>()

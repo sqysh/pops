@@ -111,7 +111,7 @@ export const pageContent = {
       id: 'nav_drawer_logo_alt',
       type: 'text',
       label: 'Slide-out menu logo description (alt text)',
-      value: 'The Pops Orchestra of Sarasota and Bradenton',
+      value: 'The Pops Orchestra of Bradenton and Sarasota',
       section: 'Image Descriptions'
     },
     {

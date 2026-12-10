@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 /** The one public address of the site. Canonicals, the sitemap and robots.txt all use it. */
 export const SITE_URL = 'https://www.thepopsorchestra.org'
-export const SITE_NAME = 'The Pops Orchestra of Sarasota and Bradenton'
+/** The orchestra's official name. Use it, in this order, wherever the full name appears. */
+export const SITE_NAME = 'The Pops Orchestra of Bradenton and Sarasota'
 
 export const OG_IMAGE =
   'https://firebasestorage.googleapis.com/v0/b/the-pops-orchestra.firebasestorage.app/o/images%2Frich-preview.png?alt=media&token=9d743b9c-1d75-4290-a057-35f1b45e9e52'

@@ -1,4 +1,7 @@
 import { pageMetadata } from '@/app/lib/config/seo'
+import { JsonLd } from '@/app/lib/layout/JsonLd'
+import { concertEventsJsonLd } from '@/app/lib/config/structured-data'
+import { sundaysAtNeelInstances } from './selection'
 import { listCueBoxEvents } from '@/app/lib/actions/cuebox/listCueBoxEvents'
 import { listCueBoxEventInstances } from '@/app/lib/actions/cuebox/listCueBoxEventInstances'
 import { getSubscriptions } from '@/app/lib/actions/subscription'
@@ -11,7 +14,8 @@ export const revalidate = 3600
 
 export const metadata = pageMetadata({
   title: 'Sundays@Neel',
-  description: 'Sunday afternoon performances at Neel Performing Arts Center.',
+  description:
+    'Sunday afternoon concerts by The Pops Orchestra at Neel Performing Arts Center in Bradenton, with dates, programs and tickets.',
   path: '/sundays-at-neel'
 })
 
@@ -38,13 +42,14 @@ export default async function SundaysAtNeelPage() {
   )
 
   const content = (page?.content as unknown as PageField[]) ?? []
+  const concerts = events.data ?? []
+  const performances = instances.data ?? []
 
   return (
-    <SundaysAtNeelClient
-      concerts={events.data ?? []}
-      instances={instances.data ?? []}
-      subscriptions={subscriptions}
-      content={content}
-    />
+    <>
+      {/* the same performances the page shows, so they can appear as event listings in search */}
+      <JsonLd data={concertEventsJsonLd(concerts, sundaysAtNeelInstances(concerts, performances))} />
+      <SundaysAtNeelClient concerts={concerts} instances={performances} subscriptions={subscriptions} content={content} />
+    </>
   )
 }

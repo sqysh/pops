@@ -4,11 +4,12 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from './lib/config/seo'
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'The Pops Orchestra of Sarasota and Bradenton - Live Classical & Popular Music',
+    // Google shows about 60 characters of a title and 160 of a description
+    default: 'The Pops Orchestra of Bradenton and Sarasota | Live Concerts',
     template: '%s | The Pops Orchestra'
   },
   description:
-    'Professional symphony orchestra serving Sarasota and Bradenton, Florida. Experience live classical music, pops concerts, and family-friendly performances. Affordable tickets, award-winning musicians, and community music education programs.',
+    'Live pops and orchestral concerts in Bradenton and Sarasota, Florida. See the season, get tickets and support music education with The Pops Orchestra.',
   keywords: [
     // Location-specific keywords (most important for local SEO)
     'Sarasota orchestra',
@@ -99,9 +100,9 @@ export const siteMetadata: Metadata = {
     'Gulf Coast orchestra'
   ],
   openGraph: {
-    title: 'The Pops Orchestra of Sarasota and Bradenton - Live Symphony Concerts',
+    title: 'The Pops Orchestra of Bradenton and Sarasota | Live Concerts',
     description:
-      'Award-winning symphony orchestra bringing classical and popular music to Sarasota and Bradenton, Florida. Affordable tickets, family-friendly performances, and world-class musicians. Experience live orchestral music in your community.',
+      'Live pops and orchestral concerts in Bradenton and Sarasota, Florida. See the season, get tickets and support music education with The Pops Orchestra.',
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [
@@ -109,7 +110,7 @@ export const siteMetadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'The Pops Orchestra of Sarasota and Bradenton - Professional Symphony Orchestra in Florida'
+        alt: 'The Pops Orchestra of Bradenton and Sarasota'
       }
     ],
     locale: 'en_US',
@@ -117,9 +118,9 @@ export const siteMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The Pops Orchestra - Sarasota & Bradenton Symphony',
+    title: 'The Pops Orchestra of Bradenton and Sarasota | Live Concerts',
     description:
-      'Experience live classical and pops music in Sarasota and Bradenton. Affordable tickets, family-friendly concerts, professional musicians.',
+      'Live pops and orchestral concerts in Bradenton and Sarasota, Florida. See the season, get tickets and support music education with The Pops Orchestra.',
     images: [OG_IMAGE]
   },
   robots: {

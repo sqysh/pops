@@ -560,14 +560,14 @@ export const pageContent = {
       id: 'bash_logo_alt',
       type: 'text',
       label: 'Logo description (alt text)',
-      value: 'The Pops Orchestra of Sarasota and Bradenton',
+      value: 'The Pops Orchestra of Bradenton and Sarasota',
       section: 'Image Descriptions'
     },
     {
       id: 'bash_sr_home_link',
       type: 'text',
       label: 'Logo link label for screen readers',
-      value: 'The Pops Orchestra of Sarasota and Bradenton — return to homepage',
+      value: 'The Pops Orchestra of Bradenton and Sarasota — return to homepage',
       section: 'Screen Reader Text'
     },
     {

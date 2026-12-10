@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = pageMetadata({
   title: 'Bubbles Bash',
   description:
-    'A sit-down fundraising dinner with The Pops Orchestra of Bradenton & Sarasota. Tickets, sponsorships and underwriting.',
+    'A sit-down fundraising dinner with The Pops Orchestra of Bradenton and Sarasota. Tickets, sponsorships and underwriting.',
   path: '/bubbles-bash'
 })
 

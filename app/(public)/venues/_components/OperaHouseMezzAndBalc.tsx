@@ -323,9 +323,9 @@ export default function OperaHouseMezzAndBalc({ content }: { content?: unknown }
         <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-primary-dark">
           {t('venues_seatmap_opera_eyebrow')}
         </span>
-        <h1 className="font-quicksand font-black text-xl 760:text-2xl text-text-dark mt-1">
+        <h4 className="font-quicksand font-black text-xl 760:text-2xl text-text-dark mt-1">
           {t('venues_seatmap_opera_mezz_heading')}
-        </h1>
+        </h4>
       </motion.div>
 
       {/* Chart — scale down on small screens */}

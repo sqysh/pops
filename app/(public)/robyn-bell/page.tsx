@@ -1,6 +1,8 @@
 import { getPage } from '@/app/lib/actions/page/getPage'
 import { RobynBellClient } from './RobynBellClient'
 import { pageMetadata } from '@/app/lib/config/seo'
+import { JsonLd } from '@/app/lib/layout/JsonLd'
+import { robynBellJsonLd } from '@/app/lib/config/structured-data'
 
 export const metadata = pageMetadata({
   title: 'Robyn Bell, Conductor',
@@ -10,5 +12,10 @@ export const metadata = pageMetadata({
 
 export default async function RobynBellPage() {
   const data = await getPage('robyn-bell')
-  return <RobynBellClient data={data} />
+  return (
+    <>
+      <JsonLd data={robynBellJsonLd} />
+      <RobynBellClient data={data} />
+    </>
+  )
 }

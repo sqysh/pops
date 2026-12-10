@@ -3,7 +3,8 @@ import { SITE_NAME, SITE_URL, absoluteUrl } from './seo'
 
 const SCHEMA = 'https://schema.org'
 
-const PERFORMER = { '@type': 'PerformingGroup', name: 'The Pops Orchestra', url: SITE_URL }
+/** The orchestra as other entries refer to it: the same @id as the home page's full entry. */
+const PERFORMER = { '@type': 'PerformingGroup', '@id': `${SITE_URL}/#orchestra`, name: SITE_NAME, url: SITE_URL }
 
 /** Who we are, for the home page: the orchestra, its address and phone, and the site itself. */
 export const organizationJsonLd = [
@@ -11,8 +12,9 @@ export const organizationJsonLd = [
     '@context': SCHEMA,
     '@type': 'PerformingGroup',
     '@id': `${SITE_URL}/#orchestra`,
-    name: 'The Pops Orchestra of Bradenton and Sarasota',
-    alternateName: ['The Pops Orchestra', SITE_NAME],
+    name: SITE_NAME,
+    // people search for both orders
+    alternateName: ['The Pops Orchestra', 'The Pops Orchestra of Sarasota and Bradenton'],
     url: SITE_URL,
     logo: absoluteUrl('/images/logo-2.png'),
     description:
@@ -149,5 +151,79 @@ export function galaJsonLd(gala: GalaInput) {
     organizer: PERFORMER,
     url: absoluteUrl(gala.path),
     ...(gala.ticketUrl ? { offers: { '@type': 'Offer', url: gala.ticketUrl, priceCurrency: 'USD' } } : {})
+  }
+}
+
+/** Dr. Robyn Bell, for her page, tied to the orchestra she conducts. */
+export const robynBellJsonLd = {
+  '@context': SCHEMA,
+  '@type': 'Person',
+  '@id': `${SITE_URL}/robyn-bell#person`,
+  name: 'Robyn Bell',
+  honorificPrefix: 'Dr.',
+  jobTitle: 'Conductor',
+  url: absoluteUrl('/robyn-bell'),
+  worksFor: PERFORMER
+}
+
+interface VenueInput {
+  name: string
+  /** Stored as one line, e.g. "5840 26th St W, Bradenton, FL 34207". */
+  address: string
+  city: string
+  capacity: string
+  imageUrl: string
+}
+
+/** Each venue as a theater with its address and seats, for local searches. */
+export function venuesJsonLd(venues: VenueInput[]) {
+  return venues
+    .filter((venue) => venue.name)
+    .map((venue) => {
+      const parts = venue.address.match(/^(.*?),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5})$/)
+      const seats = Number(venue.capacity)
+
+      return {
+        '@context': SCHEMA,
+        '@type': 'PerformingArtsTheater',
+        name: venue.name,
+        url: absoluteUrl('/venues'),
+        address: {
+          '@type': 'PostalAddress',
+          ...(parts
+            ? { streetAddress: parts[1], addressLocality: parts[2], addressRegion: parts[3], postalCode: parts[4] }
+            : { streetAddress: venue.address, addressLocality: venue.city, addressRegion: 'FL' }),
+          addressCountry: 'US'
+        },
+        ...(Number.isInteger(seats) && seats > 0 ? { maximumAttendeeCapacity: seats } : {}),
+        ...(venue.imageUrl ? { image: venue.imageUrl } : {})
+      }
+    })
+}
+
+interface ArticleInput {
+  id: string
+  title: string
+  excerpt: string
+  imageUrl: string
+  createdAt: Date
+  updatedAt: Date
+}
+
+/** A news post, written and published by the orchestra. */
+export function newsArticleJsonLd(article: ArticleInput) {
+  const url = absoluteUrl(`/news/${article.id}`)
+  return {
+    '@context': SCHEMA,
+    '@type': 'NewsArticle',
+    headline: article.title.slice(0, 110),
+    ...(article.excerpt ? { description: article.excerpt } : {}),
+    ...(article.imageUrl ? { image: [article.imageUrl] } : {}),
+    datePublished: article.createdAt.toISOString(),
+    dateModified: article.updatedAt.toISOString(),
+    mainEntityOfPage: url,
+    url,
+    author: PERFORMER,
+    publisher: { ...PERFORMER, logo: absoluteUrl('/images/logo-2.png') }
   }
 }

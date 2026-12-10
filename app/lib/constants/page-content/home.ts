@@ -233,7 +233,7 @@ export const pageContent = {
       id: 'hero_logo_alt',
       type: 'text',
       label: 'Hero logo description (alt text)',
-      value: 'The Pops Orchestra of Sarasota and Bradenton',
+      value: 'The Pops Orchestra of Bradenton and Sarasota',
       section: 'Image Descriptions'
     },
     {
@@ -249,14 +249,14 @@ export const pageContent = {
       id: 'hero_section_label',
       type: 'text',
       label: 'Hero section label for screen readers',
-      value: 'Hero: The Pops Orchestra of Sarasota and Bradenton',
+      value: 'Hero: The Pops Orchestra of Bradenton and Sarasota',
       section: 'Screen Reader Text'
     },
     {
       id: 'hero_logo_link_label',
       type: 'text',
       label: 'Hero logo link label for screen readers',
-      value: 'The Pops Orchestra of Sarasota and Bradenton — return to homepage',
+      value: 'The Pops Orchestra of Bradenton and Sarasota — return to homepage',
       section: 'Screen Reader Text'
     },
     {

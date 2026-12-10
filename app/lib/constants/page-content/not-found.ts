@@ -16,7 +16,7 @@ export const pageContent = {
       id: 'nf_credits',
       type: 'text',
       label: 'Copyright line at the bottom ({year} is filled in automatically)',
-      value: '© {year} The Pops Orchestra of Sarasota and Bradenton',
+      value: '© {year} The Pops Orchestra of Bradenton and Sarasota',
       section: 'Credits'
     }
   ]
