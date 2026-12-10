@@ -22,6 +22,17 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.27.1',
+    date: '2026-12-10',
+    summary: 'The links on a news article now lead back to the news list.',
+    changes: [
+      {
+        type: 'fixed',
+        text: 'The "Back to News" and "All News" links on a news article went to the home page. They now open the news list.'
+      }
+    ]
+  },
+  {
     version: '3.27.0',
     date: '2026-12-10',
     summary: 'The sponsor logos on the home page now scroll in two lanes.',
