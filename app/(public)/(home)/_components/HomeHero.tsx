@@ -44,9 +44,11 @@ export function HomeHero({ content }: { content?: unknown }) {
         isAdmin ? '-mt-16 sm:mt-[-79.5px]' : '-mt-23.5 sm:-mt-28'
       }`}
     >
-      {/* Poster: always there, and for reduced-motion visitors it is all there is */}
+      {/* Poster: always there, and for reduced-motion visitors it is all there is. It is the video's
+          first frame, so the video fades in over an identical picture; if the video is re-cut, take
+          frame 0 again (ffmpeg -i hero-web.mp4 -frames:v 1) and save it under a new name to beat caches */}
       <Image
-        src="/videos/hero-poster.webp"
+        src="/videos/hero-first-frame.webp"
         alt=""
         aria-hidden="true"
         fill
