@@ -1,7 +1,6 @@
 export const pageContent = {
   slug: 'login',
   content: [
-    { id: 'login_loading', type: 'text', label: 'Text shown while the page loads', value: 'Loading…', section: 'Loading' },
     { id: 'login_logo_text', type: 'text', label: 'Name at the top', value: 'The Pops Orchestra', section: 'Heading' },
     { id: 'login_badge', type: 'text', label: 'Small label above the heading', value: 'Staff only', section: 'Heading' },
     { id: 'login_heading', type: 'text', label: 'Heading', value: 'Sign In', section: 'Heading' },
