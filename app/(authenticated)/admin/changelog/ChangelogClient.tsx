@@ -22,6 +22,25 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.26.1',
+    date: '2026-12-10',
+    summary: 'Pages no longer jump when you are signed in, and the home page video fills the screen again and starts on the picture shown before it.',
+    changes: [
+      {
+        type: 'improved',
+        text: 'The staff bar across the top of the public pages is gone, so pages no longer shift down a moment after they load when you are signed in. The Dashboard link is now an icon in the main header, beside the pause button.'
+      },
+      {
+        type: 'improved',
+        text: 'The picture shown before the home page video starts is now the video’s first frame, so the video takes over without the picture jumping.'
+      },
+      {
+        type: 'fixed',
+        text: 'Since December 1 the home page video only covered the top part of the hero on tall screens, with the still picture showing underneath, and sat slightly off-centre on wide ones. It fills the whole hero again on every screen.'
+      }
+    ]
+  },
+  {
     version: '3.26.0',
     date: '2026-12-10',
     summary: 'A security tune-up, junk messages kept out of the inbox, cleaner sign-in pages, and better search listings.',
