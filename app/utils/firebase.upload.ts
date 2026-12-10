@@ -16,8 +16,8 @@ const uploadFileToFirebase = async (
     throw new Error('No file provided')
   }
 
-  // Create a storage reference
-  const storageRef = ref(storage, `${type}s/${file.name}`)
+  // Storage rules only allow new files, so give each upload its own name
+  const storageRef = ref(storage, `${type}s/${Date.now()}-${file.name}`)
 
   // Start the upload task
   const uploadTask = uploadBytesResumable(storageRef, file)
