@@ -6,11 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { AlertCircle, Image as Img, Info, Loader2, Trash2, Upload } from 'lucide-react'
 import type { PhotoGalleryImage } from '@prisma/client'
 import uploadFileToFirebase from '@/app/utils/firebase.upload'
-import { createGalleryPhoto } from '@/app/lib/actions/photo-gallery-image/createGalleryPhoto'
-import { deleteGalleryPhoto } from '@/app/lib/actions/super/deleteGalleryPhoto'
+import { createGalleryPhoto } from '@/lib/actions/photo-gallery-image/createGalleryPhoto'
+import { deleteGalleryPhoto } from '@/lib/actions/super/deleteGalleryPhoto'
 import Picture from '@/components/common/Picture'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
+import { formatDate } from '@/lib/utils/date.utils'
 
 const MAX_SIZE_MB = 5
 

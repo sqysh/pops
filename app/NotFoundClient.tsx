@@ -3,9 +3,9 @@
 import { motion } from 'framer-motion'
 import { Home, ArrowLeft, Music, ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
-import { containerVariants, itemVariants } from './lib/constants/motion'
-import { pageCopy } from './lib/page-content/copy'
-import { pageContent } from './lib/constants/page-content/not-found'
+import { containerVariants, itemVariants } from '@/lib/constants/motion'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/not-found'
 import { LinkBody } from '@/components/common/LinkBody'
 
 export default function NotFoundClient({ content }: { content: unknown }) {

@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { TeamMember } from '@prisma/client'
 import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
-import { pageCopy } from '@/app/lib/page-content/copy'
+import { pageCopy } from '@/lib/page-content/copy'
 import { TEAM_PAGES, type TeamRole } from './TeamMemberPages'
 
 interface Props {

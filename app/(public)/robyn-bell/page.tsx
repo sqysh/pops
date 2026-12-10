@@ -1,8 +1,8 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPage } from '@/lib/actions/page/getPage'
 import { RobynBellClient } from './RobynBellClient'
-import { pageMetadata } from '@/app/lib/config/seo'
-import { JsonLd } from '@/app/lib/layout/JsonLd'
-import { robynBellJsonLd } from '@/app/lib/config/structured-data'
+import { pageMetadata } from '@/lib/config/seo'
+import { JsonLd } from '@/lib/layout/JsonLd'
+import { robynBellJsonLd } from '@/lib/config/structured-data'
 
 export const metadata = pageMetadata({
   title: 'Robyn Bell, Conductor',

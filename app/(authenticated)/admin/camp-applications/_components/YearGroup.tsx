@@ -1,4 +1,4 @@
-import { COL } from '@/app/lib/constants/camp-application.constants'
+import { COL } from '@/lib/constants/camp-application.constants'
 import { CampApplicationRow } from '@/app/(authenticated)/admin/camp-applications/_components/CampApplicationRow'
 import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
 import { useState } from 'react'

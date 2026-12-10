@@ -1,12 +1,12 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import { Award, Calendar, Eye, Mail, Music, TrendingUp, Users } from 'lucide-react'
 import Link from 'next/link'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/sponsorship-opportunities'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/sponsorship-opportunities'
 
 export const SponsorshipOpportunitiesClient = ({ data }) => {
   const { t } = pageCopy(data?.content, pageContent)

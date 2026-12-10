@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import type { News } from '@prisma/client'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
-import { COL, COLUMNS, VISIBILITY_OPTIONS } from '@/app/lib/constants/news.constants'
+import { COL, COLUMNS, VISIBILITY_OPTIONS } from '@/lib/constants/news.constants'
 import { NewsRow } from '@/app/(authenticated)/admin/news/_components/NewsRow'
 import { NewsDrawer } from './_components/NewsDrawer'
 

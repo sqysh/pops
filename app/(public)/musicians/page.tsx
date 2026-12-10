@@ -1,7 +1,7 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { getTeamMemberByRole } from '@/app/lib/actions/team/getTeamMemberByRole'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getTeamMemberByRole } from '@/lib/actions/team/getTeamMemberByRole'
 import { MusiciansClient } from './MusiciansClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const dynamic = 'force-dynamic'
 

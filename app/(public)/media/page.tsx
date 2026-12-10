@@ -1,7 +1,7 @@
-import { getPhotoGalleryImages } from '@/app/lib/actions/photo-gallery-image/getPhotoGalleryImages'
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPhotoGalleryImages } from '@/lib/actions/photo-gallery-image/getPhotoGalleryImages'
+import { getPage } from '@/lib/actions/page/getPage'
 import { MediaClient } from './MediaClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'Media',

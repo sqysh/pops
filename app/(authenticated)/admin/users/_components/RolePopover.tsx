@@ -1,8 +1,8 @@
 import { UserRole } from '@prisma/client'
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ROLE_ORDER } from '@/app/lib/constants/user.constants'
-import { formatRole } from '@/app/lib/utils/user.utils'
+import { ROLE_ORDER } from '@/lib/constants/user.constants'
+import { formatRole } from '@/lib/utils/user.utils'
 import { Check } from 'lucide-react'
 
 export function RolePopover({

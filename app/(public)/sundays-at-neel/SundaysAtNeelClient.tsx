@@ -1,15 +1,15 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { ISubscription } from '@/app/types/entities/subscription.types'
-import { formatDateLong, formatTime } from '@/app/lib/utils/date.utils'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/sundays-at-neel'
+import { formatDateLong, formatTime } from '@/lib/utils/date.utils'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/sundays-at-neel'
 import { sundaysAtNeelInstances } from './selection'
 
 /** She names them "Sundays@Neel-Two Show Series Subscription", and the heading

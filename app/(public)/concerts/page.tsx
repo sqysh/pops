@@ -1,11 +1,11 @@
-import { listCueBoxEvents } from '@/app/lib/actions/cuebox/listCueBoxEvents'
+import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
 import ConcertsClient from './ConcertsClient'
-import { listCueBoxEventInstances } from '@/app/lib/actions/cuebox/listCueBoxEventInstances'
+import { listCueBoxEventInstances } from '@/lib/actions/cuebox/listCueBoxEventInstances'
 import prisma from '@/prisma/client'
 import { PageField } from '@/app/types/page.types'
-import { JsonLd } from '@/app/lib/layout/JsonLd'
-import { concertEventsJsonLd } from '@/app/lib/config/structured-data'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { JsonLd } from '@/lib/layout/JsonLd'
+import { concertEventsJsonLd } from '@/lib/config/structured-data'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const dynamic = 'force-dynamic'
 

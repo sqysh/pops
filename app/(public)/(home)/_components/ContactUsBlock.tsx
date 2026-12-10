@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { ArrowRightIcon, Mail, MapPin, Phone } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 export const ContactUsBlock = ({ content }: { content?: unknown }) => {
   const { t } = pageCopy(content, pageContent)

@@ -1,6 +1,6 @@
 import prisma from '@/prisma/client'
 import { UsersClient } from './UsersClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function UsersPage() {
   await requireStaffPage()

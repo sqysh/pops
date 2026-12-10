@@ -3,8 +3,8 @@
 import { useRef, useState } from 'react'
 import Picture from '@/components/common/Picture'
 import { Play } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/media'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/media'
 
 const videos = [
   {

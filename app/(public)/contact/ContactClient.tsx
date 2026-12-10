@@ -2,8 +2,8 @@
 
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from '@/public/data/home.data'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/contact'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/contact'
 import { ContactForm } from '@/app/(public)/contact/_components/ContactForm'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 

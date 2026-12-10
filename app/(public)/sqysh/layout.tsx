@@ -1,4 +1,4 @@
-import { NO_INDEX } from '@/app/lib/config/seo'
+import { NO_INDEX } from '@/lib/config/seo'
 
 export const metadata = NO_INDEX
 

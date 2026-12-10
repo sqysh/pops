@@ -8,9 +8,9 @@ import { useEffect, useRef } from 'react'
 import { ArrowRightIcon } from 'lucide-react'
 import { ConcertCard } from './_components/ConcertCard'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { publicUrlProblem } from '@/app/lib/page-content/url'
-import { pageContent } from '@/app/lib/constants/page-content/concerts'
+import { pageCopy } from '@/lib/page-content/copy'
+import { publicUrlProblem } from '@/lib/page-content/url'
+import { pageContent } from '@/lib/constants/page-content/concerts'
 
 type Props = {
   events: CueBoxEvent[]

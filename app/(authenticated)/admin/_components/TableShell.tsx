@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Info, Search, X } from 'lucide-react'
 import { AnimatePresence } from 'framer-motion'
-import { SortIcon } from '@/app/lib/utils/common.utils'
+import { SortIcon } from '@/lib/utils/common.utils'
 import { LinkSpinner } from '@/components/common/LinkBody'
 
 type SortDir = 'asc' | 'desc'

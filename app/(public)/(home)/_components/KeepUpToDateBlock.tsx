@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 export const KeepUpToDateBlock = ({ content }: { content?: unknown }) => {
   const { t } = pageCopy(content, pageContent)

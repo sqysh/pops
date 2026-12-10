@@ -1,6 +1,6 @@
-import { pageContent as boardMembers } from '@/app/lib/constants/page-content/board-members'
-import { pageContent as staff } from '@/app/lib/constants/page-content/staff'
-import { pageContent as musicians } from '@/app/lib/constants/page-content/musicians'
+import { pageContent as boardMembers } from '@/lib/constants/page-content/board-members'
+import { pageContent as staff } from '@/lib/constants/page-content/staff'
+import { pageContent as musicians } from '@/lib/constants/page-content/musicians'
 
 /**
  * The team grid and profile pages are shared by three pages, each with its own

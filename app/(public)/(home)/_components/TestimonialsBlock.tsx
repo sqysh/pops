@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import type { Testimonial } from '@prisma/client'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 interface TestimonialsBlockProps {
   testimonials: Testimonial[]

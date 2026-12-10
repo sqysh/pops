@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { SiteSetting } from '@prisma/client'
-import { toggleSiteSetting } from '@/app/lib/actions/site-setting/toggleSiteSetting'
+import { toggleSiteSetting } from '@/lib/actions/site-setting/toggleSiteSetting'
 import { FormError, FormToggle } from '@/app/(authenticated)/admin/_components/FormField'
 
 interface Props {

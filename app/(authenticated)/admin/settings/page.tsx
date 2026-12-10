@@ -1,6 +1,6 @@
 import prisma from '@/prisma/client'
 import { SettingsClient } from './SettingsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 /** Switches for pages that no longer exist. Their rows stay in the database but would do nothing here. */
 const RETIRED_SETTINGS = ['subscriptionsLive']

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ExternalLink, Plus, Trash2 } from 'lucide-react'
-import { STATUS_SELECT_OPTIONS, TYPE_SELECT_OPTIONS } from '@/app/lib/constants/subscription.constants'
+import { STATUS_SELECT_OPTIONS, TYPE_SELECT_OPTIONS } from '@/lib/constants/subscription.constants'
 import {
   IPricingTier,
   ISubscription,
@@ -10,7 +10,7 @@ import {
   SubscriptionStatus,
   SubscriptionType
 } from '@/app/types/entities/subscription.types'
-import { createSubscription, deleteSubscription, updateSubscription } from '@/app/lib/actions/subscription'
+import { createSubscription, deleteSubscription, updateSubscription } from '@/lib/actions/subscription'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { DrawerBody } from '@/app/(authenticated)/admin/_components/DrawerElements'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'

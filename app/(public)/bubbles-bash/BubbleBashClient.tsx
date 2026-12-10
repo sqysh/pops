@@ -1,6 +1,6 @@
 'use client'
 
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 import { BashHeader } from './_components/BashHeader'
 import { BashHero } from './_components/BashHero'
 import { BashDetails } from './_components/BashDetails'

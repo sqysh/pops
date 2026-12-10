@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
-import { enter } from '@/app/lib/constants/motion'
+import { enter } from '@/lib/constants/motion'
 import { ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
 import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 
 export function HomeHero({ content }: { content?: unknown }) {
   const shouldReduceMotion = useReducedMotion()

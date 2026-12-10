@@ -1,8 +1,8 @@
 'use client'
 
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
-import { COL, COLUMNS, STATUS_OPTIONS } from '@/app/lib/constants/question.constants'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
+import { COL, COLUMNS, STATUS_OPTIONS } from '@/lib/constants/question.constants'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { IQuestion } from '@/app/types/entities/question'
 import { useState } from 'react'
 import { QuestionRow } from './_components/QuestionRow'

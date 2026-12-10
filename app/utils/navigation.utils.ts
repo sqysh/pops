@@ -1,5 +1,5 @@
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/navigation'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/navigation'
 
 export interface NavigationLinksProps {
   textKey: string

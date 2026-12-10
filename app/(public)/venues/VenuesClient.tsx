@@ -11,11 +11,11 @@ import OperaHouseMezzAndBalc from '@/app/(public)/venues/_components/OperaHouseM
 import OperaHouseMainFloor from '@/app/(public)/venues/_components/OperaHouseMainFloor'
 import { IVenue } from '@/app/types/entities/venue'
 import Picture from '@/components/common/Picture'
-import { REVEAL_VIEWPORT, enter, seatInfoVariants } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, seatInfoVariants } from '@/lib/constants/motion'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import ParrishHsSeatmap from './_components/ParrishHsSeatmap'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/venues'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/venues'
 
 interface SVGSeatProps {
   seat?: string

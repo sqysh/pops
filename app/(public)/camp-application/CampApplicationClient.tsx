@@ -5,8 +5,8 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
-import { createCampApplication } from '@/app/lib/actions/camp-applications/createCampApplication'
-import { formSteps, variants } from '@/app/lib/constants/camp-application.constants'
+import { createCampApplication } from '@/lib/actions/camp-applications/createCampApplication'
+import { formSteps, variants } from '@/lib/constants/camp-application.constants'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { FormError, FormField, FormInput, FormSelect, FormToggle, FormWordsProvider } from '@/app/(public)/_components/FormField'
 import {
@@ -16,9 +16,9 @@ import {
   EMPTY_CAMP_APPLICATION,
   SKILL_LEVELS,
   STEP_FIELDS
-} from '@/app/lib/schemas/camp-application.schema'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/camp-application'
+} from '@/lib/schemas/camp-application.schema'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/camp-application'
 import { COLS, DAYS, FieldName, LAST_STEP, STEP_ROWS } from './_constants/camp-application.constants'
 import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
 

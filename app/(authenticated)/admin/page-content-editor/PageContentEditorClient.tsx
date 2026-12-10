@@ -17,8 +17,8 @@ import {
   X
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { PageConflict, updatePageContent } from '@/app/lib/actions/page/updatePageContent'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import { PageConflict, updatePageContent } from '@/lib/actions/page/updatePageContent'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { FormField, FormInput, FormTextarea, LABEL } from '@/app/(authenticated)/admin/_components/FormField'
 
 type Value = string | string[]

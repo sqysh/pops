@@ -3,7 +3,7 @@
 import TeamMemberCard from './TeamMemberCard'
 import type { TeamMember } from '@prisma/client'
 import CompactPageHero from '../../(public)/_components/CompactPageHero'
-import { pageCopy } from '@/app/lib/page-content/copy'
+import { pageCopy } from '@/lib/page-content/copy'
 import { TEAM_PAGES, type TeamRole } from './TeamMemberPages'
 
 interface Props {

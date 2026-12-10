@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from 'react'
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/accessibility'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { getPage } from '@/lib/actions/page/getPage'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/accessibility'
+import { pageMetadata } from '@/lib/config/seo'
 
 /** Puts elements where the wording has {name} markers, e.g. "pressing the {key} key". */
 const withParts = (text: string, parts: Record<string, ReactNode>) =>

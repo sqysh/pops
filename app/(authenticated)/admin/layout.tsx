@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
 import AdminLayoutClient from './AdminLayoutClient'
-import { auth } from '@/app/lib/auth'
-import { requireStaffPage } from '@/app/lib/auth/guards'
-import { NO_INDEX } from '@/app/lib/config/seo'
+import { auth } from '@/lib/auth'
+import { requireStaffPage } from '@/lib/auth/guards'
+import { NO_INDEX } from '@/lib/config/seo'
 
 export const metadata = NO_INDEX
 

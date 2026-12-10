@@ -3,8 +3,8 @@
 import { News } from '@prisma/client'
 import { motion } from 'framer-motion'
 import { ChevronRight, ExternalLink, ImageOff } from 'lucide-react'
-import { COL } from '@/app/lib/constants/news.constants'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import { COL } from '@/lib/constants/news.constants'
+import { formatDate } from '@/lib/utils/date.utils'
 import Picture from '@/components/common/Picture'
 
 export function NewsRow({ news, index, onEdit }: { news: News; index: number; onEdit: (n: News) => void }) {

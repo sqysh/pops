@@ -1,4 +1,4 @@
-import { COL, STATUS_COLORS } from '@/app/lib/constants/event.constants'
+import { COL, STATUS_COLORS } from '@/lib/constants/event.constants'
 import { Event } from '@prisma/client'
 import { motion } from 'framer-motion'
 

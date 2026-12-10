@@ -1,6 +1,6 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPage } from '@/lib/actions/page/getPage'
 import { AdvertiseWithUsClient } from '@/app/(public)/advertise-with-us/AdvertiseWithUsClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'Advertise With Us',

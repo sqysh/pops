@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { User, UserRole } from '@prisma/client'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
-import { COL, COLUMNS, ROLE_ORDER } from '@/app/lib/constants/user.constants'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
+import { COL, COLUMNS, ROLE_ORDER } from '@/lib/constants/user.constants'
 import { TableEmptyState, TableShell } from '../_components/TableShell'
 import { CreateAdminDrawer } from './_components/CreateAdminDrawer'
 import { UserDrawer } from './_components/UserDrawer'

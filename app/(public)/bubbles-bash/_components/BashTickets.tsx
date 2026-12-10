@@ -1,9 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
+import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/bubbles-bash'
 import { GOLD_BUTTON, GOLD_TEXT } from './gold'
 import { ticketUrlFrom } from './links'
 

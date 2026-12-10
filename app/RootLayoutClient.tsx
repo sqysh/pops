@@ -1,6 +1,6 @@
 import { ComponentProps } from 'react'
-import RootLayoutShell from '@/app/lib/layout/RootLayoutShell'
-import { getPageContentBySlug } from '@/app/lib/actions/getLayoutData'
+import RootLayoutShell from '@/lib/layout/RootLayoutShell'
+import { getPageContentBySlug } from '@/lib/actions/getLayoutData'
 
 type Props = Omit<ComponentProps<typeof RootLayoutShell>, 'navContent'>
 

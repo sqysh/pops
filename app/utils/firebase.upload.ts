@@ -1,5 +1,5 @@
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage'
-import { storage } from '../lib/firebase'
+import { storage } from '@/lib/firebase'
 
 /**
  * Uploads a video or image file to Firebase Storage.

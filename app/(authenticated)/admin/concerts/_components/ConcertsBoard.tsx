@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from 'react'
 import { ExternalLink, AlertTriangle, CheckCircle2, ChevronDown, Plug } from 'lucide-react'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
-import { CUEBOX_ORG_ID } from '@/app/lib/constants/cueBox.constants'
+import { CUEBOX_ORG_ID } from '@/lib/constants/cueBox.constants'
 
 /**
  * Spreadsheet density, web app surface: 32px rows and tight vertical padding,

@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { EventDrawer } from './_components/EventDrawer'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/TableShell'
-import { COL, COLUMNS, STATUS_OPTIONS } from '@/app/lib/constants/event.constants'
+import { COL, COLUMNS, STATUS_OPTIONS } from '@/lib/constants/event.constants'
 import { EventRow } from './_components/EventRow'
 import { Event } from '@prisma/client'
 

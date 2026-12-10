@@ -1,10 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
 import Picture from '@/components/common/Picture'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 export const SponsorsBlock = ({ content, sponsors }) => {
   const { t } = pageCopy(content, pageContent)

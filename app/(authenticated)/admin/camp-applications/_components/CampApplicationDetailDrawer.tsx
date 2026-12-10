@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import { Check, GraduationCap, Loader2, Mail, MapPin, Music, Phone, RotateCcw, User, X } from 'lucide-react'
 import { CampStatus } from '@prisma/client'
-import { deleteCampApplication } from '@/app/lib/actions/camp-applications/deleteCampApplication'
-import { updateCampApplicationStatus } from '@/app/lib/actions/camp-applications/updateCampApplicationStatus'
+import { deleteCampApplication } from '@/lib/actions/camp-applications/deleteCampApplication'
+import { updateCampApplicationStatus } from '@/lib/actions/camp-applications/updateCampApplicationStatus'
 import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { FormError } from '@/app/(authenticated)/admin/_components/FormField'
@@ -18,8 +18,8 @@ import {
   MetaField,
   StatusBadge
 } from '@/app/(authenticated)/admin/_components/DrawerElements'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
-import { formatDate, formatTime } from '@/app/lib/utils/date.utils'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
+import { formatDate, formatTime } from '@/lib/utils/date.utils'
 
 const STATUS_TONE = {
   ADMITTED: 'emerald',

@@ -1,8 +1,8 @@
-import { listCueBoxEventInstances } from '@/app/lib/actions/cuebox/listCueBoxEventInstances'
-import { listCueBoxEvents } from '@/app/lib/actions/cuebox/listCueBoxEvents'
+import { listCueBoxEventInstances } from '@/lib/actions/cuebox/listCueBoxEventInstances'
+import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
 import { seasonRange } from '@/app/utils/concerts.utils'
 import { AdminConcertsClient } from './AdminConcertsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function AdminConcertsPage() {
   await requireStaffPage()

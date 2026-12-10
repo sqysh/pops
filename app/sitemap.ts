@@ -2,8 +2,8 @@ export const dynamic = 'force-dynamic'
 
 import { MetadataRoute } from 'next'
 import prisma from '@/prisma/client'
-import { BUBBLES_BASH_SETTING_KEY } from '@/app/lib/constants/bubbles-bash.constants'
-import { SITE_URL } from '@/app/lib/config/seo'
+import { BUBBLES_BASH_SETTING_KEY } from '@/lib/constants/bubbles-bash.constants'
+import { SITE_URL } from '@/lib/config/seo'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL

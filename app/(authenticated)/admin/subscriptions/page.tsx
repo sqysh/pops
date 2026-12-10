@@ -1,6 +1,6 @@
-import { getSubscriptions } from '@/app/lib/actions/subscription/getSubscriptions'
+import { getSubscriptions } from '@/lib/actions/subscription/getSubscriptions'
 import { SubscriptionsClient } from './SubscriptionsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function SubscriptionsPage() {
   await requireStaffPage()

@@ -1,10 +1,10 @@
 import Picture from '@/components/common/Picture'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/concerts'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/concerts'
 
 /** Page content field holding each CueBox status's badge wording. */
 const STATUS_FIELD: Record<string, string> = {

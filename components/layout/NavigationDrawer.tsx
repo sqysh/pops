@@ -10,8 +10,8 @@ import { LinkSpinner } from '@/components/common/LinkBody'
 import { getNavigationLinks } from '@/app/utils/navigation.utils'
 import Picture from '@/components/common/Picture'
 import { useAppStore } from '@/stores/useAppStore'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/navigation'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/navigation'
 
 /**
  * Every link in the menu has to be on screen at once, so a row's height follows the

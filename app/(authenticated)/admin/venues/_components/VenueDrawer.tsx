@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createVenue } from '@/app/lib/actions/venue/createVenue'
-import { updateVenue } from '@/app/lib/actions/venue/updateVenue'
-import { deleteVenue } from '@/app/lib/actions/super/deleteVenue'
-import { EMPTY_VENUE_FORM } from '@/app/lib/constants/venue.constants'
+import { createVenue } from '@/lib/actions/venue/createVenue'
+import { updateVenue } from '@/lib/actions/venue/updateVenue'
+import { deleteVenue } from '@/lib/actions/super/deleteVenue'
+import { EMPTY_VENUE_FORM } from '@/lib/constants/venue.constants'
 import { IVenue } from '@/app/types/entities/venue'
 import uploadFileToFirebase from '@/app/utils/firebase.upload'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
@@ -13,7 +13,7 @@ import { FormError, FormField, FormInput, FormSelect, FormTextarea } from '@/app
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
 import { DrawerBody } from '@/app/(authenticated)/admin/_components/DrawerElements'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { MediaUpload } from '../../_components/MediaUpload'
 
 interface FormData {

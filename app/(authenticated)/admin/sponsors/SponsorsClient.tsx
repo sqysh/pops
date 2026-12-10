@@ -1,13 +1,13 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { formatLevel } from '@/app/lib/constants/sponsor.constants'
+import { formatLevel } from '@/lib/constants/sponsor.constants'
 import { ISponsor } from '@/app/types/entities/sponsor'
-import { ACTIVE_OPTIONS, COL, COLUMNS, LEVEL_ORDER } from '@/app/lib/constants/sponsor.constants'
+import { ACTIVE_OPTIONS, COL, COLUMNS, LEVEL_ORDER } from '@/lib/constants/sponsor.constants'
 import { SponsorRow } from './_components/SponsorRow'
 import { formatAmount } from '@/app/utils/currency.utils'
 import { SponsorDrawer } from '@/app/(authenticated)/admin/sponsors/_components/SponsorDrawer'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
 
 export function SponsorsClient({ sponsors }: { sponsors: ISponsor[] }) {

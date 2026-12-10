@@ -53,7 +53,7 @@ const problems = []
 let checked = 0
 const seenPublic = new Set()
 
-for (const file of [...walk(join(root, 'app')), ...walk(join(root, 'components'))]) {
+for (const file of [...walk(join(root, 'app')), ...walk(join(root, 'lib')), ...walk(join(root, 'components'))]) {
   const source = readFileSync(file, 'utf8')
   if (!/^\s*['"]use server['"]/.test(source)) continue
 

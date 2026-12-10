@@ -1,13 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { enter } from '@/app/lib/constants/motion'
+import { enter } from '@/lib/constants/motion'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, ExternalLink } from 'lucide-react'
 import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/news'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/news'
 
 interface Props {
   article: News

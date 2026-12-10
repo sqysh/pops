@@ -1,4 +1,4 @@
-// Builds the Studio Core Lab: the real app/lib/studio code compiled to browser
+// Builds the Studio Core Lab: the real lib/studio code compiled to browser
 // modules, plus the installed zod, next to page.html. With --serve it also
 // serves the result locally (modules can't load from file://).
 //
@@ -34,8 +34,8 @@ for (const file of seen) {
 }
 
 // 2. The Studio core, compiled as it is in the repo; only import paths change.
-const studio = join(repo, 'app/lib/studio')
-const sources = [...readdirSync(studio).filter((f) => f.endsWith('.ts')).map((f) => join(studio, f)), join(repo, 'app/lib/page-content/url.ts')]
+const studio = join(repo, 'lib/studio')
+const sources = [...readdirSync(studio).filter((f) => f.endsWith('.ts')).map((f) => join(studio, f)), join(repo, 'lib/page-content/url.ts')]
 mkdirSync(join(out, 'core'), { recursive: true })
 for (const file of sources) {
   const js = ts.transpileModule(readFileSync(file, 'utf8'), {

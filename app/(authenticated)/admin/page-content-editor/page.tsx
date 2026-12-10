@@ -1,10 +1,10 @@
 import PageContentEditorClient, { EditorPage } from '@/app/(authenticated)/admin/page-content-editor/PageContentEditorClient'
 import type { Page } from '@prisma/client'
 import prisma from '@/prisma/client'
-import { PAGE_CONTENT } from '@/app/lib/constants/page-content'
-import { StoredField } from '@/app/lib/page-content/merge'
-import { pageName, pagePath } from '@/app/lib/utils/page.utils'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { PAGE_CONTENT } from '@/lib/constants/page-content'
+import { StoredField } from '@/lib/page-content/merge'
+import { pageName, pagePath } from '@/lib/utils/page.utils'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 /** Old slugs the seed carries over; once it has run they no longer exist. */
 const RETIRED_SLUGS = new Set(['bubble-bash'])

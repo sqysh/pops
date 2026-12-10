@@ -3,9 +3,9 @@
 import { motion } from 'framer-motion'
 import { ChevronRight, MapPin } from 'lucide-react'
 import Picture from '@/components/common/Picture'
-import { COL } from '@/app/lib/constants/venue.constants'
+import { COL } from '@/lib/constants/venue.constants'
 import { IVenue } from '@/app/types/entities/venue'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import { formatDate } from '@/lib/utils/date.utils'
 
 const Empty = () => <span className="text-neutral-400">—</span>
 

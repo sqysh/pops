@@ -1,9 +1,9 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { getVenues } from '@/app/lib/actions/venue/getVenues'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getVenues } from '@/lib/actions/venue/getVenues'
 import { VenuesClient } from './VenuesClient'
-import { pageMetadata } from '@/app/lib/config/seo'
-import { JsonLd } from '@/app/lib/layout/JsonLd'
-import { venuesJsonLd } from '@/app/lib/config/structured-data'
+import { pageMetadata } from '@/lib/config/seo'
+import { JsonLd } from '@/lib/layout/JsonLd'
+import { venuesJsonLd } from '@/lib/config/structured-data'
 
 export const dynamic = 'force-dynamic'
 

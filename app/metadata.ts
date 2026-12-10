@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { OG_IMAGE, SITE_NAME, SITE_URL } from './lib/config/seo'
+import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/config/seo'
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

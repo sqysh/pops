@@ -8,4 +8,4 @@ export interface PageField {
   section: string
 }
 
-// Pages read their wording with pageCopy (app/lib/page-content/copy.ts).
+// Pages read their wording with pageCopy (lib/page-content/copy.ts).

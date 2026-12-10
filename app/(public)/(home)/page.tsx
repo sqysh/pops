@@ -1,8 +1,8 @@
 import { HomeClient } from '@/app/(public)/(home)/HomeClient'
-import { getHomePageData } from '@/app/lib/actions/getHomePageData'
-import { JsonLd } from '@/app/lib/layout/JsonLd'
-import { organizationJsonLd } from '@/app/lib/config/structured-data'
-import { SITE_URL } from '@/app/lib/config/seo'
+import { getHomePageData } from '@/lib/actions/getHomePageData'
+import { JsonLd } from '@/lib/layout/JsonLd'
+import { organizationJsonLd } from '@/lib/config/structured-data'
+import { SITE_URL } from '@/lib/config/seo'
 
 export const metadata = { alternates: { canonical: SITE_URL } }
 

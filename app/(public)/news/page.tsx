@@ -1,7 +1,7 @@
 import PublicNewsClient from '@/app/(public)/news/PublicNewsClient'
 import prisma from '@/prisma/client'
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { getPage } from '@/lib/actions/page/getPage'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'News',

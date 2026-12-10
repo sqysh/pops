@@ -2,8 +2,8 @@
 
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { Download, ExternalLink } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/advertise-with-us'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/advertise-with-us'
 
 const BENEFITS = ['reach', 'recognition', 'alignment', 'visibility', 'special_invitations', 'who_benefits']
 const STATS = ['concert_attendees', 'mailchimp', 'email_open_rate', 'social_followers', 'social_subscribers']

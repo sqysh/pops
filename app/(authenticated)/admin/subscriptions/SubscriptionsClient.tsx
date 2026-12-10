@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
-import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import {
   COL,
   COLUMNS,
@@ -11,7 +11,7 @@ import {
   SUNDAYS_AT_NEEL_PREFIX,
   TYPE_OPTIONS,
   TYPE_ORDER
-} from '@/app/lib/constants/subscription.constants'
+} from '@/lib/constants/subscription.constants'
 import { ISubscription } from '@/app/types/entities/subscription.types'
 import { SubscriptionDrawer } from '@/app/(authenticated)/admin/subscriptions/_components/SubscriptionDrawer'
 import { SubscriptionRow } from './_components/SubscriptionRow'

@@ -1,4 +1,4 @@
-import { COL } from '@/app/lib/constants/testimonial.constants'
+import { COL } from '@/lib/constants/testimonial.constants'
 import { Testimonial } from '@prisma/client'
 import { motion } from 'framer-motion'
 

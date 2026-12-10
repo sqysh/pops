@@ -1,7 +1,7 @@
-import { NO_INDEX } from '@/app/lib/config/seo'
+import { NO_INDEX } from '@/lib/config/seo'
 import { Suspense } from 'react'
 import LoginClient from './LoginClient'
-import { getPageContentBySlug } from '@/app/lib/actions/getLayoutData'
+import { getPageContentBySlug } from '@/lib/actions/getLayoutData'
 
 export const metadata = NO_INDEX
 

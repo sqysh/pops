@@ -1,6 +1,6 @@
 import TestimonialsClient from '@/app/(authenticated)/admin/testimonials/TestimonialsClient'
 import prisma from '@/prisma/client'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function TestimonialsPage() {
   await requireStaffPage()

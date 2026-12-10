@@ -3,8 +3,8 @@
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { FundCard } from '@/app/(public)/donate/_components/FundCard'
 import { Phone } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/donate'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/donate'
 
 const buildFunds = ({ t, list }: ReturnType<typeof pageCopy>) => [
   {

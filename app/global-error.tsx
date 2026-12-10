@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { pageCopy } from './lib/page-content/copy'
-import { pageContent } from './lib/constants/page-content/server-error'
-import { getPublicPageContent } from './lib/actions/page/getPublicPageContent'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/server-error'
+import { getPublicPageContent } from '@/lib/actions/page/getPublicPageContent'
 
 export default function GlobalError({ reset }: { reset: () => void }) {
   // Render straight away from the defaults; swap in the saved wording if the

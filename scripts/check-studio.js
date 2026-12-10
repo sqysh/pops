@@ -1,6 +1,6 @@
-import { BLOCKS, BLOCK_GROUPS } from '../app/lib/studio/registry.ts'
-import { blockingProblems, emptyDocument, newBlock, newListItem, parseDocument, publishProblems, readDocument } from '../app/lib/studio/document.ts'
-import { accentColors, contrast } from '../app/lib/studio/accent.ts'
+import { BLOCKS, BLOCK_GROUPS } from '../lib/studio/registry.ts'
+import { blockingProblems, emptyDocument, newBlock, newListItem, parseDocument, publishProblems, readDocument } from '../lib/studio/document.ts'
+import { accentColors, contrast } from '../lib/studio/accent.ts'
 
 // The rules every Studio page relies on: the editor saves through parseDocument,
 // the public site renders through readDocument, and publishing goes through

@@ -2,8 +2,8 @@
 
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import Picture from '@/components/common/Picture'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/robyn-bell'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/robyn-bell'
 
 export const RobynBellClient = ({ data }: { data?: { content?: unknown } | null }) => {
   const { t } = pageCopy(data?.content, pageContent)

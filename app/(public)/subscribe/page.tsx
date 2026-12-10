@@ -1,6 +1,6 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPage } from '@/lib/actions/page/getPage'
 import { NewsletterClient } from '@/app/(public)/subscribe/NewsletterClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'Subscribe to Our Newsletter',

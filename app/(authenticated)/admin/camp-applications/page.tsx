@@ -1,7 +1,7 @@
 import { FullApplication } from '@/app/types/entities/camp-application'
 import prisma from '@/prisma/client'
 import { CampApplicationsClient } from './CampApplicationsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function CampApplicationsPage() {
   await requireStaffPage()

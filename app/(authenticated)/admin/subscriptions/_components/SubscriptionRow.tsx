@@ -2,9 +2,9 @@
 
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
-import { COL, STATUS_LABEL, TYPE_LABEL } from '@/app/lib/constants/subscription.constants'
+import { COL, STATUS_LABEL, TYPE_LABEL } from '@/lib/constants/subscription.constants'
 import { ISubscription } from '@/app/types/entities/subscription.types'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import { formatDate } from '@/lib/utils/date.utils'
 
 /** Falls back to neutral, so a status added later still renders sensibly. */
 const STATUS_TONE: Record<string, { dot: string; pill: string }> = {

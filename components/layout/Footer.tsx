@@ -7,8 +7,8 @@ import Picture from '@/components/common/Picture'
 import { FooterDataParsed } from '@/app/types/footer.types'
 import { FloatingParticles } from './FloatingParticles'
 import { LinkSpinner } from '@/components/common/LinkBody'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/footer'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/footer'
 
 const Footer = ({ data, bubblesBashTitle }: { data: FooterDataParsed | null; bubblesBashTitle?: string | null }) => {
   const { t } = pageCopy(data?.content, pageContent)

@@ -2,10 +2,10 @@
 
 import { motion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
-import { acknowledgeApplication } from '@/app/lib/actions/camp-applications/acknowledgeApplication'
-import { COL } from '@/app/lib/constants/camp-application.constants'
+import { acknowledgeApplication } from '@/lib/actions/camp-applications/acknowledgeApplication'
+import { COL } from '@/lib/constants/camp-application.constants'
 import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
-import { formatDate, formatTime } from '@/app/lib/utils/date.utils'
+import { formatDate, formatTime } from '@/lib/utils/date.utils'
 
 const STATUS = {
   ADMITTED: { label: 'Admitted', dot: 'bg-emerald-500', pill: 'text-emerald-700 bg-emerald-50 ring-emerald-200' },

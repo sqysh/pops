@@ -1,8 +1,8 @@
 'use client'
 
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/subscribe'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/subscribe'
 import NewsletterForm from '@/app/(public)/subscribe/_components/NewsletterForm'
 
 export function NewsletterClient({ data }: { data?: { content?: unknown } | null }) {

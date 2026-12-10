@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { LinkBody } from '@/components/common/LinkBody'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/bubbles-bash'
 
 export function BubblesBashPromo({ content }: { content?: unknown }) {
   const { t } = pageCopy(content, pageContent)
