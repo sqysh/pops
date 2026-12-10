@@ -1,4 +1,4 @@
-import { JsonValue } from '@prisma/client/runtime/library'
+import type { Prisma } from '@prisma/client'
 
 export type ContentItem = {
   id: string
@@ -14,6 +14,6 @@ export type FooterData = {
   updatedAt: Date
   slug: string
   createdBy: string | null
-  content: JsonValue
+  content: Prisma.JsonValue
 }
 export type FooterDataParsed = Omit<FooterData, 'content'> & { content: ContentItem[] }

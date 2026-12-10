@@ -9,20 +9,21 @@
     "start": "next start",
     "lint": "eslint",
     "generate": "prisma generate",
-    "seed:site-setting": "node scripts/seed-site-setting.js",
-    "seed:page-content": "node scripts/seed-page-content.js",
+    "seed:site-setting": "node --env-file=.env scripts/seed-site-setting.js",
+    "seed:page-content": "node --env-file=.env scripts/seed-page-content.js",
     "generate:page-content": "node scripts/generate-page-content-index.js",
     "check:actions": "node scripts/check-action-guards.js",
-    "fix-enums": "node scripts/fix-enums.js",
+    "fix-enums": "node --env-file=.env scripts/fix-enums.js",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",
     "@hookform/resolvers": "^5.9.1",
-    "@prisma/client": "^6.19.3",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@vercel/analytics": "^2.0.1",
-    "firebase": "^11.9.1",
+    "firebase": "^13.5.0",
     "framer-motion": "^12.4.3",
     "lucide-react": "^0.515.0",
     "next": "^16.2.4",
@@ -42,13 +43,14 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
-    "prisma": "^6.19.3",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
   "overrides": {
     "minimatch": "^10.2.1",
-    "bn.js": "^5.2.3"
+    "bn.js": "^5.2.3",
+    "effect": "^3.22.6"
   },
   "browserslist": [
     "last 2 Chrome versions",
