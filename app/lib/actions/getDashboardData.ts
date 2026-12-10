@@ -22,20 +22,18 @@ export async function getDashboardData() {
     events,
     sponsorsActiveCount,
     mailchimpMemberCount,
-    potentialSpamCount,
     newApplicationsCount
   ] = await Promise.all([
     listCueBoxEvents().catch(() => ({ success: false as const, data: [] })),
     listCueBoxEventInstances(seasonRange()).catch(() => ({ success: false as const, data: [] })),
     prisma.photoGalleryImage.count().catch(() => 0),
-    prisma.question.count({ where: { hasResponded: false } }).catch(() => 0),
+    prisma.question.count({ where: { hasResponded: false, isPotentialSpam: false } }).catch(() => 0),
     prisma.campApplication.count().catch(() => 0),
     prisma.news.findMany({ select: { isPublished: true } }).catch(() => []),
     prisma.testimonial.findMany({ select: { isPublished: true } }).catch(() => []),
     prisma.event.findMany({ select: { status: true } }).catch(() => []),
     prisma.sponsor.count({ where: { isActive: true } }).catch(() => 0),
     getMailchimpMemberCount(),
-    prisma.question.count({ where: { isPotentialSpam: true, isSpam: false } }),
     prisma.campApplication.count({ where: { isNew: true } })
   ])
 
@@ -43,7 +41,6 @@ export async function getDashboardData() {
     concerts: concerts.data,
     instances: instancesResult.data,
     pendingInquiriesCount,
-    potentialSpamCount,
     newApplicationsCount,
     campApplicationsCount,
     mailchimpCount: mailchimpMemberCount.count,

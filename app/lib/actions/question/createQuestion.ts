@@ -45,7 +45,8 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
   const [fromThisEmail, fromThisIp, inTotal] = await Promise.all([
     prisma.question.count({ where: { email: { equals: email, mode: 'insensitive' }, createdAt: { gte: since } } }),
     recentFromIp(context.ip, 'new question submitted by', WINDOW_MS),
-    prisma.question.count({ where: { createdAt: { gte: since } } })
+    // held-back junk does not use up the room meant for real people
+    prisma.question.count({ where: { createdAt: { gte: since }, isPotentialSpam: false } })
   ]).catch(() => [0, 0, 0])
 
   if (fromThisEmail >= MAX_PER_EMAIL || fromThisIp >= MAX_PER_IP || inTotal >= MAX_IN_TOTAL) {
@@ -78,6 +79,10 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
     isPotentialSpam,
     request: context
   }).catch(() => null)
+
+  // junk is kept (so a real message caught by mistake can still be found) but
+  // never reaches the inbox, the Questions page or the dashboard
+  if (isPotentialSpam) return { success: true, data: null }
 
   await resend.emails
     .send({

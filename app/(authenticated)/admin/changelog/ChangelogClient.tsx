@@ -118,7 +118,7 @@ const CHANGELOG: ChangelogEntry[] = [
       },
       {
         type: 'improved',
-        text: 'The contact, newsletter and camp forms now turn away automated spam more reliably, and the contact and camp forms pause if far too many arrive in an hour. The messages people see can be edited under Form Messages.'
+        text: 'The contact, newsletter and camp forms now turn away automated submissions more reliably, and the contact and camp forms pause if far too many arrive in an hour. The messages people see can be edited under Form Messages.'
       },
       {
         type: 'improved',
@@ -247,7 +247,7 @@ const CHANGELOG: ChangelogEntry[] = [
       },
       {
         type: 'improved',
-        text: 'Inquiries can now be deleted outright, with a confirmation step first. The old spam handling has been removed, so a message is either answered or waiting for a reply.'
+        text: 'Inquiries can now be deleted outright, with a confirmation step first. The old junk-mail handling has been removed, so a message is either answered or waiting for a reply.'
       },
       {
         type: 'improved',
@@ -651,24 +651,24 @@ const CHANGELOG: ChangelogEntry[] = [
   {
     version: '3.7.0',
     date: 'May 11, 2026',
-    summary: 'Camp applications, spam detection, settings page, and donations page.',
+    summary: 'Camp applications, junk message detection, settings page, and donations page.',
     changes: [
       // Questions / Inquiries
       {
         type: 'new',
-        text: 'Automatic spam detection on incoming questions — messages are scanned on submission and flagged orange if suspicious'
+        text: 'Automatic junk detection on incoming questions — messages are scanned on submission and flagged orange if suspicious'
       },
       {
         type: 'new',
-        text: 'Two-tier spam system: isPotentialSpam (auto-flagged) and isSpam (admin-confirmed) — flagged messages stay in the main list, confirmed spam moves to the spam panel below'
+        text: 'Two-tier junk system: auto-flagged and admin-confirmed — flagged messages stay in the main list, confirmed junk moves to the junk panel below'
       },
       {
         type: 'new',
-        text: 'Spam panel — collapsible expandable section at the bottom of the questions table showing all confirmed spam, matching the CueBox API panel pattern'
+        text: 'Junk panel — collapsible expandable section at the bottom of the questions table showing all confirmed junk, matching the CueBox API panel pattern'
       },
       {
         type: 'new',
-        text: 'Mark as Spam button in the question drawer — moves message out of the main list into the spam panel'
+        text: 'Mark as Junk button in the question drawer — moves message out of the main list into the junk panel'
       },
       {
         type: 'new',
@@ -678,24 +678,24 @@ const CHANGELOG: ChangelogEntry[] = [
         type: 'new',
         text: 'Note shown in drawer when admin responded outside the system (hasResponded true but no replyMessage stored)'
       },
-      { type: 'new', text: 'Questions table now shows Flagged and Spam filter pills alongside Pending and Responded' },
+      { type: 'new', text: 'Questions table now shows Flagged and Junk filter pills alongside Pending and Responded' },
       {
         type: 'new',
-        text: 'InquiriesCard on dashboard now shows a Flagged count badge and orange stat column when potential spam is detected'
+        text: 'InquiriesCard on dashboard now shows a Flagged count badge and orange stat column when a possible junk message is detected'
       },
       {
         type: 'new',
-        text: 'Color-coded marquee strip on questions page explaining Pending, Responded, Flagged, and Spam statuses'
+        text: 'Color-coded marquee strip on questions page explaining Pending, Responded, Flagged, and Junk statuses'
       },
-      { type: 'improved', text: 'Question drawer label dynamically shows PENDING, RESPONDED, FLAGGED, or SPAM' },
+      { type: 'improved', text: 'Question drawer label dynamically shows PENDING, RESPONDED, FLAGGED, or JUNK' },
       {
         type: 'improved',
-        text: 'Flagged rows have orange left border and tint; spam rows have red left border and tint'
+        text: 'Flagged rows have orange left border and tint; junk rows have red left border and tint'
       },
-      { type: 'improved', text: 'Reply form hidden on confirmed spam messages — no point replying to spam' },
+      { type: 'improved', text: 'Reply form hidden on confirmed junk messages — no point replying to them' },
       {
         type: 'removed',
-        text: 'Delete button removed from question drawer — questions are now triaged via spam controls or responded to, not deleted'
+        text: 'Delete button removed from question drawer — questions are now triaged via the junk controls or responded to, not deleted'
       },
 
       // Camp Applications

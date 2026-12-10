@@ -10,8 +10,7 @@ import {
   ClipboardList,
   ExternalLink,
   MapPin,
-  MessageSquare,
-  ShieldAlert
+  MessageSquare
 } from 'lucide-react'
 import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
 import { formatDateLong, formatTime } from '@/app/lib/utils/date.utils'
@@ -22,7 +21,6 @@ interface Props {
   concerts: CueBoxEvent[]
   instances: CueBoxEventInstance[]
   pendingInquiriesCount: number
-  potentialSpamCount: number
   newApplicationsCount: number
   campApplicationsCount: number
   mailchimpCount: number
@@ -72,7 +70,6 @@ export function AdminDashboardClient({
   concerts,
   instances,
   pendingInquiriesCount,
-  potentialSpamCount,
   newApplicationsCount,
   campApplicationsCount,
   mailchimpCount,
@@ -100,12 +97,6 @@ export function AdminDashboardClient({
       Icon: MessageSquare,
       href: '/admin/questions',
       text: `${pendingInquiriesCount} ${pendingInquiriesCount === 1 ? 'inquiry has' : 'inquiries have'} not been answered`
-    },
-    {
-      show: potentialSpamCount > 0,
-      Icon: ShieldAlert,
-      href: '/admin/questions',
-      text: `${potentialSpamCount} ${potentialSpamCount === 1 ? 'message is' : 'messages are'} flagged as possible spam`
     },
     {
       show: newApplicationsCount > 0,

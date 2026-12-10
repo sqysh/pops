@@ -7,6 +7,7 @@ export default async function QuestionsPage() {
 
   const result = await prisma.question
     .findMany({
+      where: { isPotentialSpam: false },
       orderBy: { createdAt: 'desc' }
     })
     .catch(() => [])
