@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 import { motion } from 'framer-motion'
 import { enter, stagger } from '@/app/lib/constants/motion'
-import { Menu, Pause, Play } from 'lucide-react'
+import { LayoutDashboard, Menu, Pause, Play } from 'lucide-react'
 import { SiteSetting } from '@prisma/client'
 import { getNavigationLinks, NavigationLinksProps } from '@/app/utils/navigation.utils'
 import { pageCopy } from '@/app/lib/page-content/copy'
@@ -127,6 +128,8 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
   const open = useAppStore((s) => s.openNavigationDrawer)
   const { t } = pageCopy(navContent, pageContent)
   const { paused, toggle } = useMotionPaused()
+  const { data: session } = useSession()
+  const isStaff = ['ADMIN', 'CONDUCTOR', 'SUPER_USER'].includes(session?.user?.role ?? '')
 
   return (
     <nav ref={headerRef} aria-label={t('nav_header_label')} className="relative z-50 px-3 430:px-4 990:px-8 1200:px-12">
@@ -160,6 +163,22 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           transition={enter(0.1)}
           className="flex items-center gap-1.5 430:gap-2 shrink-0"
         >
+          {/* Staff only. Sign-in is only known once the page is running, so on wide screens the slot is
+              kept for everyone: otherwise the menu links in the middle would slide over when it appears.
+              Narrower screens have nothing beside this group, so nothing moves there. */}
+          <div className={`${isStaff ? 'flex' : 'hidden 1160:flex'} w-11 h-11 items-center justify-center`}>
+            {isStaff && (
+              <Link
+                href="/admin/dashboard"
+                aria-label="Staff dashboard"
+                title="Staff dashboard"
+                className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+              >
+                <LayoutDashboard className="w-5 h-5" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={toggle}

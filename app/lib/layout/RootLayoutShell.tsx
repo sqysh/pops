@@ -10,7 +10,6 @@ import NavigationDrawer from '@/components/layout/NavigationDrawer'
 import { SiteSetting } from '@prisma/client'
 import { FooterDataParsed } from '@/app/types/footer.types'
 import { PageField } from '@/app/types/page.types'
-import { AdminBar } from '@/components/layout/AdminBar'
 import { MotionPreference } from '@/components/layout/MotionPreference'
 import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
 
@@ -43,7 +42,6 @@ export default function RootLayoutShell({
       <MotionPreference />
       <div className="main-content">
         <NavigationDrawer {...navSettings} />
-        <AdminBar />
 
         {showChrome && <Header {...navSettings} />}
         {children}
