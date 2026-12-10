@@ -2,14 +2,14 @@
 
 import z from 'zod'
 import crypto from 'crypto'
-import { createLog } from '@/app/utils/logHelper'
-import getInterestsMapping from '@/app/utils/mailchimp.getInterestsMapping'
-import { subscribeUser } from '@/app/utils/mailchimp.subscribeUser'
+import { createLog } from '@/lib/utils/logHelper'
+import getInterestsMapping from '@/lib/utils/mailchimp.getInterestsMapping'
+import { subscribeUser } from '@/lib/utils/mailchimp.subscribeUser'
 import { ActionResult } from '@/app/action.types'
 import { NewsletterFormInput, newsletterSchema } from '@/lib/schemas/newsletter.schema'
 import { isBotSubmission } from '@/lib/utils/spam-guard'
 import { recentFromIp } from '@/lib/utils/rate-limit'
-import { getRequestContext } from '@/app/utils/parseUserAgent'
+import { getRequestContext } from '@/lib/utils/parseUserAgent'
 
 // people are added straight to the list with no confirmation email, so one
 // visitor must not be able to sign up address after address

@@ -1,6 +1,6 @@
 'use server'
 
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { requireStaff } from '@/lib/auth/guards'
 
 export async function getMailchimpMemberCount(): Promise<{ success: boolean; count: number | null }> {

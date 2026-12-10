@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { storeConsent } from '@/app/utils/consent.utils'
+import { storeConsent } from '@/lib/utils/consent.utils'
 import { useConsent } from '@/lib/hooks/useConsent'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/footer'

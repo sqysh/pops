@@ -1,10 +1,10 @@
 'use server'
 
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import prisma from '@/prisma/client'
 import type { TeamMember, TeamMemberRole } from '@prisma/client'
 import { getActor } from '../user/getActor'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
 

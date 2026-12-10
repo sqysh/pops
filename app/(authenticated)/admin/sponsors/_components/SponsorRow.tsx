@@ -5,7 +5,7 @@ import { ExternalLink } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import { COL, formatLevel, levelColor } from '@/lib/constants/sponsor.constants'
 import { ISponsor } from '@/types/entities/sponsor'
-import { formatAmount } from '@/app/utils/currency.utils'
+import { formatAmount } from '@/lib/utils/currency.utils'
 import { formatDate } from '@/lib/utils/date.utils'
 
 export function SponsorRow({

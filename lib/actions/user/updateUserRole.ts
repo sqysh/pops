@@ -1,10 +1,10 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import type { UserRole } from '@prisma/client'
 import { getActor } from './getActor'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { denied, requireAdmin } from '@/lib/auth/guards'
 import { canChangeRole, isRole } from '@/lib/auth/permissions'
 

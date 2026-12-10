@@ -1,7 +1,7 @@
 'use server'
 
 import { ISubscription } from '@/types/entities/subscription.types'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import prisma from '@/prisma/client'
 import { serialize } from '../../utils/subscription.utils'
 import { ActionResult } from '@/types/common.types'

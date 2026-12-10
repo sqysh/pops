@@ -4,7 +4,7 @@ import prisma from '@/prisma/client'
 import { getMailchimpMemberCount } from './mailchimp/getMailchimpMemberCount'
 import { listCueBoxEvents } from './cuebox/listCueBoxEvents'
 import { listCueBoxEventInstances } from './cuebox/listCueBoxEventInstances'
-import { seasonRange } from '@/app/utils/concerts.utils'
+import { seasonRange } from '@/lib/utils/concerts.utils'
 import { requireStaff } from '@/lib/auth/guards'
 
 export async function getDashboardData() {

@@ -1,9 +1,9 @@
 'use server'
 
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { denied, requireSuper } from '@/lib/auth/guards'
 

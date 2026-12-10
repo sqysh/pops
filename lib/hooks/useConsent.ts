@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { getStoredConsent, type ConsentValue } from '@/app/utils/consent.utils'
+import { getStoredConsent, type ConsentValue } from '@/lib/utils/consent.utils'
 
 /** 'unknown' on the server and in the first client render, null once we know nobody has decided. */
 export type ConsentState = ConsentValue | null | 'unknown'

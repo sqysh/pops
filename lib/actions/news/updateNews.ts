@@ -3,8 +3,8 @@
 import { NewsInput } from '@/types/entities/news'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { createLog } from '@/lib/utils/logHelper'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { revalidatePath } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
 

@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { Heart, X } from 'lucide-react'
 
 import { LinkSpinner } from '@/components/common/LinkBody'
-import { getNavigationLinks } from '@/app/utils/navigation.utils'
+import { getNavigationLinks } from '@/lib/utils/navigation.utils'
 import Picture from '@/components/common/Picture'
 import { useAppStore } from '@/stores/useAppStore'
 import { pageCopy } from '@/lib/page-content/copy'

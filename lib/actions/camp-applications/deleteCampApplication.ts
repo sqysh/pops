@@ -3,8 +3,8 @@
 import prisma from '@/prisma/client'
 import { revalidateTag } from 'next/cache'
 import { getActor } from '../user/getActor'
-import { getRequestContext } from '@/app/utils/parseUserAgent'
-import { createLog } from '@/app/utils/logHelper'
+import { getRequestContext } from '@/lib/utils/parseUserAgent'
+import { createLog } from '@/lib/utils/logHelper'
 import { requireAdmin, denied } from '@/lib/auth/guards'
 
 export async function deleteCampApplication(id: string) {

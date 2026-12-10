@@ -3,8 +3,8 @@
 import { EventInput } from '@/types/entities/event'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { createLog } from '@/lib/utils/logHelper'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
 

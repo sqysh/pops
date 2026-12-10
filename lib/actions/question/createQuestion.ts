@@ -3,14 +3,14 @@
 import z from 'zod'
 import { revalidateTag } from 'next/cache'
 import { resend } from '../../resend'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
-import { detectSpam } from '@/app/utils/detectSpam'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
+import { detectSpam } from '@/lib/utils/detectSpam'
 import { isBotSubmission } from '@/lib/utils/spam-guard'
 import { recentFromIp } from '@/lib/utils/rate-limit'
 import { ActionResult } from '@/app/action.types'
 import { QuestionFormInput, questionSchema } from '../../schemas/question.schema'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { contactSubmissionTemplate } from '../../email-templates/contact-submission'
 
 // a flood of submissions fills the inbox and the database, and each one sends an email

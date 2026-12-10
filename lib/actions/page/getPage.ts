@@ -1,5 +1,5 @@
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 
 /**
  * A page with no row yet is normal: every page falls back to the default

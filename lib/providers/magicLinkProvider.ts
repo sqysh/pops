@@ -1,5 +1,5 @@
 import type { EmailConfig } from 'next-auth/providers/email'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { magicLinkTemplate } from '../email-templates/magic-link'
 import { resend } from '../resend'
 

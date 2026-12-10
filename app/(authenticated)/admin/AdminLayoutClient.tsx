@@ -26,7 +26,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LinkBody } from '@/components/common/LinkBody'
 import { UserRole } from '@prisma/client'
-import { formatDate } from '@/app/utils/date.functions'
+import { formatDate } from '@/lib/utils/date.functions'
 
 /** Static now that the rail carries no counts. Icons let it collapse to a strip. */
 const SECTIONS = [

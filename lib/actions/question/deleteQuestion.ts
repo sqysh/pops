@@ -3,7 +3,7 @@
 import prisma from '@/prisma/client'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '../../auth/guards'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 
 export async function deleteQuestion(id: string) {
   const gate = await requireAdmin()

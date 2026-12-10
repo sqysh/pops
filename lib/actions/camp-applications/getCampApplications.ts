@@ -1,7 +1,7 @@
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import prisma from '@/prisma/client'
 import { getActor } from '../user/getActor'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 
 export const getCampApplications = async () => {
   const context = await getRequestContext()

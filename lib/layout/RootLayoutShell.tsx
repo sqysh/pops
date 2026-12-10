@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { MotionConfig } from 'framer-motion'
 import useScrollToTop from '@/lib/hooks/useScrollToTop'
-import { toggleHeaderFooter } from '@/app/utils/string.functions'
+import { toggleHeaderFooter } from '@/lib/utils/string.functions'
 import Footer from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import NavigationDrawer from '@/components/layout/NavigationDrawer'

@@ -2,7 +2,7 @@
 
 import { ActionResult } from '@/types/common.types'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { revalidatePath } from 'next/cache'
 import { SUBSCRIPTION_PAGES } from '../../constants/subscription.constants'
 import { requireAdmin, deniedResult } from '@/lib/auth/guards'

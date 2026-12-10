@@ -1,7 +1,7 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { requireStaff } from '@/lib/auth/guards'
 
 export async function getCampApplicationById(id: string) {

@@ -2,7 +2,7 @@ import { EMPTY_SPONSOR_FORM, formatLevel, LEVEL_ORDER, levelColor } from '@/lib/
 import { ISponsor } from '@/types/entities/sponsor'
 import { useState } from 'react'
 import { createSponsor } from '@/lib/actions/sponsor/createSponsor'
-import uploadFileToFirebase from '@/app/utils/firebase.upload'
+import uploadFileToFirebase from '@/lib/utils/firebase.upload'
 import { updateSponsor } from '@/lib/actions/sponsor/updateSponsor'
 import { useRouter } from 'next/navigation'
 import { deleteSponsor } from '@/lib/actions/sponsor/deleteSponsor'

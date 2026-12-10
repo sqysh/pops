@@ -3,8 +3,8 @@
 import prisma from '@/prisma/client'
 import { auth } from '../../auth'
 import { resend } from '../../resend'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
-import { createLog } from '@/app/utils/logHelper'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
+import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
 

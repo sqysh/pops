@@ -1,12 +1,12 @@
 import prisma from '@/prisma/client'
 import NextAuth from 'next-auth'
 import { PrismaAdapter } from '@auth/prisma-adapter'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { handleGoogleCallback } from './callbacks/handleGoogleCallback'
 import { handleEmailCallback } from './callbacks/handleEmailCallback'
 import { magicLinkProvider } from './providers/magicLinkProvider'
 import googleProvider from './providers/googleProvider'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   debug: false,

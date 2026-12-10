@@ -3,7 +3,7 @@
 import { ISubscription, ISubscriptionInput } from '@/types/entities/subscription.types'
 import { serialize, validate } from '../../utils/subscription.utils'
 import prisma from '@/prisma/client'
-import { createLog } from '@/app/utils/logHelper'
+import { createLog } from '@/lib/utils/logHelper'
 import { revalidatePath } from 'next/cache'
 import { ActionResult } from '@/types/common.types'
 import { SUBSCRIPTION_PAGES } from '../../constants/subscription.constants'

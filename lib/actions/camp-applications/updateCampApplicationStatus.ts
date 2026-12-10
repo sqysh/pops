@@ -1,7 +1,7 @@
 'use server'
 
-import { createLog } from '@/app/utils/logHelper'
-import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
+import { createLog } from '@/lib/utils/logHelper'
+import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import prisma from '@/prisma/client'
 import { CampStatus } from '@prisma/client'
 import { revalidateTag } from 'next/cache'
