@@ -22,6 +22,17 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.27.0',
+    date: '2026-12-10',
+    summary: 'The sponsor logos on the home page now scroll in two lanes.',
+    changes: [
+      {
+        type: 'improved',
+        text: 'The sponsor strip on the home page is now two lanes moving in opposite directions: season, concert and guest artist sponsors on larger tiles, and media sponsors on smaller ones below. On very wide screens the logos now always reach both edges. The pause button still stops them.'
+      }
+    ]
+  },
+  {
     version: '3.26.1',
     date: '2026-12-10',
     summary: 'Pages no longer jump when you are signed in, and the home page video fills the screen again and starts on the picture shown before it.',
