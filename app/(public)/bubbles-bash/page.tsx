@@ -4,6 +4,8 @@ import prisma from '@/prisma/client'
 import { PageField } from '@/types/page.types'
 import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
 import BubbleBashClient from './BubbleBashClient'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { StudioPage } from '@/components/studio/StudioPage'
 import { JsonLd } from '@/lib/layout/JsonLd'
 import { galaJsonLd } from '@/lib/config/structured-data'
 import { pageCopy } from '@/lib/page-content/copy'
@@ -20,12 +22,17 @@ export const metadata = pageMetadata({
 })
 
 export default async function BubbleBashPage() {
+  // a Studio preview shows even while the page is switched off, so it can be prepared in advance
+  const studio = await getStudioDocument(BUBBLES_BASH_SLUG)
+  if (studio?.preview) return <StudioPage doc={studio.doc} slug={BUBBLES_BASH_SLUG} preview />
+
   const [setting, page] = await Promise.all([
     prisma.siteSetting.findUnique({ where: { key: BUBBLES_BASH_SETTING_KEY } }).catch(() => null),
     prisma.page.findUnique({ where: { slug: BUBBLES_BASH_SLUG } }).catch(() => null)
   ])
 
   if (!setting?.value) notFound()
+  if (studio) return <StudioPage doc={studio.doc} slug={BUBBLES_BASH_SLUG} preview={false} />
 
   const content = (page?.content as unknown as PageField[]) ?? []
 

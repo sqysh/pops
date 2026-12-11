@@ -19,7 +19,8 @@ export default function RootLayoutShell({
   concertsPageLive,
   footerData,
   bubblesBashTitle,
-  navContent
+  navContent,
+  studioPaths
 }: {
   children: React.ReactNode
   campApplicationsSetting?: SiteSetting['value']
@@ -27,12 +28,14 @@ export default function RootLayoutShell({
   footerData: FooterDataParsed | null
   bubblesBashTitle?: string | null
   navContent: PageField[]
+  /** Pages Studio is drawing; they always get the site's header and footer. */
+  studioPaths?: string[]
 }) {
   useScrollToTop()
   const pathname = usePathname()
   const { paused } = useMotionPaused()
 
-  const showChrome = toggleHeaderFooter(pathname)
+  const showChrome = toggleHeaderFooter(pathname) || !!studioPaths?.includes(pathname)
 
   const navSettings = { campApplicationsSetting, concertsPageLive, bubblesBashTitle, navContent }
 

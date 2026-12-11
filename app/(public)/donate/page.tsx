@@ -1,4 +1,6 @@
 import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { StudioPage } from '@/components/studio/StudioPage'
 import DonateClient from './DonateClient'
 import { pageMetadata } from '@/lib/config/seo'
 
@@ -9,6 +11,9 @@ export const metadata = pageMetadata({
 })
 
 export default async function DonatePage() {
+  const studio = await getStudioDocument('donate')
+  if (studio) return <StudioPage doc={studio.doc} slug="donate" preview={studio.preview} />
+
   const page = await getPage('donate')
   return <DonateClient content={page?.content} />
 }
