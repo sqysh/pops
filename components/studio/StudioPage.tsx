@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import type { Block, PageDocument } from '@/lib/studio/document'
 import { BLOCKS } from '@/lib/studio/registry'
 import { RENDERERS } from './blocks'
@@ -13,21 +13,34 @@ interface StudioPageProps {
   slug: string
   /** Showing the draft to an admin (Draft Mode) rather than the published page. */
   preview: boolean
+  /** In the Studio editor: every block is drawn, hidden ones too, and wrapped by the editor. */
+  edit?: (block: Block, drawn: ReactNode) => ReactNode
 }
 
 /** A page drawn from its Studio document. */
-export function StudioPage({ doc, slug, preview }: StudioPageProps) {
-  const visible = doc.blocks.filter((b) => !b.hidden)
+export function StudioPage({ doc, slug, preview, edit }: StudioPageProps) {
+  const visible = edit ? doc.blocks : doc.blocks.filter((b) => !b.hidden)
 
   const render = (block: Block) => {
     const Renderer = RENDERERS[block.type]
     const drawn = Renderer ? (
       <Renderer block={block} doc={doc} />
-    ) : preview ? (
+    ) : preview || edit ? (
       <p className="mx-auto my-8 max-w-3xl border border-dashed border-white/30 px-6 py-8 text-center font-mono text-sm text-white/60">
         {BLOCKS[block.type]?.name ?? block.type} isn’t drawn yet. Visitors won’t see this block.
       </p>
     ) : null
+    if (edit)
+      return (
+        <Fragment key={block.id}>
+          {edit(
+            block,
+            <div id={block.anchor || undefined} className="scroll-mt-28">
+              {drawn}
+            </div>
+          )}
+        </Fragment>
+      )
     return block.anchor ? (
       <div key={block.id} id={block.anchor} className="scroll-mt-28">
         {drawn}

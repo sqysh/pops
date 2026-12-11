@@ -56,6 +56,9 @@ export default function AdminLayoutClient({ user, children }) {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
+  // the Studio editor and its canvas take the whole window, like Elementor
+  if (pathname.startsWith('/admin/studio/')) return children
+
   const date = formatDate(new Date())
   const firstName = user?.name?.split(' ')[0] ?? 'there'
   const hour = new Date().getHours()
