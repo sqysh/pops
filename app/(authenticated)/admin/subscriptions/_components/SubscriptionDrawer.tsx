@@ -1,16 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import { ExternalLink, Plus, Trash2 } from 'lucide-react'
 import { STATUS_SELECT_OPTIONS, TYPE_SELECT_OPTIONS } from '@/app/lib/constants/subscription.constants'
-import {
-  IPricingTier,
-  ISubscription,
-  ISubscriptionInput,
-  SubscriptionStatus,
-  SubscriptionType
-} from '@/app/types/entities/subscription.types'
-import { createSubscription, deleteSubscription, updateSubscription } from '@/app/lib/actions/subscription'
+import { ISubscription, SubscriptionStatus, SubscriptionType } from '@/app/types/entities/subscription.types'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { DrawerBody } from '@/app/(authenticated)/admin/_components/drawer'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
@@ -24,8 +16,9 @@ import {
   FormToggle,
   LABEL
 } from '@/app/(authenticated)/admin/_components/FormField'
+import { useSubscriptionForm } from './useSubscriptionForm'
 
-interface Props {
+export interface SubscriptionDrawerProps {
   open: boolean
   mode: 'create' | 'edit'
   subscription: ISubscription | null
@@ -37,90 +30,22 @@ interface Props {
 const DESCRIPTION_PLACEHOLDER =
   'This 4 Show Season Package Includes:\n\nBorn in the U.S.A. — Saturday, November 14, 3:00 p.m., Riverview\nRing in the Holidays — Sunday, December 13, 3:00 p.m., Riverview\n\nThis season, Like No Other, will absolutely live up to its name…'
 
-export function SubscriptionDrawer({ open, mode, subscription, onClose, onSaved, onDeleted }: Props) {
-  const isEdit = mode === 'edit'
-
-  const [form, setForm] = useState<ISubscriptionInput>({
-    name: subscription?.name ?? '',
-    type: subscription?.type ?? 'SUBSCRIPTION',
-    status: subscription?.status ?? 'NOT_ON_SALE',
-    isVisible: subscription?.isVisible ?? false,
-    publicUrl: subscription?.publicUrl ?? '',
-    cueboxEditUrl: subscription?.cueboxEditUrl ?? '',
-    tagline: subscription?.tagline ?? '',
-    description: subscription?.description ?? '',
-    pricingTiers: subscription?.pricingTiers ?? []
-  })
-
-  const [saving, setSaving] = useState(false)
-  const [deleting, setDeleting] = useState(false)
-  const [nameError, setNameError] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  const busy = saving || deleting
-
-  const set = <K extends keyof ISubscriptionInput>(key: K, value: ISubscriptionInput[K]) => {
-    setForm((f) => ({ ...f, [key]: value }))
-    if (key === 'name') setNameError(null)
-  }
-
-  const addTier = () => setForm((f) => ({ ...f, pricingTiers: [...f.pricingTiers, { label: '', price: '' }] }))
-
-  const updateTier = (index: number, key: keyof IPricingTier, value: string) =>
-    setForm((f) => ({
-      ...f,
-      pricingTiers: f.pricingTiers.map((t, i) => (i === index ? { ...t, [key]: value } : t))
-    }))
-
-  const removeTier = (index: number) => setForm((f) => ({ ...f, pricingTiers: f.pricingTiers.filter((_, i) => i !== index) }))
-
-  function handleClose() {
-    if (busy) return
-    setError(null)
-    setNameError(null)
-    onClose()
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-
-    if (!form.name.trim()) {
-      setNameError('Give the subscription a name before saving.')
-      return
-    }
-
-    setError(null)
-    setSaving(true)
-
-    const result = isEdit ? await updateSubscription(subscription?.id ?? '', form) : await createSubscription(form)
-
-    setSaving(false)
-
-    if (!result.success || !result.data) {
-      setError(result.error ?? 'Something went wrong.')
-      return
-    }
-
-    onSaved(result.data)
-  }
-
-  async function handleDelete() {
-    if (!subscription?.id) return
-
-    setError(null)
-    setDeleting(true)
-
-    const result = await deleteSubscription(subscription.id)
-    setDeleting(false)
-
-    if (!result.success) {
-      setError(result.error ?? 'Failed to delete this subscription.')
-      return
-    }
-
-    onDeleted(subscription.id)
-  }
-
+export function SubscriptionDrawer({ open, mode, subscription, onClose, onSaved, onDeleted }: SubscriptionDrawerProps) {
+  const {
+    isEdit,
+    form,
+    saving,
+    nameError,
+    error,
+    busy,
+    set,
+    addTier,
+    updateTier,
+    removeTier,
+    handleClose,
+    handleSubmit,
+    handleDelete
+  } = useSubscriptionForm({ mode, subscription, onClose, onSaved, onDeleted })
   return (
     <DrawerShell
       open={open}
