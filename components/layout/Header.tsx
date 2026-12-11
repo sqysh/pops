@@ -144,7 +144,8 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           </Link>
         </motion.div>
 
-        <div className="hidden 1160:flex items-center gap-x-5 h-full">
+        {/* the full menu needs about 1260px (1310px with the staff Dashboard icon); narrower windows use the drawer */}
+        <div className="hidden 1315:flex items-center gap-x-5 h-full">
           {navLinks.map((link, i) => (
             <motion.div
               key={link.textKey}
@@ -166,7 +167,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           {/* Staff only. Sign-in is only known once the page is running, so on wide screens the slot is
               kept for everyone: otherwise the menu links in the middle would slide over when it appears.
               Narrower screens have nothing beside this group, so nothing moves there. */}
-          <div className={`${isStaff ? 'flex' : 'hidden 1160:flex'} w-11 h-11 items-center justify-center`}>
+          <div className={`${isStaff ? 'flex' : 'hidden 1315:flex'} w-11 h-11 items-center justify-center`}>
             {isStaff && (
               <Link
                 href="/admin/dashboard"
@@ -198,7 +199,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
             type="button"
             onClick={() => open()}
             aria-label={t('nav_header_menu_button_label')}
-            className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text 1160:hidden transition-colors duration-300 rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+            className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text 1315:hidden transition-colors duration-300 rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
