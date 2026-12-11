@@ -8,7 +8,7 @@ import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { createCampApplication } from '@/app/lib/actions/camp-applications/createCampApplication'
 import { formSteps, variants } from '@/app/lib/constants/camp-application.constants'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
-import { FormError, FormField, FormInput, FormSelect, FormToggle, FormWordsProvider } from '@/app/(public)/_components/FormField'
+import { FormError, FormField, FormInput, FormSelect, FormToggle, FormWordsProvider } from '@/app/(public)/_components/form'
 import {
   CampApplicationFormInput,
   CampApplicationFormValues,

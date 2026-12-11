@@ -10,7 +10,7 @@ import { CheckCircle } from 'lucide-react'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/subscribe'
 import { subscribeToMailchimp } from '@/app/lib/actions/mailchimp/subscribe'
-import { FormError, FormField, FormInput, FormToggle, FormWordsProvider } from '@/app/(public)/_components/FormField'
+import { FormError, FormField, FormInput, FormToggle, FormWordsProvider } from '@/app/(public)/_components/form'
 import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
 import { LinkBody } from '@/components/common/LinkBody'
 import {
