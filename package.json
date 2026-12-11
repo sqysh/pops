@@ -15,6 +15,7 @@
     "check:actions": "node scripts/check-action-guards.js",
     "check:studio": "node scripts/check-studio.js",
     "studio:lab": "node docs/studio-lab/build.mjs --serve",
+    "studio:migrate": "node scripts/studio-migrate.js",
     "fix-enums": "node --env-file=.env scripts/fix-enums.js",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build"
