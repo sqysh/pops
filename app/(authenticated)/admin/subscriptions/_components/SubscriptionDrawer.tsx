@@ -12,7 +12,7 @@ import {
 } from '@/app/types/entities/subscription.types'
 import { createSubscription, deleteSubscription, updateSubscription } from '@/app/lib/actions/subscription'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
-import { DrawerBody } from '@/app/(authenticated)/admin/_components/DrawerElements'
+import { DrawerBody } from '@/app/(authenticated)/admin/_components/drawer'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
 import {

@@ -10,7 +10,7 @@ import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell
 import { FormError, FormField, FormInput } from '@/app/(authenticated)/admin/_components/FormField'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
-import { DrawerBody, ReadonlyBlock } from '@/app/(authenticated)/admin/_components/DrawerElements'
+import { DrawerBody, ReadonlyBlock } from '@/app/(authenticated)/admin/_components/drawer'
 import { formatRole } from '@/app/lib/utils/user.utils'
 import { ROLE_ORDER } from '@/app/lib/constants/user.constants'
 import { User, UserRole } from '@prisma/client'

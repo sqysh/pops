@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { CampStatus } from '@prisma/client'
-import { TableEmptyState, TableSearch } from '../_components/TableShell'
+import { TableEmptyState, TableSearch } from '../_components/table'
 import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
 import { YEAR_COLORS } from '@/app/lib/constants/camp-application.constants'
 import { YearGroup } from './_components/YearGroup'

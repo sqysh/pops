@@ -8,7 +8,7 @@ import { SponsorRow } from './_components/SponsorRow'
 import { formatAmount } from '@/app/utils/currency.utils'
 import { SponsorDrawer } from '@/app/(authenticated)/admin/sponsors/_components/SponsorDrawer'
 import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
-import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 
 export function SponsorsClient({ sponsors }: { sponsors: ISponsor[] }) {
   const [editingSponsor, setEditingSponsor] = useState<ISponsor | null | 'new'>(null)

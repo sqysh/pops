@@ -12,7 +12,7 @@ import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell
 import { FormError, FormField, FormInput, FormSelect, FormTextarea } from '@/app/(authenticated)/admin/_components/FormField'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
-import { DrawerBody } from '@/app/(authenticated)/admin/_components/DrawerElements'
+import { DrawerBody } from '@/app/(authenticated)/admin/_components/drawer'
 import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
 import { MediaUpload } from '../../_components/MediaUpload'
 

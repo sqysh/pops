@@ -1,6 +1,6 @@
 'use client'
 
-import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import { COL, COLUMNS, STATUS_OPTIONS } from '@/app/lib/constants/question.constants'
 import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
 import { IQuestion } from '@/app/types/entities/question'

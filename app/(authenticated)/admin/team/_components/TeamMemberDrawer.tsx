@@ -10,7 +10,7 @@ import { TEAM_MEMBER_ROLES } from '@/app/lib/constants/team-member.constants'
 import uploadFileToFirebase from '@/app/utils/firebase.upload'
 import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
 import { DrawerShell } from '../../_components/DrawerShell'
-import { DrawerBody } from '../../_components/DrawerElements'
+import { DrawerBody } from '../../_components/drawer'
 import { DrawerFormFooter } from '../../_components/DrawerFormFooter'
 import { DangerZone } from '../../_components/DangerZone'
 import {

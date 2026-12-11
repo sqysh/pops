@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { Testimonial } from '@prisma/client'
 import { TestimonialDrawer } from './_components/TestimonialDrawer'
 import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
-import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/TableShell'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/table'
 import { COL, COLUMNS, VISIBILITY_OPTIONS } from '@/app/lib/constants/testimonial.constants'
 import { TestimonialRow } from './_components/TestimonialRow'
 

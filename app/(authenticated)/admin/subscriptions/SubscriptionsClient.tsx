@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import { useTableFilter } from '@/app/lib/hooks/useTableFilter'
 import {
   COL,
