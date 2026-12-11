@@ -17,7 +17,7 @@ import {
   FieldLabel,
   MetaField,
   StatusBadge
-} from '@/app/(authenticated)/admin/_components/DrawerElements'
+} from '@/app/(authenticated)/admin/_components/drawer'
 import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { formatDate, formatTime } from '@/lib/utils/date.utils'
 

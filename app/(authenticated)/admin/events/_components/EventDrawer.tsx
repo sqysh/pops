@@ -10,7 +10,7 @@ import { FormError, FormField, FormInput, FormTextarea } from '@/app/(authentica
 import { STATUS_COLORS } from '@/lib/constants/event.constants'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
-import { DrawerBody } from '../../_components/DrawerElements'
+import { DrawerBody } from '../../_components/drawer'
 
 interface EventFormData {
   title: string

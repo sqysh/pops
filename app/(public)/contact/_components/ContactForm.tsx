@@ -7,7 +7,7 @@ import { ArrowRightIcon, CheckCircle, Loader2 } from 'lucide-react'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/contact'
 import { createQuestion } from '@/lib/actions/question/createQuestion'
-import { CharCount, FormError, FormField, FormInput, FormTextarea, FormWordsProvider } from '@/app/(public)/_components/FormField'
+import { CharCount, FormError, FormField, FormInput, FormTextarea, FormWordsProvider } from '@/app/(public)/_components/form'
 import { EMPTY_QUESTION, QuestionFormInput, QuestionFormValues, questionSchema } from '@/lib/schemas/question.schema'
 import { HoneypotField } from '@/app/(public)/_components/HoneypotField'
 

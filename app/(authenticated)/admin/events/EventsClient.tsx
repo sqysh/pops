@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { EventDrawer } from './_components/EventDrawer'
-import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/TableShell'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/table'
 import { COL, COLUMNS, STATUS_OPTIONS } from '@/lib/constants/event.constants'
 import { EventRow } from './_components/EventRow'
 import { Event } from '@prisma/client'

@@ -1,6 +1,6 @@
 'use client'
 
-import { TableEmptyState, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/TableShell'
+import { TableEmptyState, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import { COL, COLUMNS } from '@/lib/constants/venue.constants'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { IVenue } from '@/types/entities/venue'

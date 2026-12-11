@@ -19,7 +19,7 @@ import {
   MetaField,
   ReadonlyBlock,
   StatusBadge
-} from '@/app/(authenticated)/admin/_components/DrawerElements'
+} from '@/app/(authenticated)/admin/_components/drawer'
 import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { MailCheck, Trash2 } from 'lucide-react'
 import { formatDate, formatTime } from '@/lib/utils/date.utils'
