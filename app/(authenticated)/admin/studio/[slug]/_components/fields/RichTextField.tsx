@@ -1,301 +1,135 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react'
 import { Bold, Heading3, Italic, Link2, List, Pilcrow, Unlink } from 'lucide-react'
 import { safeHref } from '@/lib/studio/links'
-import type { RichBlock, RichText, TextRun } from '@/lib/studio/rich-text'
+import type { RichText } from '@/lib/studio/rich-text'
+import { fromDoc, same, toDoc, type PMNode } from './richTextDoc'
+import { RICH_TEXT_EXTENSIONS } from './richTextExtensions'
 import { INPUT } from './ui'
 
 /*
- * A small word-processor box for rich text. The browser edits ordinary
- * paragraphs, and every change is read back into Studio's rich-text data
- * (paragraphs, subheadings, bulleted lists; bold, italic, links). Anything
- * else the browser produces is dropped, and pasting brings in plain text only.
+ * A small word-processor box for rich text, built on Tiptap (which does the
+ * editing itself rather than through the browser's deprecated commands). It
+ * allows exactly Studio's rich-text format; every change is read back into
+ * Studio's data, and pasted text keeps only what that format allows.
  */
 
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
-function runsToHtml(runs: TextRun[]) {
-  return runs
-    .map((run) => {
-      let html = escape(run.text)
-      if (run.bold) html = `<strong>${html}</strong>`
-      if (run.italic) html = `<em>${html}</em>`
-      if (run.href) html = `<a href="${escape(run.href)}">${html}</a>`
-      return html
-    })
-    .join('')
-}
-
-export function toHtml(doc: RichText) {
-  if (!doc.length) return '<p><br></p>'
-  return doc
-    .map((block) => {
-      if (block.type === 'ul') return `<ul>${block.items.map((item) => `<li>${runsToHtml(item) || '<br>'}</li>`).join('')}</ul>`
-      return `<${block.type}>${runsToHtml(block.runs) || '<br>'}</${block.type}>`
-    })
-    .join('')
-}
-
-interface Marks {
-  bold?: boolean
-  italic?: boolean
-  href?: string
-}
-
-/** The runs of inline content, split into lines wherever the browser put a line break. */
-function inlineLines(node: Node, marks: Marks = {}, lines: TextRun[][] = [[]]): TextRun[][] {
-  for (const child of node.childNodes) {
-    if (child.nodeType === Node.TEXT_NODE) {
-      const text = (child.textContent ?? '').replace(/\s+/g, ' ')
-      if (text) lines.at(-1)!.push({ text, ...marks })
-      continue
-    }
-    if (!(child instanceof HTMLElement)) continue
-    const tag = child.tagName
-    if (tag === 'BR') {
-      lines.push([])
-      continue
-    }
-    const weight = Number(child.style.fontWeight) || (child.style.fontWeight === 'bold' ? 700 : 0)
-    const next: Marks = {
-      bold: marks.bold || tag === 'B' || tag === 'STRONG' || weight >= 600 || undefined,
-      italic: marks.italic || tag === 'I' || tag === 'EM' || child.style.fontStyle === 'italic' || undefined,
-      href:
-        marks.href ?? (tag === 'A' && safeHref(child.getAttribute('href') ?? '') ? child.getAttribute('href')!.trim() : undefined)
-    }
-    inlineLines(child, next, lines)
-  }
-  return lines
-}
-
-/** Joins neighbouring runs that look the same and trims the ends of a line. */
-function tidy(runs: TextRun[]): TextRun[] {
-  const out: TextRun[] = []
-  for (const run of runs) {
-    const prev = out.at(-1)
-    const clean: TextRun = {
-      text: run.text,
-      ...(run.bold && { bold: true }),
-      ...(run.italic && { italic: true }),
-      ...(run.href && { href: run.href })
-    }
-    if (prev && !!prev.bold === !!clean.bold && !!prev.italic === !!clean.italic && prev.href === clean.href)
-      prev.text += clean.text
-    else out.push(clean)
-  }
-  if (out.length) {
-    out[0].text = out[0].text.replace(/^\s+/, '')
-    out[out.length - 1].text = out[out.length - 1].text.replace(/\s+$/, '')
-  }
-  return out.filter((r) => r.text)
-}
-
-const BLOCK_TAGS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'BLOCKQUOTE'])
-
-export function fromDom(root: HTMLElement): RichText {
-  const doc: RichBlock[] = []
-  const pushParagraphs = (node: Node, type: 'p' | 'h3') => {
-    for (const line of inlineLines(node)) {
-      const runs = tidy(line)
-      if (runs.length) doc.push({ type, runs })
-    }
-  }
-  // reads a container's children; browsers sometimes put a list inside a paragraph
-  // (Chrome's bullet button gives <p><ul>…</ul></p>), so a paragraph holding a list
-  // or heading is read as a container too, not flattened into text
-  const walk = (container: Node) => {
-    let loose: Node[] = []
-    const flushLoose = () => {
-      if (!loose.length) return
-      const holder = document.createElement('div')
-      loose.forEach((n) => holder.appendChild(n.cloneNode(true)))
-      pushParagraphs(holder, 'p')
-      loose = []
-    }
-    for (const child of container.childNodes) {
-      if (!(child instanceof HTMLElement) || !BLOCK_TAGS.has(child.tagName)) {
-        loose.push(child)
-        continue
-      }
-      flushLoose()
-      if (child.tagName === 'UL' || child.tagName === 'OL') {
-        const items = [...child.querySelectorAll(':scope > li')].map((li) => tidy(inlineLines(li).flat())).filter((r) => r.length)
-        if (items.length) doc.push({ type: 'ul', items })
-      } else if ([...child.children].some((c) => BLOCK_TAGS.has(c.tagName))) walk(child)
-      else if (/^H\d$/.test(child.tagName)) pushParagraphs(child, 'h3')
-      else pushParagraphs(child, 'p')
-    }
-    flushLoose()
-  }
-  walk(root)
-  return doc
-}
-
-/** The same text and formatting, whatever order the stored keys are in (the database sorts them). */
-const canonical = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map(canonical)
-    : value && typeof value === 'object'
-      ? Object.fromEntries(
-          Object.keys(value)
-            .sort()
-            .map((k) => [k, canonical((value as Record<string, unknown>)[k])])
-        )
-      : value
-export const same = (a: RichText, b: RichText) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b))
-
 const TOOL =
-  'grid h-7 w-7 place-items-center text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500'
+  'grid h-7 w-7 place-items-center text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 aria-pressed:bg-neutral-300 aria-pressed:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500'
 
-export function RichTextField({
-  id,
-  value,
-  onChange,
-  label,
-  placeholder
-}: {
+const LINK_PROBLEM = 'Start with / for a page on this site, or https:// for another website.'
+
+interface Props {
   id: string
   value: RichText
   onChange: (v: RichText) => void
   label: string
   placeholder?: string
-}) {
-  const box = useRef<HTMLDivElement>(null)
+}
+
+export function RichTextField({ id, value, onChange, label, placeholder }: Props) {
+  // the last value this box wrote or was given, so outside changes (undo, another block) can be told from typing
   const last = useRef<RichText>(value)
-  const [linking, setLinking] = useState<{ href: string; range: Range } | null>(null)
-  const [linkError, setLinkError] = useState(false)
+  const [linking, setLinking] = useState<string | null>(null)
+  const [linkError, setLinkError] = useState<string | null>(null)
 
-  // draw what is stored; redraw only when it changes from outside (undo, another block), so typing keeps its place
+  const editor = useEditor({
+    extensions: RICH_TEXT_EXTENSIONS,
+    content: toDoc(value),
+    // drawn only in the browser, so the server render and the first browser render match
+    immediatelyRender: false,
+    editorProps: {
+      attributes: {
+        id,
+        role: 'textbox',
+        'aria-multiline': 'true',
+        'aria-label': label,
+        ...(placeholder && { 'aria-placeholder': placeholder }),
+        class:
+          'max-h-80 min-h-28 overflow-y-auto px-2.5 py-2 text-sm leading-relaxed text-neutral-900 focus:outline-none [&_a]:text-sky-700 [&_a]:underline [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-base [&_p+p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5'
+      }
+    },
+    onUpdate: ({ editor }) => {
+      const next = fromDoc(editor.getJSON() as PMNode)
+      if (!same(next, last.current)) {
+        last.current = next
+        onChange(next)
+      }
+    }
+  })
+
+  // redraw only when the value changes from outside, so typing keeps its place
   useEffect(() => {
-    if (!box.current) return
-    if (!box.current.innerHTML || !same(value, last.current)) {
-      box.current.innerHTML = toHtml(value)
-      last.current = value
-    }
-  }, [value])
+    if (!editor || same(value, last.current)) return
+    last.current = value
+    editor.commands.setContent(toDoc(value), { emitUpdate: false })
+  }, [editor, value])
 
-  const read = () => {
-    if (!box.current) return
-    const next = fromDom(box.current)
-    if (!same(next, last.current)) {
-      last.current = next
-      onChange(next)
-    }
-  }
+  const active = useEditorState({
+    editor,
+    selector: ({ editor: e }) => ({
+      heading: !!e?.isActive('heading', { level: 3 }),
+      list: !!e?.isActive('bulletList'),
+      bold: !!e?.isActive('bold'),
+      italic: !!e?.isActive('italic'),
+      link: !!e?.isActive('link')
+    })
+  })
 
-  const command = (name: string, arg?: string) => {
-    box.current?.focus()
-    document.execCommand('defaultParagraphSeparator', false, 'p')
-    document.execCommand(name, false, arg)
-    read()
+  const run = (change: (chain: ReturnType<Editor['chain']>) => ReturnType<Editor['chain']>) => {
+    if (editor) change(editor.chain().focus()).run()
   }
 
   const startLink = () => {
-    const selection = window.getSelection()
-    if (!selection?.rangeCount || selection.isCollapsed || !box.current?.contains(selection.anchorNode)) {
-      setLinkError(true)
+    if (!editor) return
+    if (editor.state.selection.empty && !editor.isActive('link')) {
+      setLinkError('Select the words you want to link first.')
       return
     }
-    setLinkError(false)
-    setLinking({ href: '', range: selection.getRangeAt(0).cloneRange() })
+    setLinkError(null)
+    setLinking((editor.getAttributes('link').href as string | undefined) ?? '')
   }
   const applyLink = () => {
-    if (!linking) return
-    const href = linking.href.trim()
+    const href = (linking ?? '').trim()
     if (!safeHref(href)) {
-      setLinkError(true)
+      setLinkError(LINK_PROBLEM)
       return
     }
-    const selection = window.getSelection()
-    selection?.removeAllRanges()
-    selection?.addRange(linking.range)
-    command('createLink', href)
+    run((c) => c.extendMarkRange('link').setLink({ href }))
     setLinking(null)
-    setLinkError(false)
+    setLinkError(null)
   }
 
   return (
     <div className="border border-neutral-300 bg-white focus-within:ring-2 focus-within:ring-sky-500 focus-within:border-sky-500">
-      <div
-        role="toolbar"
-        aria-label={`${label} formatting`}
-        className="flex flex-wrap items-center gap-0.5 border-b border-neutral-200 bg-neutral-50 px-1 py-1"
-      >
-        <button
-          type="button"
-          className={TOOL}
-          title="Paragraph"
-          aria-label="Paragraph"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('formatBlock', '<p>')}
-        >
+      <div role="toolbar" aria-label={`${label} formatting`} className="flex flex-wrap items-center gap-0.5 border-b border-neutral-200 bg-neutral-50 px-1 py-1">
+        <Tool label="Paragraph" onClick={() => run((c) => c.setParagraph())}>
           <Pilcrow className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className={TOOL}
-          title="Subheading"
-          aria-label="Subheading"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('formatBlock', '<h3>')}
-        >
+        </Tool>
+        <Tool label="Subheading" pressed={active?.heading} onClick={() => run((c) => c.toggleHeading({ level: 3 }))}>
           <Heading3 className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className={TOOL}
-          title="Bulleted list"
-          aria-label="Bulleted list"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('insertUnorderedList')}
-        >
+        </Tool>
+        <Tool label="Bulleted list" pressed={active?.list} onClick={() => run((c) => c.toggleBulletList())}>
           <List className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        </Tool>
         <span className="mx-1 h-4 w-px bg-neutral-300" aria-hidden="true" />
-        <button
-          type="button"
-          className={TOOL}
-          title="Bold (⌘B)"
-          aria-label="Bold"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('bold')}
-        >
+        <Tool label="Bold (⌘B)" pressed={active?.bold} onClick={() => run((c) => c.toggleBold())}>
           <Bold className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className={TOOL}
-          title="Italic (⌘I)"
-          aria-label="Italic"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('italic')}
-        >
+        </Tool>
+        <Tool label="Italic (⌘I)" pressed={active?.italic} onClick={() => run((c) => c.toggleItalic())}>
           <Italic className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className={TOOL}
-          title="Link"
-          aria-label="Link"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={startLink}
-        >
+        </Tool>
+        <Tool label="Link" pressed={active?.link} onClick={startLink}>
           <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className={TOOL}
-          title="Remove link"
-          aria-label="Remove link"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => command('unlink')}
-        >
+        </Tool>
+        <Tool label="Remove link" onClick={() => run((c) => c.extendMarkRange('link').unsetLink())}>
           <Unlink className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        </Tool>
       </div>
 
-      {linking && (
+      {linking !== null && (
         <div className="flex gap-1 border-b border-neutral-200 bg-sky-50 p-1.5">
           <label htmlFor={`${id}-link`} className="sr-only">
             Link address
@@ -304,9 +138,9 @@ export function RichTextField({
             id={`${id}-link`}
             autoFocus
             className={INPUT}
-            value={linking.href}
+            value={linking}
             placeholder="/page or https://…"
-            onChange={(e) => setLinking({ ...linking, href: e.target.value })}
+            onChange={(e) => setLinking(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault()
@@ -315,43 +149,35 @@ export function RichTextField({
               if (e.key === 'Escape') {
                 e.stopPropagation()
                 setLinking(null)
+                setLinkError(null)
               }
             }}
           />
-          <button
-            type="button"
-            className="h-9 shrink-0 bg-sky-600 px-3 text-xs font-semibold text-white hover:bg-sky-700"
-            onClick={applyLink}
-          >
-            Add link
+          <button type="button" className="h-9 shrink-0 bg-sky-600 px-3 text-xs font-semibold text-white hover:bg-sky-700" onClick={applyLink}>
+            {active?.link ? 'Update link' : 'Add link'}
           </button>
         </div>
       )}
-      {linkError && (
-        <p className="px-2.5 pt-1.5 text-xs text-red-700">
-          {linking
-            ? 'Start with / for a page on this site, or https:// for another website.'
-            : 'Select the words you want to link first.'}
-        </p>
-      )}
+      {linkError && <p className="px-2.5 pt-1.5 text-xs text-red-700">{linkError}</p>}
 
-      <div
-        ref={box}
-        id={id}
-        role="textbox"
-        aria-multiline="true"
-        aria-label={label}
-        aria-placeholder={placeholder}
-        contentEditable
-        suppressContentEditableWarning
-        onInput={read}
-        onBlur={read}
-        onPaste={(e) => {
-          e.preventDefault()
-          document.execCommand('insertText', false, e.clipboardData.getData('text/plain'))
-        }}
-        className="studio-rich max-h-80 min-h-28 overflow-y-auto px-2.5 py-2 text-sm leading-relaxed text-neutral-900 focus:outline-none [&_a]:text-sky-700 [&_a]:underline [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-base [&_p+p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5"
-      />
+      <EditorContent editor={editor} />
     </div>
+  )
+}
+
+/** A toolbar button. Pressing it keeps the text selection, so formatting applies to what was selected. */
+function Tool({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      className={TOOL}
+      title={label}
+      aria-label={label}
+      aria-pressed={pressed}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={onClick}
+    >
+      {children}
+    </button>
   )
 }

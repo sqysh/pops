@@ -1,4 +1,4 @@
-import * as blocks from './blocks.ts'
+import * as blocks from './blocks/index.ts'
 import type { BlockDef } from './define.ts'
 
 export const BLOCKS: Record<string, BlockDef> = Object.fromEntries(Object.values(blocks).map((def) => [def.type, def as BlockDef]))

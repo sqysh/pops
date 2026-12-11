@@ -35,17 +35,24 @@ for (const file of seen) {
 
 // 2. The Studio core, compiled as it is in the repo; only import paths change.
 const studio = join(repo, 'lib/studio')
-const sources = [...readdirSync(studio).filter((f) => f.endsWith('.ts')).map((f) => join(studio, f)), join(repo, 'lib/page-content/url.ts')]
-mkdirSync(join(out, 'core'), { recursive: true })
+// every .ts file under lib/studio, subfolders included (blocks/ holds the block definitions)
+const tsFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tsFiles(join(dir, e.name)) : e.name.endsWith('.ts') ? [join(dir, e.name)] : []))
+const urlFile = join(repo, 'lib/page-content/url.ts')
+const sources = [...tsFiles(studio), urlFile]
 for (const file of sources) {
+  // url.ts sits beside the core files in the lab; everything else keeps its place under lib/studio
+  const where = file === urlFile ? 'url.ts' : relative(studio, file)
+  const up = '../'.repeat(where.split('/').length - 1)
   const js = ts.transpileModule(readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
   }).outputText
   const browser = js
-    .replace(/from ['"]zod['"]/g, "from '../vendor/zod/index.js'")
+    .replace(/from ['"]zod['"]/g, `from '../${up}vendor/zod/index.js'`)
     .replace(/from ['"]\.\.\/page-content\/url\.ts['"]/g, "from './url.js'")
-    .replace(/from ['"](\.\/[^'"]+)\.ts['"]/g, "from '$1.js'")
-  writeFileSync(join(out, 'core', file.split('/').pop().replace(/\.ts$/, '.js')), browser)
+    .replace(/from ['"](\.\.?\/[^'"]+)\.ts['"]/g, "from '$1.js'")
+  const dest = join(out, 'core', where.replace(/\.ts$/, '.js'))
+  mkdirSync(dirname(dest), { recursive: true })
+  writeFileSync(dest, browser)
 }
 
 copyFileSync(join(here, 'page.html'), join(out, 'index.html'))
