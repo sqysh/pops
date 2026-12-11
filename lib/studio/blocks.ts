@@ -1,5 +1,6 @@
 import { defineBlock, isLive, isTyped, liveNote, sourceGroup } from './define.ts'
 import { ORNAMENTS } from './decor.ts'
+import { LIMITS } from './sponsors.ts'
 
 /*
  * Every block a client can add. A block is its layout choices (`variants`) and
@@ -305,13 +306,13 @@ export const funds = defineBlock({
 export const tiers = defineBlock({
   type: 'tiers',
   name: 'Sponsorships',
-  blurb: 'Sponsor or underwriting levels. Add a sponsor’s name and the box shows it as taken.',
+  blurb: 'Sponsor or underwriting levels. Set how many can sponsor each one; a full level stops taking sponsors.',
   variants: [{ key: 'style', label: 'Style', options: [['detailed', 'With benefits'], ['compact', 'Compact']] }],
   fields: [
     eyebrow,
     heading(),
     { key: 'intro', kind: 'rich', label: 'Intro', optional: true, placeholder: 'Why sponsor? (optional)' },
-    { key: 'href', kind: 'url', label: 'Where the boxes link to', optional: true, hint: 'Every open box links here. Taken boxes don’t link anywhere.' },
+    { key: 'href', kind: 'url', label: 'Where the boxes link to', optional: true, hint: 'Every box with spots left links here.' },
     { key: 'cardButton', kind: 'text', label: 'Text at the bottom of open boxes', max: 30, optional: true, placeholder: 'Become a sponsor' },
     { key: 'creditPrefix', kind: 'text', label: 'Credit wording', max: 30, placeholder: 'Generously sponsored by' },
     {
@@ -319,8 +320,9 @@ export const tiers = defineBlock({
       itemFields: [
         { key: 'name', kind: 'text', label: 'Name', max: 40, placeholder: 'Level name' },
         { key: 'price', kind: 'text', label: 'Price', max: 16, placeholder: '$0' },
-        { key: 'availability', kind: 'text', label: 'How many are available', max: 60, optional: true, placeholder: 'How many are available (optional)' },
-        { key: 'credit', kind: 'text', label: 'Sponsored by', max: 80, optional: true, placeholder: 'Sponsor’s name, once taken', hint: 'Fill this in when someone takes it. The box then shows the credit and stops asking for sponsors.' },
+        { key: 'limit', kind: 'select', label: 'How many can sponsor this level', options: LIMITS, hint: 'With a limit, the box stops taking sponsors once that many names are listed below.' },
+        { key: 'availability', kind: 'text', label: 'Wording about spots', max: 60, optional: true, placeholder: 'Like “Two sponsorship opportunities” (optional)' },
+        { key: 'sponsors', kind: 'lines', label: 'Sponsored by', max: 10, itemMax: 80, optional: true, placeholder: 'A sponsor’s name', hint: 'One name per line. Shows “Generously sponsored by …” on the box.' },
         { key: 'description', kind: 'textarea', label: 'Description', max: 300, optional: true, placeholder: 'Description (optional)' },
         { key: 'benefits', kind: 'lines', label: 'Benefits', max: 12, itemMax: 120, optional: true, placeholder: 'Add a benefit', hint: 'End a line with a colon to make it a small heading, like “Print:”.', when: (v) => v.style === 'detailed' }
       ]

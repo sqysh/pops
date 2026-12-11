@@ -1,6 +1,8 @@
 import { BLOCKS, BLOCK_GROUPS } from '../lib/studio/registry.ts'
 import { blockingProblems, emptyDocument, newBlock, newListItem, parseDocument, publishProblems, readDocument } from '../lib/studio/document.ts'
 import { accentColors, contrast } from '../lib/studio/accent.ts'
+import { clockTime, longDate, timeRange } from '../lib/studio/format.ts'
+import { levelStatus } from '../lib/studio/sponsors.ts'
 
 // The rules every Studio page relies on: the editor saves through parseDocument,
 // the public site renders through readDocument, and publishing goes through
@@ -73,11 +75,6 @@ rule(messages(doc([newBlock('people', { source: 'live' })])).every((m) => !m.inc
 const admin = newBlock('tickets')
 admin.content.button = { label: 'Buy', href: 'https://app.getcuebox.com/o/123/shows' }
 rule(messages(doc([admin])).some((m) => m.includes('CueBox admin')), 'a CueBox admin link is caught before publishing')
-const eventPage = (blocks, links) => doc(blocks, { header: 'event', eventHeader: { homeLabel: 'Home', links, button: { label: '', href: '' }, footer: '' } })
-const details = { ...newBlock('divider'), anchor: 'details' }
-rule(!messages(eventPage([details], [{ id: 'l1', label: 'Details', anchor: 'details' }])).some((m) => m.startsWith('Event header')), 'an event header link to a section on the page is fine')
-rule(messages(eventPage([details], [{ id: 'l1', label: 'Tickets', anchor: 'tickets' }])).some((m) => m.includes('isn’t on the page')), 'an event header link to a missing section blocks publishing')
-rule(messages(eventPage([{ ...details, hidden: true }, newBlock('divider')], [{ id: 'l1', label: 'Details', anchor: 'details' }])).some((m) => m.includes('isn’t on the page')), 'an event header link to a hidden section blocks publishing')
 
 heading('Page color')
 for (const [hex, bg] of [['#1b1f5c', '#000000'], ['#ffd200', '#ffffff'], ['#d4af37', '#040608']]) {
@@ -86,6 +83,21 @@ for (const [hex, bg] of [['#1b1f5c', '#000000'], ['#ffd200', '#ffffff'], ['#d4af
 }
 const tinted = doc([{ ...newBlock('divider') }], { accent: '#1b1f5c' })
 rule(publishProblems(tinted).some((p) => p.severity === 'note') && blockingProblems(tinted).length === 0, 'an adjusted page color is a note, never a reason to block publishing')
+
+heading('Sponsorship levels')
+const prefix = 'Generously sponsored by'
+rule(!levelStatus({ limit: 'none', sponsors: ['A', 'B', 'C'] }, prefix).soldOut, 'a level with no limit never sells out')
+rule(levelStatus({ limit: '1', sponsors: ['Amy'] }, prefix).soldOut, 'a one-spot level with a sponsor is sold out')
+rule(!levelStatus({ limit: '2', sponsors: ['Amy', ' '] }, prefix).soldOut, 'a two-spot level with one sponsor still takes another (blank lines don’t count)')
+rule(levelStatus({ limit: '2', sponsors: ['Amy', 'Bob'] }, prefix).credit === 'Generously sponsored by Amy and Bob', 'two sponsors read “Amy and Bob”')
+rule(levelStatus({ limit: 'none', sponsors: [] }, prefix).credit === '', 'no sponsors, no credit line')
+
+heading('Dates and times (the site writes them as “5:00 – 8:00 p.m.”)')
+rule(longDate('2027-01-30') === 'Saturday, January 30, 2027', 'a date reads “Saturday, January 30, 2027”')
+rule(timeRange('17:00', '20:00') === '5:00 – 8:00 p.m.', 'an evening range names p.m. once: “5:00 – 8:00 p.m.”')
+rule(timeRange('11:30', '13:00') === '11:30 a.m. – 1:00 p.m.', 'a range across noon names both halves')
+rule(clockTime('00:15') === '12:15 a.m.' && clockTime('12:00') === '12:00 p.m.', 'midnight and noon come out right')
+rule(longDate('2027-02-30x') === '' && timeRange('') === '', 'a malformed date or time is left blank instead of guessed')
 
 if (failures) {
   console.error(`\n${failures} Studio check${failures === 1 ? '' : 's'} failed.`)

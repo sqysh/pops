@@ -3,7 +3,7 @@ import { publicUrlProblem } from '../page-content/url.ts'
 import { accentColors } from './accent.ts'
 import { decorSchema, HERO_TYPES } from './decor.ts'
 import type { Decor } from './decor.ts'
-import { contentSchema, imageSchema, linkSchema } from './fields.ts'
+import { contentSchema, imageSchema } from './fields.ts'
 import type { FieldSpec, ListField, ScalarField, Variant } from './fields.ts'
 import { BLOCKS, THEMES } from './registry.ts'
 import type { ThemeKey } from './registry.ts'
@@ -14,7 +14,7 @@ import type { BlockDef } from './define.ts'
 /*
  * A page document is what Studio stores in Page.draft and Page.published:
  *
- *   { version, theme, accent, seo, header, eventHeader, blocks: [{ id, type, anchor, hidden, variant, decor, content }] }
+ *   { version, theme, accent, seo, blocks: [{ id, type, anchor, hidden, variant, decor, content }] }
  *
  * `parseDocument` checks the shape (used on every save), `publishProblems`
  * checks that a draft is finished (used before publishing), and
@@ -27,29 +27,18 @@ const MAX_BLOCKS = 80
 export interface Block {
   id: string
   type: string
-  /** Section name for links to this block (`#details`); blank when nothing links here. */
+  /** Section name so buttons can jump to this block (`#support`); blank when nothing links here. */
   anchor: string
   hidden: boolean
   variant: Variant
   decor: Decor
   content: Record<string, unknown>
 }
-/** The event page header: a way home, links to named sections, one button, and a line at the foot of the page. */
-export interface EventHeader {
-  homeLabel: string
-  links: { id: string; label: string; anchor: string }[]
-  button: { label: string; href: string }
-  /** `{year}` is replaced with the current year. */
-  footer: string
-}
 export interface PageDocument {
   version: typeof DOCUMENT_VERSION
   theme: ThemeKey
   accent: string | null
   seo: { title: string; description: string; image: { src: string; alt: string } | null }
-  /** `site`: the site's header and footer. `event`: the event header and footer line, for pages like Bubbles Bash. */
-  header: 'site' | 'event'
-  eventHeader: EventHeader
   blocks: Block[]
 }
 
@@ -101,15 +90,6 @@ export const documentSchema = z
     theme: z.enum(Object.keys(THEMES) as [ThemeKey, ...ThemeKey[]]).default('pops'),
     accent: z.string().regex(/^#[0-9a-f]{6}$/i).nullable().default(null),
     seo: seoSchema.prefault({}),
-    header: z.enum(['site', 'event']).default('site'),
-    eventHeader: z
-      .object({
-        homeLabel: z.string().trim().max(30).default(''),
-        links: z.array(z.object({ id: ID, label: z.string().trim().max(30).default(''), anchor: ANCHOR.default('') })).max(6).default([]),
-        button: linkSchema.prefault({}),
-        footer: z.string().trim().max(160).default('')
-      })
-      .prefault({}),
     blocks: z.array(blockSchema).max(MAX_BLOCKS)
   })
   .superRefine((doc, ctx) => {
@@ -183,8 +163,6 @@ export const emptyDocument = (theme: ThemeKey = 'pops'): PageDocument => ({
   theme,
   accent: null,
   seo: { title: '', description: '', image: null },
-  header: 'site',
-  eventHeader: { homeLabel: '', links: [], button: { label: '', href: '' }, footer: '' },
   blocks: []
 })
 
@@ -255,15 +233,6 @@ export function publishProblems(doc: PageDocument): Problem[] {
       }
     }
     checkFields(def.fields, b.content, '')
-  }
-
-  if (doc.header === 'event') {
-    const live = new Set(doc.blocks.filter((b) => !b.hidden && b.anchor).map((b) => b.anchor))
-    for (const l of doc.eventHeader.links) {
-      if (!l.label) say(null, 'Event header: a link has no text.')
-      if (!live.has(l.anchor)) say(null, `Event header: “${l.label || 'a link'}” points to a section that isn’t on the page${l.anchor ? ` (“${l.anchor}”)` : ''}.`)
-    }
-    if (publicUrlProblem(doc.eventHeader.button.href) === 'admin-link') say(null, 'Event header: the button links to the CueBox admin, which visitors can’t open. Use the public ticket link.')
   }
 
   if (doc.accent && accentColors(doc.accent, THEMES[doc.theme].background).adjusted) {
