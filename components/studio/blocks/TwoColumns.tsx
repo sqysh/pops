@@ -6,6 +6,8 @@ import type { BlockProps } from '../types'
 type Content = BlockContent<typeof twoColumns>
 
 const BODY = 'font-lato text-white/70 text-base 760:text-lg leading-relaxed'
+// bulleted lists read like the paragraphs around them, with the site's red bullets
+const LIST = `${BODY} list-disc pl-6 space-y-1 marker:text-blaze`
 
 function Eyebrow({ text, accent }: { text: string; accent?: boolean }) {
   if (!text) return null
@@ -27,14 +29,14 @@ export function TwoColumns({ block }: BlockProps) {
       <div className="relative max-w-5xl mx-auto flex flex-col 760:flex-row gap-12 760:gap-20 items-start">
         <div className="flex-1 flex flex-col gap-5">
           <Eyebrow text={c.leftEyebrow} />
-          <RichText doc={c.leftBody} paragraph={BODY} />
+          <RichText doc={c.leftBody} paragraph={BODY} list={LIST} />
         </div>
 
         {block.variant.divider !== 'hide' && <div className="hidden 760:block w-px self-stretch bg-white/10 shrink-0" aria-hidden="true" />}
 
         <div className="flex-1 flex flex-col gap-5">
           <Eyebrow text={c.rightEyebrow} accent />
-          <RichText doc={c.rightBody} paragraph={BODY} />
+          <RichText doc={c.rightBody} paragraph={BODY} list={LIST} />
           {(links.length > 0 || c.rightSignature) && (
             <div className="flex flex-col gap-2 pt-1">
               {links.map(({ id, link }, i) => (

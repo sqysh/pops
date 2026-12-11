@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { safeHref, safeSrc, youtubeId } from './links.ts'
-import { richTextSchema } from './rich-text.ts'
+import { richIsEmpty, richTextSchema } from './rich-text.ts'
 import type { RichText } from './rich-text.ts'
 
 /*
@@ -169,3 +169,34 @@ function shapeOf(fields: readonly FieldSpec[]) {
  * not a shape check, so a half-finished draft always saves.
  */
 export const contentSchema = (fields: readonly FieldSpec[]) => z.object(shapeOf(fields))
+
+/**
+ * Whether anything has been filled in: words, a photo or video, a link, a
+ * list item with something in it. Choices that always have a value (a
+ * dropdown, a card's color) don't count, so a block just added reads as empty.
+ */
+export function hasContent(fields: readonly FieldSpec[], content: Record<string, unknown>): boolean {
+  return fields.some((f) => {
+    const v = content[f.key]
+    switch (f.kind) {
+      case 'note':
+      case 'select':
+        return false
+      case 'rich':
+        return Array.isArray(v) && !richIsEmpty(v as RichText)
+      case 'link':
+        return !!((v as LinkValue | undefined)?.label.trim() || (v as LinkValue | undefined)?.href.trim())
+      case 'image':
+      case 'video':
+        return !!(v as { src?: string } | undefined)?.src?.trim()
+      case 'lines':
+        return Array.isArray(v) && v.some((line) => typeof line === 'string' && line.trim())
+      case 'priceRows':
+        return Array.isArray(v) && (v as PriceRow[]).some((r) => (r.label + r.note + r.amount).trim())
+      case 'list':
+        return Array.isArray(v) && v.some((item) => hasContent(f.itemFields, item as Record<string, unknown>))
+      default:
+        return typeof v === 'string' && !!v.trim()
+    }
+  })
+}

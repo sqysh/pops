@@ -3,6 +3,8 @@ import { blockingProblems, emptyDocument, newBlock, newListItem, parseDocument, 
 import { accentColors, contrast } from '../lib/studio/accent.ts'
 import { clockTime, longDate, timeRange } from '../lib/studio/format.ts'
 import { levelStatus } from '../lib/studio/sponsors.ts'
+import { hasContent } from '../lib/studio/fields.ts'
+import { richFromParagraphs } from '../lib/studio/rich-text.ts'
 
 // The rules every Studio page relies on: the editor saves through parseDocument,
 // the public site renders through readDocument, and publishing goes through
@@ -83,6 +85,16 @@ for (const [hex, bg] of [['#1b1f5c', '#000000'], ['#ffd200', '#ffffff'], ['#d4af
 }
 const tinted = doc([{ ...newBlock('divider') }], { accent: '#1b1f5c' })
 rule(publishProblems(tinted).some((p) => p.severity === 'note') && blockingProblems(tinted).length === 0, 'an adjusted page color is a note, never a reason to block publishing')
+
+heading('Empty blocks')
+rule(!hasContent(BLOCKS.richText.fields, newBlock('richText').content), 'a Text block just added is empty')
+rule(!hasContent(BLOCKS.funds.fields, newBlock('funds').content), 'a Ways to give block just added is empty, though its first card has a color chosen')
+rule(!hasContent(BLOCKS.tiers.fields, newBlock('tiers').content), 'a Sponsorships block just added is empty, though each level has a limit chosen')
+rule(hasContent(BLOCKS.richText.fields, { ...newBlock('richText').content, heading: 'Hello' }), 'a heading counts as content')
+rule(hasContent(BLOCKS.richText.fields, { ...newBlock('richText').content, body: richFromParagraphs(['Some words']) }), 'words in the text box count')
+const funds = newBlock('funds').content
+rule(hasContent(BLOCKS.funds.fields, { ...funds, cards: [{ ...funds.cards[0], title: 'General fund' }] }), 'a card with a title counts')
+rule(!hasContent(BLOCKS.richText.fields, { ...newBlock('richText').content, heading: '   ' }), 'spaces alone don’t count')
 
 heading('Sponsorship levels')
 const prefix = 'Generously sponsored by'

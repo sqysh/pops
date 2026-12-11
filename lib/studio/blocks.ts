@@ -58,7 +58,7 @@ export const richText = defineBlock({
   ],
   fields: [
     optionalHeading(),
-    { key: 'subheading', kind: 'text', label: 'Line under the heading', max: 120, optional: true, placeholder: 'Line under the heading (optional)' },
+    { key: 'subheading', kind: 'text', label: 'Subheading', max: 120, optional: true, placeholder: 'A sentence under the heading (optional)', hint: 'Shown in larger text between the heading and the paragraphs.' },
     { key: 'body', kind: 'rich', label: 'Text', placeholder: 'Start writing…' }
   ]
 })
@@ -177,7 +177,7 @@ export const packages = defineBlock({
     heading(),
     intro,
     { key: 'buttonLabel', kind: 'text', label: 'Buy button text', max: 24, placeholder: 'Buy this package' },
-    { key: 'help', kind: 'textarea', label: 'Help line under the packages', max: 240, optional: true, placeholder: 'How to get help (optional)' }
+    { key: 'help', kind: 'textarea', label: 'Help note under the packages', max: 240, optional: true, placeholder: 'How to get help (optional)' }
   ]
 })
 
@@ -202,7 +202,7 @@ export const eventHero = defineBlock({
     eyebrow,
     { key: 'title', kind: 'text', label: 'Event name', max: 40 },
     { key: 'date', kind: 'date', label: 'Date', optional: true },
-    { key: 'subline', kind: 'text', label: 'Line under the date', max: 60, optional: true, placeholder: 'Venue or time (optional)' },
+    { key: 'subline', kind: 'text', label: 'Venue or time under the date', max: 60, optional: true, placeholder: 'Venue or time (optional)' },
     { key: 'primary', kind: 'link', label: 'Main button', optional: true },
     { key: 'secondary', kind: 'link', label: 'Second button', optional: true },
     { key: 'video', kind: 'video', label: 'Background video', when: (v) => v.background === 'video', hint: 'Plays silently on a loop. Visitors can pause it, and it stays still for anyone who has turned off motion on their device.' },
@@ -299,7 +299,7 @@ export const funds = defineBlock({
         { key: 'button', kind: 'link', label: 'Button' }
       ]
     },
-    { key: 'secureNote', kind: 'text', label: 'Line under web buttons', max: 60, optional: true, placeholder: 'Secure checkout (optional)', hint: 'Shown under each button that opens a web page, not under email buttons.' }
+    { key: 'secureNote', kind: 'text', label: 'Note under web buttons', max: 60, optional: true, placeholder: 'Secure checkout (optional)', hint: 'Shown under each button that opens a web page, not under email buttons.' }
   ]
 })
 
