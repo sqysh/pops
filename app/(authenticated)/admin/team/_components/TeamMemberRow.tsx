@@ -5,6 +5,7 @@ import type { TeamMember } from '@prisma/client'
 import { COL } from '@/app/lib/constants/team-member.constants'
 import { Role } from '@/app/types/entities/team-member'
 import type { TeamDrag } from './useTeamOrder'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 interface Props {
   member: TeamMember
@@ -77,19 +78,7 @@ export function TeamMemberRow({ member, role, i, searching, canEdit, drag, onEdi
       <span className="truncate text-neutral-600">{member.position}</span>
 
       <div className="flex justify-end">
-        <span
-          className={`inline-flex items-center gap-1.5 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${
-            member.isPublished
-              ? 'text-emerald-700 ring-emerald-200 bg-emerald-50'
-              : 'text-neutral-600 ring-neutral-200 bg-neutral-50'
-          }`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full shrink-0 ${member.isPublished ? 'bg-emerald-600' : 'bg-neutral-400'}`}
-            aria-hidden="true"
-          />
-          {member.isPublished ? 'Live' : 'Hidden'}
-        </span>
+        <StatusBadge tone={member.isPublished ? 'emerald' : 'neutral'}>{member.isPublished ? 'Live' : 'Hidden'}</StatusBadge>
       </div>
 
       <div className="flex items-center justify-end">

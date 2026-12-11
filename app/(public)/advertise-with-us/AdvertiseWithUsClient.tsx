@@ -4,6 +4,7 @@ import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { Download, ExternalLink } from 'lucide-react'
 import { pageCopy } from '@/app/lib/page-content/copy'
 import { pageContent } from '@/app/lib/constants/page-content/advertise-with-us'
+import { SectionLabel } from '@/app/(public)/_components/SectionLabel'
 
 const BENEFITS = ['reach', 'recognition', 'alignment', 'visibility', 'special_invitations', 'who_benefits']
 const STATS = ['concert_attendees', 'mailchimp', 'email_open_rate', 'social_followers', 'social_subscribers']
@@ -53,12 +54,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
             <div className="grid grid-cols-1 990:grid-cols-12 gap-px bg-white/10">
               {/* Benefits */}
               <section aria-labelledby="benefits-heading" className="990:col-span-8 bg-black p-5 990:p-10">
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                  <h2 id="benefits-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-                    {t('advertise_benefits_heading')}
-                  </h2>
-                </div>
+                <SectionLabel id="benefits-heading" className="mb-6">{t('advertise_benefits_heading')}</SectionLabel>
                 <ul role="list" className="flex flex-col divide-y divide-white/10">
                   {benefits.map((benefit, i) => (
                     <li key={i} className="py-4 first:pt-0 last:pb-0">
@@ -73,12 +69,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
               <section aria-label={t('advertise_sr_stats')} className="990:col-span-4 bg-black flex flex-col gap-px">
                 {/* Stats */}
                 <div className="bg-black p-5 990:p-8">
-                  <div className="flex items-center gap-2 mb-6">
-                    <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                    <h2 className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-                      {t('advertise_stats_heading')}
-                    </h2>
-                  </div>
+                  <SectionLabel className="mb-6">{t('advertise_stats_heading')}</SectionLabel>
                   <dl className="flex flex-col divide-y divide-white/10">
                     {stats.map((stat, i) => (
                       <div key={i} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
@@ -91,12 +82,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
 
                 {/* Download */}
                 <div className="bg-black p-5 990:p-8">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                    <h2 className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-                      {t('advertise_program_book_heading')}
-                    </h2>
-                  </div>
+                  <SectionLabel className="mb-4">{t('advertise_program_book_heading')}</SectionLabel>
                   <p className="font-lato text-white/80 text-sm leading-relaxed mb-4">
                     {t('advertise_program_book_description')}
                   </p>
@@ -116,12 +102,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
 
             {/* ── Rates ── */}
             <section aria-labelledby="rates-heading" className="bg-black p-5 990:p-10">
-              <div className="flex items-center gap-2 mb-8">
-                <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                <h2 id="rates-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-                  {t('advertise_rates_heading')}
-                </h2>
-              </div>
+              <SectionLabel id="rates-heading">{t('advertise_rates_heading')}</SectionLabel>
 
               <div className="grid grid-cols-1 760:grid-cols-3 gap-px bg-white/10">
                 {/* Full page */}
@@ -199,12 +180,7 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
 
             {/* ── Reserve your space ── */}
             <section aria-labelledby="advertise-cta-heading" className="bg-black p-5 990:p-10">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                <h2 id="advertise-cta-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-                  {t('advertise_cta_heading')}
-                </h2>
-              </div>
+              <SectionLabel id="advertise-cta-heading" className="mb-6">{t('advertise_cta_heading')}</SectionLabel>
 
               <div className="flex flex-col 990:flex-row 990:items-center 990:justify-between gap-6">
                 <p className="font-lato text-white/80 text-base leading-relaxed max-w-xl">{t('advertise_cta_description')}</p>

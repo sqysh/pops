@@ -15,9 +15,9 @@ import {
   DrawerCloseFooter,
   DrawerSection,
   FieldLabel,
-  MetaField,
-  StatusBadge
+  MetaField
 } from '@/app/(authenticated)/admin/_components/drawer'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
 import { formatDate, formatTime } from '@/app/lib/utils/date.utils'
 

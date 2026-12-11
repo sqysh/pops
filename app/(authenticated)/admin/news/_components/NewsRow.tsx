@@ -6,6 +6,7 @@ import { ChevronRight, ExternalLink, ImageOff } from 'lucide-react'
 import { COL } from '@/app/lib/constants/news.constants'
 import { formatDate } from '@/app/lib/utils/date.utils'
 import Picture from '@/components/common/Picture'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export function NewsRow({ news, index, onEdit }: { news: News; index: number; onEdit: (n: News) => void }) {
   return (
@@ -47,19 +48,7 @@ export function NewsRow({ news, index, onEdit }: { news: News; index: number; on
       {/* Status */}
       <div className="flex justify-end items-center gap-2">
         {news.externalLink && <ExternalLink className="w-4 h-4 shrink-0 text-neutral-400" aria-label="Links to another site" />}
-        <span
-          className={`inline-flex items-center gap-1.5 shrink-0 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${
-            news.isPublished
-              ? 'text-emerald-700 bg-emerald-50 ring-emerald-200'
-              : 'text-neutral-600 bg-neutral-100 ring-neutral-300'
-          }`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full shrink-0 ${news.isPublished ? 'bg-emerald-500' : 'bg-neutral-400'}`}
-            aria-hidden="true"
-          />
-          {news.isPublished ? 'Live' : 'Draft'}
-        </span>
+        <StatusBadge tone={news.isPublished ? 'emerald' : 'neutral'}>{news.isPublished ? 'Live' : 'Draft'}</StatusBadge>
       </div>
 
       <div className="flex justify-end">

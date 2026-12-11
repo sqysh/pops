@@ -1,6 +1,6 @@
 'use client'
 
-import { TONES, type Tone } from './badges'
+import { TONES, type Tone } from '../tones'
 
 /* Labels and read-only values shown inside a drawer. */
 
