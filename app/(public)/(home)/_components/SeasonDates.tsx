@@ -102,7 +102,6 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             <Picture
               src="/images/like-no-other.png"
               alt={t('season_title_image_alt')}
-              priority
               className="w-full h-full max-w-lg mx-auto"
               quality={75}
             />
@@ -173,7 +172,6 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
                     src={concert.image}
                     alt={concert.name}
                     fill
-                    priority={i === 0}
                     quality={50}
                     className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
                     sizes="(max-width: 990px) 50vw, 25vw"

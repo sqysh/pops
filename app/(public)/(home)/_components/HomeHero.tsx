@@ -41,7 +41,10 @@ export function HomeHero({ content }: { content?: unknown }) {
     >
       {/* Poster: always there, and for reduced-motion visitors it is all there is. It is the video's
           first frame, so the video fades in over an identical picture; if the video is re-cut, take
-          frame 0 again (ffmpeg -i hero-web.mp4 -frames:v 1) and save it under a new name to beat caches */}
+          frame 0 again (ffmpeg -i hero-web.mp4 -frames:v 1) and save it under a new name to beat caches.
+          `sizes` is the width the 16:9 picture is drawn at once object-cover fills a taller screen. At 100vw a
+          phone got a small copy stretched to fit, Chrome counts a stretched image as smaller than it looks,
+          and the video took the largest-paint title from it seconds later (an 8.8s LCP on mobile) */}
       <Image
         src="/videos/hero-first-frame.webp"
         alt=""
@@ -49,7 +52,7 @@ export function HomeHero({ content }: { content?: unknown }) {
         fill
         priority
         fetchPriority="high"
-        sizes="100vw"
+        sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
         quality={60}
         className="object-cover"
       />
@@ -105,7 +108,7 @@ export function HomeHero({ content }: { content?: unknown }) {
               aria-label={t('hero_logo_link_label')}
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm inline-block"
             >
-              <Picture src="/images/logo-2.png" alt={t('hero_logo_alt')} className="w-54 h-auto" priority />
+              <Picture src="/images/logo-2.png" alt={t('hero_logo_alt')} className="w-54 h-auto" sizes="216px" priority />
             </Link>
           </motion.div>
 

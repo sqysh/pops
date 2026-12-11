@@ -71,7 +71,6 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
                 <div className="overflow-hidden aspect-video lg:aspect-auto lg:flex-1">
                   {featured.imageUrl ? (
                     <Picture
-                      priority
                       src={featured.imageUrl}
                       alt={featured.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
