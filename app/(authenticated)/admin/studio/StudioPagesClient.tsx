@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import { formatDate } from '@/lib/utils/date.utils'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export interface StudioPageRow {
   slug: string
@@ -28,9 +29,9 @@ const COLUMNS = [
 ]
 
 const STATUS = {
-  published: { label: 'Published', className: 'text-emerald-700 bg-emerald-50 ring-emerald-200', dot: 'bg-emerald-500' },
-  draft: { label: 'Draft', className: 'text-sky-800 bg-sky-50 ring-sky-200', dot: 'bg-sky-500' },
-  old: { label: 'Not in Studio yet', className: 'text-neutral-600 bg-neutral-100 ring-neutral-300', dot: 'bg-neutral-400' }
+  published: { label: 'Published', tone: 'emerald' },
+  draft: { label: 'Draft', tone: 'sky' },
+  old: { label: 'Not in Studio yet', tone: 'neutral' }
 } as const
 
 const STATUS_ORDER = { published: 0, draft: 1, old: 2 }
@@ -157,12 +158,7 @@ function PageRow({ page }: { page: StudioPageRow }) {
       <span className="truncate font-mono text-xs leading-5 text-neutral-600">{page.path}</span>
 
       <div className="flex flex-col items-start gap-1">
-        <span
-          className={`inline-flex items-center gap-1.5 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${status.className}`}
-        >
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${status.dot}`} aria-hidden="true" />
-          {status.label}
-        </span>
+        <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
         {page.changes && <span className="text-xs text-sky-800">Changes not published</span>}
       </div>
 

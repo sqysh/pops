@@ -1,6 +1,6 @@
 /* The admin's colour tones. Status badges, callouts and drawer buttons all read from here, so a tone means the same thing everywhere. */
 
-export type Tone = 'neutral' | 'emerald' | 'amber' | 'orange' | 'red'
+export type Tone = 'neutral' | 'emerald' | 'amber' | 'orange' | 'red' | 'sky'
 
 /**
  * One source of colour truth for every drawer. Badges, callouts and action
@@ -55,5 +55,14 @@ export const TONES: Record<
     body: 'text-red-800',
     icon: 'text-red-600',
     button: 'border-red-300 bg-red-50 text-red-700 hover:bg-red-100'
+  },
+  sky: {
+    dot: 'bg-sky-500',
+    pill: 'text-sky-800 bg-sky-50 ring-sky-200',
+    panel: 'border-sky-200 bg-sky-50',
+    heading: 'text-sky-900',
+    body: 'text-sky-800',
+    icon: 'text-sky-600',
+    button: 'border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
   }
 }
