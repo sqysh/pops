@@ -5,17 +5,17 @@ import { ExternalLink } from 'lucide-react'
 import { COL, STATUS_LABEL, TYPE_LABEL } from '@/lib/constants/subscription.constants'
 import { ISubscription } from '@/types/entities/subscription.types'
 import { formatDate } from '@/lib/utils/date.utils'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
+import type { Tone } from '@/app/(authenticated)/admin/_components/tones'
 
 /** Falls back to neutral, so a status added later still renders sensibly. */
-const STATUS_TONE: Record<string, { dot: string; pill: string }> = {
-  ON_SALE: { dot: 'bg-emerald-500', pill: 'text-emerald-700 bg-emerald-50 ring-emerald-200' },
-  PRESALE: { dot: 'bg-amber-500', pill: 'text-amber-800 bg-amber-50 ring-amber-200' },
-  SOLD_OUT: { dot: 'bg-orange-500', pill: 'text-orange-800 bg-orange-50 ring-orange-200' },
-  NOT_ON_SALE: { dot: 'bg-neutral-400', pill: 'text-neutral-600 bg-neutral-100 ring-neutral-300' },
-  ARCHIVED: { dot: 'bg-neutral-400', pill: 'text-neutral-600 bg-neutral-100 ring-neutral-300' }
+const STATUS_TONE: Record<string, Tone> = {
+  ON_SALE: 'emerald',
+  PRESALE: 'amber',
+  SOLD_OUT: 'orange',
+  NOT_ON_SALE: 'neutral',
+  ARCHIVED: 'neutral'
 }
-
-const NEUTRAL_TONE = { dot: 'bg-neutral-400', pill: 'text-neutral-600 bg-neutral-100 ring-neutral-300' }
 
 export function SubscriptionRow({
   subscription: s,
@@ -26,7 +26,7 @@ export function SubscriptionRow({
   index: number
   onEdit: (s: ISubscription) => void
 }) {
-  const tone = STATUS_TONE[s.status] ?? NEUTRAL_TONE
+  const tone = STATUS_TONE[s.status] ?? 'neutral'
   // both flags have to be true before a patron can find and buy it
   const isLive = s.status === 'ON_SALE' && s.isVisible
 
@@ -71,12 +71,7 @@ export function SubscriptionRow({
 
       {/* Status */}
       <div>
-        <span
-          className={`inline-flex items-center gap-1.5 shrink-0 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${tone.pill}`}
-        >
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${tone.dot}`} aria-hidden="true" />
-          {STATUS_LABEL[s.status]}
-        </span>
+        <StatusBadge tone={tone}>{STATUS_LABEL[s.status]}</StatusBadge>
       </div>
 
       {/* On the site — the answer, not one of the two flags behind it */}

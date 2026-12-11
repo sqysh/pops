@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { COL } from '@/lib/constants/question.constants'
 import { IQuestion } from '@/types/entities/question'
 import { formatDate } from '@/lib/utils/date.utils'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export function QuestionRow({
   question,
@@ -48,19 +49,7 @@ export function QuestionRow({
 
       {/* Status */}
       <div className="flex justify-end">
-        <span
-          className={`inline-flex items-center gap-1.5 shrink-0 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${
-            question.hasResponded
-              ? 'text-emerald-700 bg-emerald-50 ring-emerald-200'
-              : 'text-amber-800 bg-amber-50 ring-amber-200'
-          }`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full shrink-0 ${question.hasResponded ? 'bg-emerald-500' : 'bg-amber-500'}`}
-            aria-hidden="true"
-          />
-          {question.hasResponded ? 'Replied' : 'Needs reply'}
-        </span>
+        <StatusBadge tone={question.hasResponded ? 'emerald' : 'amber'}>{question.hasResponded ? 'Replied' : 'Needs reply'}</StatusBadge>
       </div>
     </motion.div>
   )

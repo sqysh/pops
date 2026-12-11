@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 
-import { TONES, type Tone } from './badges'
+import { TONES, type Tone } from '../tones'
 import { FieldLabel } from './fields'
 
 /* A drawer's action buttons, including ones that ask for confirmation first. */

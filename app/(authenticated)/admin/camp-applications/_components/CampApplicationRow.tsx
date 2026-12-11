@@ -6,11 +6,12 @@ import { acknowledgeApplication } from '@/lib/actions/camp-applications/acknowle
 import { COL } from '@/lib/constants/camp-application.constants'
 import { CampApplicationWithRelations } from '@/types/entities/camp-application'
 import { formatDate, formatTime } from '@/lib/utils/date.utils'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 const STATUS = {
-  ADMITTED: { label: 'Admitted', dot: 'bg-emerald-500', pill: 'text-emerald-700 bg-emerald-50 ring-emerald-200' },
-  DENIED: { label: 'Not admitted', dot: 'bg-red-500', pill: 'text-red-700 bg-red-50 ring-red-200' },
-  PENDING: { label: 'No decision', dot: 'bg-neutral-400', pill: 'text-neutral-600 bg-neutral-100 ring-neutral-300' }
+  ADMITTED: { label: 'Admitted', tone: 'emerald' },
+  DENIED: { label: 'Not admitted', tone: 'red' },
+  PENDING: { label: 'No decision', tone: 'neutral' }
 } as const
 
 export function CampApplicationRow({
@@ -95,12 +96,7 @@ export function CampApplicationRow({
 
       {/* Decision */}
       <div className="flex justify-center">
-        <span
-          className={`inline-flex items-center gap-1.5 shrink-0 text-xs font-medium rounded-full ring-1 px-2 py-0.5 ${status.pill}`}
-        >
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${status.dot}`} aria-hidden="true" />
-          {status.label}
-        </span>
+        <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
       </div>
 
       <div className="flex justify-end">

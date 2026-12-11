@@ -17,12 +17,12 @@ import {
   DrawerBody,
   DrawerCloseFooter,
   MetaField,
-  ReadonlyBlock,
-  StatusBadge
+  ReadonlyBlock
 } from '@/app/(authenticated)/admin/_components/drawer'
 import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { MailCheck, Trash2 } from 'lucide-react'
 import { formatDate, formatTime } from '@/lib/utils/date.utils'
+import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export function QuestionDrawer({
   question,

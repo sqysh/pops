@@ -7,6 +7,7 @@ import Link from 'next/link'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/sponsorship-opportunities'
+import { SectionLabel } from '@/app/(public)/_components/SectionLabel'
 
 export const SponsorshipOpportunitiesClient = ({ data }) => {
   const { t } = pageCopy(data?.content, pageContent)
@@ -45,12 +46,7 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
       <div className="max-w-[320px] 430:max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 mx-auto">
         {/* ── Stats ── */}
         <section aria-labelledby="stats-heading" className="bg-black p-5 990:p-10">
-          <div className="flex items-center gap-2 mb-8">
-            <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <h2 id="stats-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-              {t('sponsorship_stats_heading')}
-            </h2>
-          </div>
+          <SectionLabel id="stats-heading">{t('sponsorship_stats_heading')}</SectionLabel>
           <ul
             role="list"
             aria-label={t('sponsorship_stats_list_label')}
@@ -78,12 +74,7 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
 
         {/* ── Tiers ── */}
         <section aria-labelledby="tiers-heading" className="bg-black p-5 990:p-10">
-          <div className="flex items-center gap-2 mb-8">
-            <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <h2 id="tiers-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-              {t('sponsorship_tiers_heading')}
-            </h2>
-          </div>
+          <SectionLabel id="tiers-heading">{t('sponsorship_tiers_heading')}</SectionLabel>
           <ul
             role="list"
             aria-label={t('sponsorship_tiers_list_label')}
@@ -147,12 +138,7 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
 
         {/* ── Benefits ── */}
         <section aria-labelledby="benefits-heading" className="bg-black p-5 990:p-10">
-          <div className="flex items-center gap-2 mb-8">
-            <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <h2 id="benefits-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-              {t('sponsorship_benefits_heading')}
-            </h2>
-          </div>
+          <SectionLabel id="benefits-heading">{t('sponsorship_benefits_heading')}</SectionLabel>
           <ul
             role="list"
             aria-label={t('sponsorship_benefits_list_label')}
@@ -196,12 +182,7 @@ export const SponsorshipOpportunitiesClient = ({ data }) => {
 
         {/* ── Contact ── */}
         <section aria-labelledby="contact-heading" className="bg-black p-5 990:p-10">
-          <div className="flex items-center gap-2 mb-8">
-            <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-            <h2 id="contact-heading" className="font-changa text-sm uppercase tracking-[0.25em] text-blaze-text">
-              {t('sponsorship_contact_heading')}
-            </h2>
-          </div>
+          <SectionLabel id="contact-heading">{t('sponsorship_contact_heading')}</SectionLabel>
 
           <div className="grid grid-cols-1 760:grid-cols-2 gap-px bg-white/10">
             <div className="bg-black p-5 430:p-6">
