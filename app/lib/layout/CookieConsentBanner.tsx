@@ -13,8 +13,9 @@ export function CookieConsentBanner({ content }: { content: unknown }) {
   if (consent !== null) return null
 
   return (
-    <div role="region" aria-label={t('footer_cookie_banner_label')} className="fixed inset-x-0 bottom-0 z-100 p-4 990:p-6">
-      <div className="max-w-3xl mx-auto bg-black border border-white/15 shadow-2xl p-5 990:p-6 flex flex-col 760:flex-row 760:items-center gap-4 760:gap-6">
+    // the full-width strip lets clicks through beside the card (to the Studio preview bar, say); only the card takes them
+    <div role="region" aria-label={t('footer_cookie_banner_label')} className="fixed inset-x-0 bottom-0 z-100 p-4 990:p-6 pointer-events-none">
+      <div className="pointer-events-auto max-w-3xl mx-auto bg-black border border-white/15 shadow-2xl p-5 990:p-6 flex flex-col 760:flex-row 760:items-center gap-4 760:gap-6">
         <p className="font-lato text-white/80 text-sm leading-relaxed flex-1">
           {t('footer_cookie_text')}{' '}
           <Link
