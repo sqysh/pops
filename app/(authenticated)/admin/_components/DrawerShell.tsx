@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useEffectEvent, useId, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 
@@ -15,12 +15,14 @@ interface Props {
 export function DrawerShell({ open, onClose, label, width = 'w-[28rem]', children }: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
   const headingId = useId()
+  // callers pass a new onClose on every render; read through this so typing (which re-renders) doesn't re-run the effect below
+  const close = useEffectEvent(onClose)
 
   useEffect(() => {
     if (!open) return
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') close()
     }
 
     document.addEventListener('keydown', onKeyDown)
@@ -29,14 +31,14 @@ export function DrawerShell({ open, onClose, label, width = 'w-[28rem]', childre
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    // move focus into the dialog so the keyboard is not left behind it
-    panelRef.current?.focus()
+    // move focus into the dialog so the keyboard is not left behind it, unless a field in it has already taken it
+    if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus()
 
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previousOverflow
     }
-  }, [open, onClose])
+  }, [open])
 
   return (
     <AnimatePresence>
