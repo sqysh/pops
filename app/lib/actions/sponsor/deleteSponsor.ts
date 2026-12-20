@@ -6,6 +6,7 @@ import { getActor } from '../user/getActor'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { denied, requireSuper } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function deleteSponsor(id: string) {
   const gate = await requireSuper()
@@ -28,5 +29,6 @@ export async function deleteSponsor(id: string) {
   }).catch(() => null)
 
   revalidateTag('super-sponsors', '')
+  refreshPublicPages()
   return { success: true }
 }

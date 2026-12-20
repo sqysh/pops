@@ -66,6 +66,3 @@ export const ALLOWED_ROLES = ['SUPER_USER', 'ADMIN'] as const
 
 /** Robyn names these "Sundays@Neel-Two Show Series Subscription" in the admin. Only these reach the public site. */
 export const SUNDAYS_AT_NEEL_PREFIX = 'Sundays@Neel'
-
-/** Public pages that render subscriptions, revalidated whenever one changes. */
-export const SUBSCRIPTION_PAGES = ['/sundays-at-neel']

@@ -7,6 +7,7 @@ import { CreateVenueInput } from '../../../types/entities/venue'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function createVenue(data: CreateVenueInput) {
   const gate = await requireStaff()
@@ -46,6 +47,7 @@ export async function createVenue(data: CreateVenueInput) {
   }).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true, data: venue }
 }

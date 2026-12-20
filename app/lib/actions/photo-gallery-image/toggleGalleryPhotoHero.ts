@@ -6,6 +6,7 @@ import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function toggleGalleryPhotoHero(id: string, current: boolean) {
   const gate = await requireStaff()
@@ -41,6 +42,7 @@ export async function toggleGalleryPhotoHero(id: string, current: boolean) {
   }).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true, data: photo }
 }

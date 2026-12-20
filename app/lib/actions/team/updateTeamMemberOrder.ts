@@ -7,6 +7,7 @@ import { getActor } from '../user/getActor'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 const VALID_ROLES: TeamMemberRole[] = ['BOARD_MEMBER', 'STAFF', 'MUSICIAN']
 
@@ -51,6 +52,7 @@ export async function updateTeamMembersOrder(teamMembers: TeamMember[]) {
   }).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return {
     success: true,

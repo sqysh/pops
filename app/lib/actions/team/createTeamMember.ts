@@ -7,6 +7,7 @@ import { TeamMemberRole } from '@prisma/client'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 interface CreateTeamMemberInput {
   firstName: string
@@ -73,6 +74,7 @@ export async function createTeamMember(data: CreateTeamMemberInput) {
   ).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true }
 }

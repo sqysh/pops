@@ -6,6 +6,7 @@ import { denied, requireSuper } from '@/app/lib/auth/guards'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidateTag } from 'next/cache'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function deleteTestimonial(id: string) {
   const gate = await requireSuper()
@@ -26,5 +27,6 @@ export async function deleteTestimonial(id: string) {
   }).catch(() => null)
 
   revalidateTag('super-testimonials', '')
+  refreshPublicPages()
   return { success: true }
 }

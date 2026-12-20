@@ -3,9 +3,8 @@
 import { ActionResult } from '@/app/types/common.types'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
-import { revalidatePath } from 'next/cache'
-import { SUBSCRIPTION_PAGES } from '../../constants/subscription.constants'
 import { requireAdmin, deniedResult } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function deleteSubscription(id: string): Promise<ActionResult> {
   const gate = await requireAdmin()
@@ -20,7 +19,7 @@ export async function deleteSubscription(id: string): Promise<ActionResult> {
 
     await createLog('INFO', 'Subscription deleted', { id, by: actor })
 
-    SUBSCRIPTION_PAGES.forEach((path) => revalidatePath(path))
+    refreshPublicPages()
 
     return { success: true }
   } catch (err) {

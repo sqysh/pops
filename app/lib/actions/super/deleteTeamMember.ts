@@ -6,6 +6,7 @@ import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireSuper, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function deleteTeamMember(id: string) {
   const gate = await requireSuper()
@@ -30,5 +31,6 @@ export async function deleteTeamMember(id: string) {
   ).catch(() => null)
 
   revalidateTag('super-team-members', '')
+  refreshPublicPages()
   return { success: true }
 }

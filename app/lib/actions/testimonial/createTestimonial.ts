@@ -6,6 +6,7 @@ import prisma from '@/prisma/client'
 import { TestimonialInput } from '@/app/types/entities/testimonial'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function createTestimonial(data: TestimonialInput) {
   const gate = await requireStaff()
@@ -37,6 +38,8 @@ export async function createTestimonial(data: TestimonialInput) {
     createdBy: actor,
     request: context
   }).catch(() => null)
+
+  refreshPublicPages()
 
   return { success: true, data: testimonial }
 }

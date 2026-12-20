@@ -4,10 +4,9 @@ import { ISubscription, ISubscriptionInput } from '@/app/types/entities/subscrip
 import { serialize, validate } from '../../utils/subscription.utils'
 import prisma from '@/prisma/client'
 import { createLog } from '@/app/utils/logHelper'
-import { revalidatePath } from 'next/cache'
 import { ActionResult } from '@/app/types/common.types'
-import { SUBSCRIPTION_PAGES } from '../../constants/subscription.constants'
 import { requireStaff, deniedResult } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function updateSubscription(id: string, input: ISubscriptionInput): Promise<ActionResult<ISubscription>> {
   const gate = await requireStaff()
@@ -47,7 +46,7 @@ export async function updateSubscription(id: string, input: ISubscriptionInput):
       by: actor
     })
 
-    SUBSCRIPTION_PAGES.forEach((path) => revalidatePath(path))
+    refreshPublicPages()
 
     return { success: true, data: serialize(updated) }
   } catch (err) {

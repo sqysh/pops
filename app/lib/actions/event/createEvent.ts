@@ -7,6 +7,7 @@ import { createLog } from '@/app/utils/logHelper'
 import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function createEvent(data: EventInput) {
   const gate = await requireStaff()
@@ -42,6 +43,7 @@ export async function createEvent(data: EventInput) {
   }).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true, data: event }
 }

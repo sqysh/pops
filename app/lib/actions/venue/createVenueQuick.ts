@@ -6,6 +6,7 @@ import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function createVenueQuick({ name }: { name: string }) {
   const gate = await requireStaff()
@@ -48,6 +49,7 @@ export async function createVenueQuick({ name }: { name: string }) {
   }).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true, data: venue }
 }

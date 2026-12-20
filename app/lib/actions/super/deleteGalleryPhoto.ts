@@ -6,6 +6,7 @@ import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { createLog } from '@/app/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireSuper, denied } from '@/app/lib/auth/guards'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 export async function deleteGalleryPhoto(id: string) {
   const gate = await requireSuper()
@@ -39,5 +40,6 @@ export async function deleteGalleryPhoto(id: string) {
   }).catch(() => null)
 
   revalidateTag('super-dashboard', 'default')
+  refreshPublicPages()
   return { success: true }
 }

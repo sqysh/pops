@@ -8,6 +8,7 @@ import { buildLogMessage, getRequestContext } from '@/app/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/app/lib/auth/guards'
 import { canTouchTeamMember } from '@/app/lib/auth/permissions'
+import { refreshPublicPages } from '@/app/lib/utils/refresh-public.utils'
 
 interface UpdateTeamMemberInput {
   firstName?: string
@@ -73,6 +74,7 @@ export async function updateTeamMember(teamMemberId: string, data: UpdateTeamMem
   ).catch(() => null)
 
   revalidateTag('dashboard', 'default')
+  refreshPublicPages()
 
   return { success: true, data: teamMember }
 }
