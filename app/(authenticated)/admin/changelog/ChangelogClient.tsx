@@ -76,7 +76,7 @@ export function ChangelogClient() {
         >
           <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-2" label="← Dashboard" />
         </Link>
-        <span className="text-[10px] font-mono uppercase tracking-widest text-muted-dark">Built by Sqysh · sqysh.io</span>
+        <span className="text-[10px] font-mono uppercase tracking-widest text-muted-dark">Built by Sqysh · sqysh.com</span>
       </div>
     </div>
   )

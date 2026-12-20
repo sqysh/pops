@@ -9,6 +9,7 @@ import { resend } from '../../resend'
 import { revalidateTag } from 'next/cache'
 import { denied, requireAdmin } from '@/lib/auth/guards'
 import { canCreateAccount } from '@/lib/auth/permissions'
+import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -71,8 +72,8 @@ export async function createAdminUser(email: string, firstName: string, lastName
   const { error } = await resend.emails.send({
     from: 'The Pops Orchestra <noreply@thepopsorchestra.org>',
     to: email,
-    bcc: ['sqysh@sqysh.io'],
-    // bcc: ['robyn@thepopsorchestra.org', 'sqysh@sqysh.io'],
+    bcc: [SQYSH_EMAIL],
+    // bcc: ['robyn@thepopsorchestra.org', SQYSH_EMAIL],
     subject: 'You have been added as an admin — The Pops Orchestra',
     html: adminWelcomeTemplate(firstName.trim(), email.trim())
   })

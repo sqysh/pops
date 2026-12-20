@@ -7,6 +7,7 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { CustomRequestStatus } from '@prisma/client'
 import { resend } from '../../resend'
 import { requireSuper, denied } from '@/lib/auth/guards'
+import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
 
 export async function updateCustomRequestStatus(id: string, status: CustomRequestStatus) {
   const gate = await requireSuper()
@@ -41,7 +42,7 @@ export async function updateCustomRequestStatus(id: string, status: CustomReques
       .send({
         from: 'The Pops Orchestra <noreply@thepopsorchestra.org>',
         to: request.submittedBy,
-        bcc: 'sqysh@sqysh.io',
+        bcc: SQYSH_EMAIL,
         subject: `Custom Request Update — ${status}`,
         html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #111;">

@@ -22,6 +22,8 @@ import { useCanvasLink } from './_components/canvas/useCanvasLink'
 import { send, type BlockAction } from './_components/protocol'
 import { useAutosave } from './_components/useAutosave'
 import { useHistory } from './_components/useHistory'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { EDITOR_TOUR } from '@/components/studio/tour/steps'
 
 interface Props {
   slug: string
@@ -277,6 +279,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
       {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
       {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
       <SmallScreen slug={slug} />
+      <SqyshTour tour="editor" steps={EDITOR_TOUR} />
     </div>
   )
 }

@@ -6,6 +6,8 @@ import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/ap
 import type { ThemeKey } from '@/lib/studio/registry'
 import { NewPageDrawer } from './_components/NewPageDrawer'
 import { PageRow, PAGE_COL } from './_components/PageRow'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { PAGES_TOUR } from '@/components/studio/tour/steps'
 
 export interface StudioPageRow {
   slug: string
@@ -38,8 +40,7 @@ const COLUMNS = [
 
 const STATUS_ORDER = { published: 0, draft: 1, old: 2, trash: 3 }
 
-const NOTE =
-  'Pages are moved into Studio one at a time. Until a page is published from Studio, visitors see the current page, and its wording is still edited in Page Content.'
+const NOTE = 'Every page of the website is edited here. Changes stay in a draft, which only you can see, until you publish the page.'
 
 interface Props {
   pages: StudioPageRow[]
@@ -76,6 +77,7 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
 
   return (
     <>
+      <SqyshTour tour="pages" steps={PAGES_TOUR} />
       <NewPageDrawer
         open={creating}
         onClose={() => setCreating(false)}
@@ -103,7 +105,7 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
                   { label: `All (${pages.length - trashed})`, value: 'ALL' },
                   { label: `Published (${count('published')})`, value: 'published' },
                   { label: `Drafts (${count('draft')})`, value: 'draft' },
-                  { label: `Not in Studio yet (${count('old')})`, value: 'old' },
+                  ...(count('old') > 0 ? [{ label: `Not in Studio yet (${count('old')})`, value: 'old' }] : []),
                   ...(trashed > 0 ? [{ label: `Trash (${trashed})`, value: 'trash' }] : [])
                 ]}
                 active={filter}

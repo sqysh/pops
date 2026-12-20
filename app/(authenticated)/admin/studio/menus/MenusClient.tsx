@@ -20,6 +20,8 @@ import { HeaderEditor } from './_components/HeaderEditor'
 import { PAGES_LIST } from './_components/LinkBar'
 import { MenuNotice, WidthNote } from './_components/MenuNotes'
 import { useMenus } from './_components/useMenus'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { MENUS_TOUR } from '@/components/studio/tour/steps'
 
 /** A page that can go in a menu. */
 export interface MenuPage {
@@ -160,6 +162,7 @@ export function MenusClient({ header, footer, saved, hidden, names, pages, versi
       </div>
 
       <MenuNotice notice={menus.notice} onClose={() => menus.setNotice(null)} />
+      <SqyshTour tour="menus" steps={MENUS_TOUR} />
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="grid max-w-6xl items-start gap-6 px-6 py-6 990:grid-cols-[18rem_1fr]">

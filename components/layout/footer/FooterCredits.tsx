@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ChevronUp } from 'lucide-react'
 import type { pageCopy } from '@/lib/page-content/copy'
+import { sqyshSite } from '@/lib/constants/sqysh'
 
 type Copy = ReturnType<typeof pageCopy>['t']
 
@@ -18,7 +19,7 @@ export function FooterCredits({ t }: { t: Copy }) {
           </p>
           <div className="flex items-center gap-4">
             <Link
-              href="https://sqysh.com"
+              href={sqyshSite('client_footer')}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"

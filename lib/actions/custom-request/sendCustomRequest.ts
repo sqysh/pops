@@ -7,6 +7,7 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
+import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
 
 interface RequestInput {
   changeType: string
@@ -60,7 +61,7 @@ export async function sendCustomRequest(data: RequestInput) {
 
   const { error } = await resend.emails.send({
     from: 'The Pops Admin <noreply@thepopsorchestra.org>',
-    to: 'sqysh@sqysh.io',
+    to: SQYSH_EMAIL,
     subject: `[Pops] Custom Request — ${data.changeType} · ${data.urgency}`,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #111;">

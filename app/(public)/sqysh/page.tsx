@@ -1,6 +1,7 @@
 'use client'
 
-import { SqyshMascot } from '@/components/layout/SqyshMascot'
+import { SqyshMascot } from '@/components/common/SqyshMascot'
+import { POPS_SQYSH, sqyshSite } from '@/lib/constants/sqysh'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 
@@ -79,7 +80,7 @@ export default function SqyshSplash() {
       <div className="w-full max-w-xl">
         {/* sqysh, front and center */}
         <motion.div {...fadeUp(T.mascot)} className="flex justify-center">
-          <SqyshMascot />
+          <SqyshMascot palette={POPS_SQYSH} />
         </motion.div>
 
         {/* speech bubble */}
@@ -143,15 +144,15 @@ export default function SqyshSplash() {
             </span>
             <span aria-hidden="true">↵</span>
           </Link>
-          <Link
-            href="https://sqysh.io"
+          <a
+            href={sqyshSite('sqysh_page')}
             className="flex items-center justify-between border border-border-dark px-4 py-3 font-mono text-sm text-muted-dark transition-colors duration-150 hover:border-secondary-dark hover:text-secondary-dark"
           >
             <span>
-              <span className="mr-2">$</span>sqysh visit sqysh.io
+              <span className="mr-2">$</span>sqysh visit sqysh.com
             </span>
             <span aria-hidden>→</span>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </div>
