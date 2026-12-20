@@ -8,7 +8,7 @@ const withText = (selector: string, text: string) => () =>
 
 export const PAGES_TOUR: TourStep[] = [
   {
-    say: 'Hi, I’m Sqysh! Studio is the new way to edit the website’s pages. Let me show you around. It only takes a minute.'
+    say: 'This is Studio, the new way to edit the website’s pages. Let me show you around. It only takes a minute.'
   },
   {
     target: () => withText('h1', 'STUDIO · PAGES')()?.closest('.flex-col') ?? null,

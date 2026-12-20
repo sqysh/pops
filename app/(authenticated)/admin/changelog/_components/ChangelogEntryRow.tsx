@@ -58,7 +58,8 @@ export function ChangelogEntryRow({ entry, latest }: { entry: ChangelogEntry; la
       </button>
 
       {open && (
-        <ul id={id} className="grid gap-2 border-t border-neutral-100 bg-neutral-50 px-4 py-3 pl-12">
+        // the table scrolls sideways on narrow screens; the changes stay in view and wrap
+        <ul id={id} className="sticky left-0 grid max-w-[calc(100vw-1rem)] gap-2 border-t border-neutral-100 bg-neutral-50 px-4 py-3 990:max-w-none 990:pl-12">
           {entry.changes.map((change, i) => (
             <li key={i} className="flex items-start gap-3">
               <StatusBadge tone={TYPE_CONFIG[change.type].tone}>{TYPE_CONFIG[change.type].label}</StatusBadge>

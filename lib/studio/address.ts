@@ -39,6 +39,8 @@ export const RESERVED_ADDRESSES = [
   'api',
   // Studio's old Menus and Site text screens, /admin/studio/menus and /admin/studio/site-text, redirect, so pages with these addresses couldn't be edited
   'menus',
+  // Studio's present for the conductor, /admin/studio/present
+  'present',
   'site-text',
   // old addresses that redirect elsewhere (next.config.ts)
   'connect-with-us',

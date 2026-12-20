@@ -293,7 +293,10 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
       {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
       {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
       <SmallScreen slug={slug} />
-      <SqyshTour tour="editor" steps={EDITOR_TOUR} />
+      {/* the editor needs a computer (SmallScreen says so); Sqysh waits until it's on one */}
+      <div className="hidden lg:contents">
+        <SqyshTour tour="editor" steps={EDITOR_TOUR} />
+      </div>
     </div>
   )
 }
