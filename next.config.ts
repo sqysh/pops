@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: '/connect-with-us', destination: '/subscribe', permanent: true },
       // Settings held the switches Studio's Publish and Take offline replaced
       { source: '/admin/settings', destination: '/admin/dashboard', permanent: false },
+      // Page Content moved into Studio as Site text
+      { source: '/admin/page-content-editor', destination: '/admin/studio/site-text', permanent: false },
       // the footer used to link here, but there has never been a /support page; giving is on /donate
       { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.

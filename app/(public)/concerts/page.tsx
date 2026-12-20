@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Shown while published in Studio (a preview shows even while it's offline, so
  * the season can be prepared in advance); taken offline, it says the season is
- * coming soon, in the wording Page Content keeps for that screen.
+ * coming soon, in the wording Studio → Site text keeps for that screen.
  */
 export default async function ConcertsPage() {
   const [studio, page] = await loadPage()

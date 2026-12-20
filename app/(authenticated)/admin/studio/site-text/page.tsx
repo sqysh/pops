@@ -1,10 +1,10 @@
-import PageContentEditorClient, { EditorPage } from '@/app/(authenticated)/admin/page-content-editor/PageContentEditorClient'
+import SiteTextClient, { EditorPage } from './SiteTextClient'
 import type { Page } from '@prisma/client'
 import prisma from '@/prisma/client'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
 import { StoredField } from '@/lib/page-content/merge'
 import { pageName, pagePath } from '@/lib/utils/page.utils'
-import { requireStaffPage } from '@/lib/auth/guards'
+import { requireStudioPage } from '@/lib/auth/guards'
 
 /** Wording a saved menu (Studio → Menus) has taken over: the page it's on, the menu, and what to say. */
 const MOVED_TO_MENUS = [
@@ -21,7 +21,7 @@ const MOVED_TO_MENUS = [
 ]
 
 /**
- * Pages Studio draws whose wording Page Content still supplies, and which of
+ * Pages Studio draws whose wording Site text still supplies, and which of
  * their sections: the forms (all but their page header, which is Studio's)
  * and the screen Concerts shows while it's offline. Every other page in
  * Studio is edited there, so it leaves this list; site text that isn't a page
@@ -34,16 +34,16 @@ const STILL_HERE: Record<string, (section: string) => boolean> = {
   concerts: (section) => section === 'Coming Soon Page'
 }
 
-/** Old slugs the seed carries over; once it has run they no longer exist. */
-const RETIRED_SLUGS = new Set(['bubble-bash'])
 
 const toValue = (value: unknown, array: boolean) => {
   if (array) return Array.isArray(value) ? value.map(String) : []
   return typeof value === 'string' ? value : ''
 }
 
-export default async function PageContentEditorPage({ searchParams }) {
-  await requireStaffPage()
+export const metadata = { title: 'Site text · Studio' }
+
+export default async function SiteTextPage({ searchParams }) {
+  await requireStudioPage()
 
   const { slug } = await searchParams
   const [rows, menus]: [Page[], { key: string }[]] = await Promise.all([
@@ -53,15 +53,10 @@ export default async function PageContentEditorPage({ searchParams }) {
   const savedMenus = new Set(menus.map((m) => m.key))
   const rowsBySlug = new Map(rows.map((row) => [row.slug, row]))
 
-  // What the website reads comes from the code; what has been written comes from
-  // the database. Show every page the website reads, plus any stored page that
-  // the website no longer reads, so nothing saved is hidden from view.
-  const slugs = new Set([
-    ...PAGE_CONTENT.map((defs) => defs.slug),
-    ...rows.map((row) => row.slug).filter((s) => !RETIRED_SLUGS.has(s))
-  ])
+  // what the website reads comes from the code (pages it no longer has, stored long ago, are left out)
+  const slugs = new Set(PAGE_CONTENT.map((defs) => defs.slug))
 
-  // a page drawn by Studio is edited there, unless Page Content still supplies part of it
+  // a page drawn by Studio is edited there, unless Site text still supplies part of it
   const inStudio = (pageSlug: string) => rowsBySlug.get(pageSlug)?.mode === 'BLOCKS'
   const shown = [...slugs].filter((pageSlug) => !inStudio(pageSlug) || pageSlug in STILL_HERE)
 
@@ -102,5 +97,5 @@ export default async function PageContentEditorPage({ searchParams }) {
     }
   })
 
-  return <PageContentEditorClient pages={pages} slug={slug} />
+  return <SiteTextClient pages={pages} slug={slug} />
 }

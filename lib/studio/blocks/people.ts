@@ -158,7 +158,7 @@ export const form = defineBlock({
       key: 'formNote',
       kind: 'note',
       label: '',
-      text: 'The form’s labels and messages (and the contact form’s details beside it) are still edited in Page Content, under its own page. What it sends goes where it does now.'
+      text: 'The form’s labels and messages (and the contact form’s details beside it) are edited in Site text, beside Menus, under the form’s page. What it sends goes where it does now.'
     }
   ]
 })

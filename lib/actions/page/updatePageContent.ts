@@ -4,7 +4,7 @@ import prisma from '@/prisma/client'
 import { revalidatePath } from 'next/cache'
 import { createLog } from '@/lib/utils/logHelper'
 import { getActor } from '../user/getActor'
-import { denied, requireStaff } from '@/lib/auth/guards'
+import { denied, requireStudio } from '@/lib/auth/guards'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { pageContentFor } from '@/lib/constants/page-content'
 import { FieldValue, StoredField, mergePageContent } from '@/lib/page-content/merge'
@@ -47,7 +47,7 @@ export async function updatePageContent(
   values: Record<string, FieldValue>,
   base: Record<string, FieldValue>
 ): Promise<UpdatePageContentResult> {
-  const gate = await requireStaff()
+  const gate = await requireStudio()
   if (gate.ok === false) return denied(gate)
 
   const defs = pageContentFor(slug)

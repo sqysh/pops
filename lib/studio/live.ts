@@ -12,7 +12,7 @@ export type TeamGroup = 'STAFF' | 'MUSICIAN' | 'BOARD_MEMBER'
 /** Where each team's profile pages are, under the site. */
 export const TEAM_FOLDERS: Record<TeamGroup, string> = { STAFF: 'staff', MUSICIAN: 'musicians', BOARD_MEMBER: 'board-members' }
 
-/** Each Form block's form, by the page whose Page Content holds its wording. */
+/** Each Form block's form, by the page whose wording (in Studio → Site text) it uses. */
 export const FORM_PAGES = { contact: 'contact', newsletter: 'subscribe', camp: 'camp-application' } as const
 export type FormKey = keyof typeof FORM_PAGES
 
@@ -110,6 +110,6 @@ export interface LiveData {
   events?: LiveEvent[]
   /** Addresses of the site's pages that aren't live, so links to them can hide. */
   hidden?: string[]
-  /** Each form's stored Page Content wording, for the Form blocks on the page. */
+  /** Each form's stored wording (Studio → Site text), for the Form blocks on the page. */
   forms?: Partial<Record<FormKey, unknown>>
 }

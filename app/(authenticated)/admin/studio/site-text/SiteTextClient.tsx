@@ -20,6 +20,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { PageConflict, updatePageContent } from '@/lib/actions/page/updatePageContent'
 import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { FormField, FormInput, FormTextarea, LABEL } from '@/app/(authenticated)/admin/_components/FormField'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { SITE_TEXT_TOUR } from '@/components/studio/tour/steps'
 
 type Value = string | string[]
 
@@ -214,7 +216,8 @@ function SectionBlock({
   )
 }
 
-export default function PageContentEditorClient({ pages, slug }: { pages: EditorPage[]; slug?: string }) {
+/** Studio → Site text: wording Studio's pages don't hold themselves (the forms, Concerts' coming-soon screen, the header, footer, sign-in and error screens). */
+export default function SiteTextClient({ pages, slug }: { pages: EditorPage[]; slug?: string }) {
   const router = useRouter()
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(pages.some((p) => p.slug === slug) ? slug! : null)
@@ -302,12 +305,13 @@ export default function PageContentEditorClient({ pages, slug }: { pages: Editor
 
   return (
     <div className="flex flex-col h-full min-h-125 bg-neutral-200 text-sm">
+      <SqyshTour tour="site-text" steps={SITE_TEXT_TOUR} />
       <div className="shrink-0 bg-white border-b border-neutral-300">
         <div className="flex items-center justify-between gap-4 px-6 py-4 flex-wrap">
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold text-neutral-900">Page content</h1>
+            <h1 className="text-lg font-semibold text-neutral-900">Site text</h1>
             <p className="text-neutral-600 mt-0.5 truncate">
-              {selectedPage ? `Editing ${selectedPage.name}` : `${pages.length} pages`}
+              {selectedPage ? `Editing ${selectedPage.name}` : `${pages.length} parts of the site`}
               {dirtyCount > 0 && ` · ${dirtyCount} with unsaved changes`}
             </p>
           </div>
@@ -358,9 +362,9 @@ export default function PageContentEditorClient({ pages, slug }: { pages: Editor
           <p className="flex items-start gap-2 px-6 py-2.5 border-t border-neutral-200 bg-neutral-50 text-neutral-600 leading-relaxed">
             <Info className="w-4 h-4 shrink-0 mt-0.5 text-neutral-400" aria-hidden="true" />
             <span>
-              Choose a page, change the wording, then choose Save changes. Sections run in the order they appear on the page, and
-              image descriptions and screen reader text are at the bottom. Open View page in another tab to see where each field
-              lands.
+              The wording that isn’t part of a page you edit in Studio: the forms’ labels and messages, the Concerts “coming soon”
+              screen, and the header, footer, sign-in and error screens. Choose one, change the wording, then choose Save changes.
+              Image descriptions and screen reader text are at the bottom.
             </span>
           </p>
         )}
@@ -393,7 +397,7 @@ export default function PageContentEditorClient({ pages, slug }: { pages: Editor
       <div className="flex-1 min-h-0 flex overflow-hidden gap-px bg-neutral-300 border-y border-neutral-300">
         <div className="w-56 xl:w-64 shrink-0 flex flex-col overflow-hidden bg-white">
           <div className="shrink-0 px-4 py-3 border-b border-neutral-200">
-            <h2 className="font-semibold text-neutral-900">Pages</h2>
+            <h2 className="font-semibold text-neutral-900">Wording</h2>
           </div>
 
           <div className="flex-1 min-h-0 overflow-y-auto">
@@ -446,9 +450,9 @@ export default function PageContentEditorClient({ pages, slug }: { pages: Editor
           {!selectedPage ? (
             <div className="flex flex-col items-center justify-center h-full gap-3 px-6 text-center">
               <FileText className="w-8 h-8 text-neutral-300" aria-hidden="true" />
-              <p className="text-neutral-600">Choose a page on the left to edit its wording.</p>
+              <p className="text-neutral-600">Choose one on the left to edit its wording.</p>
               <p className="text-neutral-500">
-                {pages.length} {pages.length === 1 ? 'page' : 'pages'} available
+                {pages.length} to choose from
               </p>
             </div>
           ) : (

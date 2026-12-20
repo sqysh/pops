@@ -43,7 +43,7 @@ const SECTIONS = [
   { label: 'Users', href: '/admin/users', Icon: UserCog },
   { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },
   { label: 'Menus', href: '/admin/studio/menus', Icon: MenuSquare, studio: true },
-  { label: 'Page Content', href: '/admin/page-content-editor', Icon: FileText },
+  { label: 'Site text', href: '/admin/studio/site-text', Icon: FileText, studio: true },
   { label: 'Camp Applications', href: '/admin/camp-applications', Icon: ClipboardList },
   { label: 'Gallery', href: '/admin/gallery', Icon: Image },
   { label: 'Events', href: '/admin/events', Icon: Calendar },
@@ -63,7 +63,7 @@ export default function AdminLayoutClient({ user, children }) {
   const isActive = (href: string) => href === activeHref
 
   // the Studio editor and its canvas take the whole window, like Elementor; Menus keeps the admin around it
-  if (pathname.startsWith('/admin/studio/') && !pathname.startsWith('/admin/studio/menus')) return children
+  if (pathname.startsWith('/admin/studio/') && !pathname.startsWith('/admin/studio/menus') && !pathname.startsWith('/admin/studio/site-text')) return children
 
   const date = formatDate(new Date())
   const firstName = user?.name?.split(' ')[0] ?? 'there'

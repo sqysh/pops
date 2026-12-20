@@ -25,8 +25,8 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
   if (!page) notFound()
   // like WordPress, a page in the Trash is restored before it can be edited
   if (page.trashedAt) redirect('/admin/studio')
-  // pages not moved into Studio yet are edited in Page Content
-  if (!page.draft) redirect(`/admin/page-content-editor?slug=${encodeURIComponent(slug)}`)
+  // a page with no Studio draft has only its Site text wording
+  if (!page.draft) redirect(`/admin/studio/site-text?slug=${encodeURIComponent(slug)}`)
 
   const { doc, dropped } = readDocument(page.draft)
   if (!doc) redirect('/admin/studio')

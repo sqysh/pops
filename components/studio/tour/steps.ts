@@ -8,7 +8,7 @@ const withText = (selector: string, text: string) => () =>
 
 export const PAGES_TOUR: TourStep[] = [
   {
-    say: 'Hi, I’m Sqysh! I built Studio, the new way to edit the website’s pages. Let me show you around. It only takes a minute.'
+    say: 'Hi, I’m Sqysh! Studio is the new way to edit the website’s pages. Let me show you around. It only takes a minute.'
   },
   {
     target: () => withText('h1', 'STUDIO · PAGES')()?.closest('.flex-col') ?? null,
@@ -28,7 +28,7 @@ export const PAGES_TOUR: TourStep[] = [
   },
   {
     target: q('nav[aria-label="Dashboard sections"] a[href="/admin/studio/menus"]'),
-    say: 'The links in the header and footer of every page live in Menus. I’ll show you around there too.'
+    say: 'The links in the header and footer of every page live in Menus, and the rest of the site’s wording, like the forms’ labels, in Site text just below it. I’ll show you around both.'
   },
   {
     say: 'That’s this screen! Open any page and I’ll walk you through the editor. Click me in the corner any time to see this again.',
@@ -102,6 +102,24 @@ export const MENUS_TOUR: TourStep[] = [
   },
   {
     say: 'That’s Menus! Click me in the corner any time to see this again.',
+    move: 'boop'
+  }
+]
+
+export const SITE_TEXT_TOUR: TourStep[] = [
+  {
+    say: 'Site text holds the wording that isn’t part of a page: the forms’ labels and messages, the Concerts “coming soon” screen, and the header, footer, sign-in and error screens.'
+  },
+  {
+    target: () => withText('h2', 'Wording')()?.parentElement?.parentElement ?? null,
+    say: 'Pick one here to see its wording.'
+  },
+  {
+    target: withText('button', 'Save changes'),
+    say: 'Change the words, then press Save changes. They show on the website straight away.'
+  },
+  {
+    say: 'That’s Site text! Click me in the corner any time to see this again.',
     move: 'boop'
   }
 ]
