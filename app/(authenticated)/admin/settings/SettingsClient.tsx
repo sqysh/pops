@@ -7,8 +7,6 @@ import { FormError, FormToggle } from '@/app/(authenticated)/admin/_components/F
 
 interface Props {
   siteSettings: SiteSetting[]
-  /** Switches that moved elsewhere, said where. */
-  notes?: string[]
 }
 
 const SETTING_DATES: Record<string, string> = {
@@ -16,7 +14,7 @@ const SETTING_DATES: Record<string, string> = {
   ticketsLive: 'August 3, 2026'
 }
 
-export function SettingsClient({ siteSettings, notes = [] }: Props) {
+export function SettingsClient({ siteSettings }: Props) {
   const [settings, setSettings] = useState(siteSettings)
   const [pendingKey, setPendingKey] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -71,11 +69,6 @@ export function SettingsClient({ siteSettings, notes = [] }: Props) {
                   disabled={pendingKey !== null}
                   onChange={(val) => handleToggle(setting, val)}
                 />
-              ))}
-              {notes.map((note) => (
-                <p key={note} className="mt-3 text-neutral-600 leading-relaxed">
-                  {note}
-                </p>
               ))}
             </div>
           </div>

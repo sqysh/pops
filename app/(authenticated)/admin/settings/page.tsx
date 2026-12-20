@@ -8,16 +8,9 @@ const RETIRED_SETTINGS = ['subscriptionsLive']
 
 /** Switches Studio takes over: once their page is in Studio, Publish and Take offline there decide whether it shows. */
 const STUDIO_SWITCHES = [
-  {
-    slug: BUBBLES_BASH_SLUG,
-    key: BUBBLES_BASH_SETTING_KEY,
-    note: 'Bubbles Bash is published from Studio now: use Publish or Take offline in its editor.'
-  },
-  {
-    slug: 'concerts',
-    key: 'concertsPageLive',
-    note: 'The Concerts page is published from Studio now: use Publish or Take offline in its editor.'
-  }
+  { slug: BUBBLES_BASH_SLUG, key: BUBBLES_BASH_SETTING_KEY },
+  { slug: 'concerts', key: 'concertsPageLive' },
+  { slug: 'camp-application', key: 'campApplicationsEnabled' }
 ]
 
 export default async function SettingsPage() {
@@ -30,9 +23,9 @@ export default async function SettingsPage() {
       .catch(() => [])
   ])
 
-  // a switch whose page is in Studio would do nothing, so it gives way to a note
+  // a switch whose page is in Studio would do nothing, so it leaves Settings
   const moved = STUDIO_SWITCHES.filter((s) => pages.some((p) => p.slug === s.slug && p.mode === 'BLOCKS'))
   const shown = siteSettings?.filter((s) => !moved.some((m) => m.key === s.key))
 
-  return <SettingsClient siteSettings={shown} notes={moved.map((m) => m.note)} />
+  return <SettingsClient siteSettings={shown} />
 }

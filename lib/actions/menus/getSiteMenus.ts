@@ -62,21 +62,21 @@ export const getSiteMenus = cache(async () => {
  * live (their links hide), and the names that links left blank take.
  */
 export const getMenuContext = cache(async () => {
-  const [settings, pages, bash, concerts] = await Promise.all([
+  const [settings, pages, bash, concerts, camp] = await Promise.all([
     prisma.siteSetting.findMany({ where: { key: { in: ['concertsPageLive', 'campApplicationsEnabled', BUBBLES_BASH_SETTING_KEY] } } }).catch(() => []),
     prisma.page.findMany({ where: { path: { not: null } }, select: { slug: true, path: true, title: true, mode: true, publishedAt: true, trashedAt: true } }).catch(() => []),
     prisma.page
       .findUnique({ where: { slug: BUBBLES_BASH_SLUG }, select: { mode: true, published: true, title: true, trashedAt: true, content: true } })
       .catch(() => null),
-    prisma.page.findUnique({ where: { slug: 'concerts' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null)
+    prisma.page.findUnique({ where: { slug: 'concerts' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null),
+    prisma.page.findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null)
   ])
-  const on = (key: string) => !!settings.find((s) => s.key === key)?.value
   const builtIn = new Set(PAGE_CONTENT.map((p) => p.slug))
   const madeInStudio = pages.filter((p) => !builtIn.has(p.slug))
 
   const hidden = [
     ...(switchedPageLive(settings.find((s) => s.key === 'concertsPageLive'), concerts) ? [] : ['/concerts']),
-    ...(on('campApplicationsEnabled') ? [] : ['/camp-application']),
+    ...(switchedPageLive(settings.find((s) => s.key === 'campApplicationsEnabled'), camp) ? [] : ['/camp-application']),
     ...(bubblesBashLive(settings.find((s) => s.key === BUBBLES_BASH_SETTING_KEY), bash) ? [] : ['/bubbles-bash']),
     // a page made in Studio shows once published, and not from the Trash
     ...madeInStudio.filter((p) => p.mode !== 'BLOCKS' || !p.publishedAt || p.trashedAt).map((p) => p.path!)

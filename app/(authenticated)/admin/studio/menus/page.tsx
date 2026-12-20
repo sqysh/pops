@@ -13,7 +13,7 @@ const NOT_IN_MENUS = new Set(['login', 'auth-error'])
 /** Why a link to each address is hidden from visitors, for the bars in the editor. */
 const HIDDEN_BECAUSE: Record<string, string> = {
   '/concerts': 'Hidden: the Concerts page is switched off (in Settings, or taken offline in Studio)',
-  '/camp-application': 'Hidden: camp applications are switched off in Settings',
+  '/camp-application': 'Hidden: the camp application page isn’t live',
   '/bubbles-bash': 'Hidden: Bubbles Bash isn’t live'
 }
 

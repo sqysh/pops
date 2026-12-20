@@ -9,7 +9,7 @@ import { BUBBLES_BASH_SLUG } from '../constants/bubbles-bash.constants.ts'
  */
 
 /** The site's own pages that can go offline. Keep in step with the switches they replaced. */
-const COMES_AND_GOES = [BUBBLES_BASH_SLUG, 'concerts']
+const COMES_AND_GOES = [BUBBLES_BASH_SLUG, 'concerts', 'camp-application']
 
 /** What visitors see at a page while it's offline, where that isn't "page not found": Concerts says the season is coming soon, as its switch did. */
 const OFFLINE_SHOWS: Record<string, string> = { concerts: 'the “coming soon” screen' }

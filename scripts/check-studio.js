@@ -161,6 +161,8 @@ rule(bash.offline && bash.oldPage, 'Bubbles Bash can go offline (its switch in S
 const concertsPage = takeDownOptions('concerts', true)
 rule(concertsPage.offline && concertsPage.oldPage && /coming soon/.test(concertsPage.offlineShows), 'Concerts can go offline, showing its “coming soon” screen as its switch in Settings did, or back to its old page')
 rule(bash.offlineShows.includes('page not found'), 'Bubbles Bash offline is “page not found”, as before')
+const camp = takeDownOptions('camp-application', true)
+rule(camp.offline && camp.oldPage && camp.offlineShows.includes('page not found'), 'Camp Application can go offline (“page not found”, like Bubbles Bash), replacing its switch in Settings')
 
 heading('Event listing (search engines’ event results)')
 const details = newBlock('eventDetails')

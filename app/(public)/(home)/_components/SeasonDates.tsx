@@ -60,6 +60,8 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
       return { name, date: t(`season_concert_${n}_date`), image, href: concertsPageLive ? `/concerts?ref=${name}` : null }
     })
   const taglines = text?.taglines ?? list('season_taglines')
+  const captioned = !!given
+  const shape = captioned ? 'flex flex-col' : 'aspect-3/4'
   const titleImage = text ? text.titleImage : '/images/like-no-other.png'
 
   const scrollY = useMotionValue(0)
@@ -201,7 +203,25 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
             className={`grid gap-px bg-white/10 ${COLUMNS[concerts.length] ?? 'grid-cols-2 990:grid-cols-4'}`}
           >
             {concerts.map((concert, i) => {
-              const card = (
+              // CueBox's square artwork prints the concert's title near its bottom edge, so it shows whole with the date and name under it
+              const card = captioned ? (
+                <>
+                  <div className="relative aspect-square overflow-hidden">
+                    <Picture
+                      src={concert.image}
+                      alt={concert.name}
+                      fill
+                      quality={50}
+                      className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                      sizes="(max-width: 990px) 50vw, 25vw"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="font-changa text-blaze-text text-sm uppercase tracking-[0.2em] mb-1">{concert.date}</p>
+                    <h4 className="font-changa text-white text-lg leading-tight">{concert.name}</h4>
+                  </div>
+                </>
+              ) : (
                 <>
                   <Picture
                     src={concert.image}
@@ -224,7 +244,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
                   key={i}
                   href={concert.href}
                   aria-label={t('season_concert_link_label', { name: concert.name })}
-                  className="relative overflow-hidden bg-black group aspect-3/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                  className={`relative overflow-hidden bg-black group ${shape} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze`}
                 >
                   {card}
                   <LinkSpinner
@@ -233,7 +253,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
                   />
                 </Link>
               ) : (
-                <div key={i} className="relative overflow-hidden bg-black group aspect-3/4">
+                <div key={i} className={`relative overflow-hidden bg-black group ${shape}`}>
                   {card}
                 </div>
               )
