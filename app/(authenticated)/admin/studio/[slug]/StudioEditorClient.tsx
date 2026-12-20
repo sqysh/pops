@@ -9,7 +9,9 @@ import { BlockSettings } from './_components/panel/BlockSettings'
 import { HistoryPanel } from './_components/panel/HistoryPanel'
 import { useVersionPreview } from './_components/panel/useVersionPreview'
 import { Navigator } from './_components/panel/Navigator'
-import { ConflictBanner, DroppedNotice, SmallScreen, Toast, VersionBar, type ToastMessage } from './_components/Notices'
+import { ConflictBanner, DroppedNotice, Toast, VersionBar, type ToastMessage } from './_components/Notices'
+import { MobileEditor } from './_components/mobile/MobileEditor'
+import { useIsComputer } from './_components/mobile/useIsComputer'
 import { AddToMenuDialog } from './_components/publish/AddToMenuDialog'
 import { ProblemsBanner } from './_components/publish/ProblemsBanner'
 import { PublishButton } from './_components/publish/PublishButton'
@@ -23,7 +25,7 @@ import { send, sitePartOf, SITE_IDS, type BlockAction } from './_components/prot
 import { useAutosave } from './_components/useAutosave'
 import { useHistory } from './_components/useHistory'
 import { SqyshTour } from '@/components/studio/tour/SqyshTour'
-import { EDITOR_TOUR } from '@/components/studio/tour/steps'
+import { EDITOR_PHONE_TOUR, EDITOR_TOUR } from '@/components/studio/tour/steps'
 import { SitePanel } from './_components/site/SitePanel'
 import type { SiteParts } from './_components/site/loadSiteParts'
 
@@ -55,6 +57,8 @@ const panelFor = (id: string | null) => (!id ? 'library' : sitePartOf(id) ? 'sit
 /** Studio's page editor, laid out like Elementor: the panel on the left, the page in the middle, the Navigator on the right. */
 export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown, site }: Props) {
   const { doc, docRef, commit, undo, redo, canUndo, canRedo } = useHistory(initialDoc)
+  // a phone gets the phone layout (the parts in a list); null until the browser says which
+  const computer = useIsComputer()
   const { save, publish } = useAutosave({ slug, doc, docRef, revision })
 
   const [selected, setSelected] = useState<string | null>(null)
@@ -165,13 +169,91 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
     if (block) commit(updateBlock(docRef.current, block.id, change), group)
   }
 
+  const datalist = (
+    <datalist id={SITE_PAGES_LIST}>
+      {sitePaths.map((p) => (
+        <option key={p} value={p} />
+      ))}
+    </datalist>
+  )
+  const publishButton = (
+    <PublishButton
+      label={publishing.label}
+      busy={publishing.busy}
+      disabled={!!preview || save.state === 'conflict'}
+      onPublish={publishing.requestPublish}
+      {...publishing.menu}
+    />
+  )
+  const banners = (
+    <>
+      {save.state === 'conflict' && <ConflictBanner by={save.by} at={save.at} />}
+      {publishing.problems.length > 0 && (
+        <ProblemsBanner problems={publishing.problems} onShow={(id) => select(id, true)} onClose={publishing.closeProblems} />
+      )}
+    </>
+  )
+  const sitePanel = <SitePanel parts={site} part={part} onSaved={reloadCanvas} />
+  const blockSettings = editing ? (
+    <BlockSettings
+      key={block.id}
+      block={block}
+      theme={doc.theme}
+      takenAnchors={doc.blocks.filter((b) => b.id !== block.id && b.anchor).map((b) => b.anchor)}
+      onChange={changeBlock}
+      onDuplicate={() => act('duplicate', block.id)}
+      onToggleHidden={() => act('hide', block.id)}
+      onDelete={() => act('delete', block.id)}
+    />
+  ) : null
+  const dialogs = (
+    <>
+      {publishing.confirming && (
+        <PublishConfirm
+          confirming={publishing.confirming}
+          title={title}
+          path={path}
+          offlineShows={takeDown.offlineShows}
+          onConfirm={publishing.confirm}
+          onCancel={publishing.cancel}
+        />
+      )}
+      {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
+      {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
+    </>
+  )
+
+  if (computer === null) return <div className="fixed inset-0 bg-neutral-200" aria-busy="true" />
+
+  if (!computer)
+    return (
+      <>
+        {datalist}
+        <MobileEditor
+          slug={slug}
+          title={title}
+          save={save}
+          blocks={doc.blocks}
+          selected={selected}
+          onSelect={(id) => select(id)}
+          editing={editing ? (BLOCKS[block.type]?.name ?? 'Block') : part ? `Site ${part}` : null}
+          settings={blockSettings}
+          site={sitePanel}
+          publish={publishButton}
+          banners={banners}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          onUndo={undo}
+          onRedo={redo}
+        />
+        {dialogs}
+        <SqyshTour tour="editor-phone" steps={EDITOR_PHONE_TOUR} />
+      </>
+    )
+
   return (
     <div className="fixed inset-0 flex flex-col bg-neutral-200 font-sans text-sm text-neutral-900">
-      <datalist id={SITE_PAGES_LIST}>
-        {sitePaths.map((p) => (
-          <option key={p} value={p} />
-        ))}
-      </datalist>
+      {datalist}
 
       <TopBar
         slug={slug}
@@ -191,20 +273,9 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         onRedo={redo}
         device={device}
         onDevice={setDevice}
-        publish={
-          <PublishButton
-            label={publishing.label}
-            busy={publishing.busy}
-            disabled={!!preview || save.state === 'conflict'}
-            onPublish={publishing.requestPublish}
-            {...publishing.menu}
-          />
-        }
+        publish={publishButton}
       />
-      {save.state === 'conflict' && <ConflictBanner by={save.by} at={save.at} />}
-      {publishing.problems.length > 0 && (
-        <ProblemsBanner problems={publishing.problems} onShow={(id) => select(id, true)} onClose={publishing.closeProblems} />
-      )}
+      {banners}
       {preview && (
         <VersionBar
           version={preview.version}
@@ -229,18 +300,9 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
             )}
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">
-            <SitePanel parts={site} part={part} onSaved={reloadCanvas} />
+            {sitePanel}
             {part ? null : editing ? (
-              <BlockSettings
-                key={block.id}
-                block={block}
-                theme={doc.theme}
-                takenAnchors={doc.blocks.filter((b) => b.id !== block.id && b.anchor).map((b) => b.anchor)}
-                onChange={changeBlock}
-                onDuplicate={() => act('duplicate', block.id)}
-                onToggleHidden={() => act('hide', block.id)}
-                onDelete={() => act('delete', block.id)}
-              />
+              blockSettings
             ) : panel === 'history' ? (
               <HistoryPanel
                 slug={slug}
@@ -280,23 +342,8 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         )}
       </div>
 
-      {publishing.confirming && (
-        <PublishConfirm
-          confirming={publishing.confirming}
-          title={title}
-          path={path}
-          offlineShows={takeDown.offlineShows}
-          onConfirm={publishing.confirm}
-          onCancel={publishing.cancel}
-        />
-      )}
-      {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
-      {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
-      <SmallScreen slug={slug} />
-      {/* the editor needs a computer (SmallScreen says so); Sqysh waits until it's on one */}
-      <div className="hidden lg:contents">
-        <SqyshTour tour="editor" steps={EDITOR_TOUR} />
-      </div>
+      {dialogs}
+      <SqyshTour tour="editor" steps={EDITOR_TOUR} />
     </div>
   )
 }

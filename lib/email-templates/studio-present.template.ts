@@ -70,7 +70,7 @@ export const studioPresentTemplate = (firstName: string) => `
                       ${escapeHtml(firstName)}, something is waiting for you
                     </h2>
                     <p style="margin: 0 0 28px 0; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8;">
-                      Something new has been wrapped up for <strong style="color: #ffffff;">The Pops Orchestra’s</strong> website, and it’s all yours. Open it on your computer for the full surprise.
+                      Something new has been wrapped up for <strong style="color: #ffffff;">The Pops Orchestra’s</strong> website, and it’s all yours. Open it whenever you have a minute, on your computer or your phone.
                     </p>
 
                     <a href="${studioPresentUrl()}" style="display: inline-block; padding: 14px 30px; background-color: #da0032; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em;">

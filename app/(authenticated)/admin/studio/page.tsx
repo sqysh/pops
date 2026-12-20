@@ -3,6 +3,7 @@ import { requireStudioPage } from '@/lib/auth/guards'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
 import { SITE_URL } from '@/lib/config/seo'
 import { THEMES, type ThemeKey } from '@/lib/studio/registry'
+import { readDocument, sameDocument } from '@/lib/studio/document'
 import { pageName, pagePath } from '@/lib/utils/page.utils'
 import { StudioPagesClient, type CopySource, type StudioPageRow } from './StudioPagesClient'
 
@@ -47,8 +48,8 @@ export default async function StudioPagesPage() {
 
     const live = row?.mode === 'BLOCKS' && !!row.published
     const status: StudioPageRow['status'] = row?.trashedAt ? 'trash' : live ? 'published' : row?.draft ? 'draft' : 'old'
-    // both are stored as jsonb, which keeps keys in one order, so equal documents serialize the same
-    const changes = live && !!row.draft && JSON.stringify(row.draft) !== JSON.stringify(row.published)
+    // compared as the editor reads them, so blanks stored for fields a block gained later (a form's wording) aren't changes
+    const changes = live && !!row.draft && !sameDocument(readDocument(row.draft).doc, readDocument(row.published).doc)
 
     return {
       slug,

@@ -10,7 +10,7 @@ import { richPlainText, type RichText } from '@/lib/studio/rich-text'
 const NAV_DRAG = 'application/x-studio-move'
 
 /** What a block says, in a few words, so blocks of the same kind can be told apart. */
-function blockSummary(block: Block) {
+export function blockSummary(block: Block) {
   for (const key of ['heading', 'title', 'eyebrow', 'name', 'intro']) {
     const v = block.content[key]
     if (typeof v === 'string' && v.trim()) return v.trim()

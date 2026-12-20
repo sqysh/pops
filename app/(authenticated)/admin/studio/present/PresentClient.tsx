@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { SqyshMascot, type SqyshHandle } from '@/components/common/SqyshMascot'
 import { FloatingParticles } from '@/components/layout/FloatingParticles'
@@ -13,10 +12,7 @@ import { Confetti } from './_components/Confetti'
 import { SenderBar } from './_components/SenderBar'
 
 /** Studio's tours, played afresh after the present so Sqysh starts from the beginning. */
-const TOURS = ['pages', 'editor']
-
-/** The width Studio's editor needs (its "bigger screen" notice shows below it). */
-const COMPUTER = '(min-width: 1024px)'
+const TOURS = ['pages', 'editor', 'editor-phone']
 
 interface Props {
   firstName: string
@@ -27,8 +23,7 @@ interface Props {
 /**
  * The present: wrapped in the Pops red, it unwraps when opened (the bow comes
  * undone, the lid flies off, confetti), Sqysh rises out of it and explains,
- * and then it's on to Studio, where his tour starts. On a phone he asks for
- * the same link on a computer instead, since Studio needs one.
+ * and then it's on to Studio, where his tour starts, on a computer or a phone.
  */
 export function PresentClient({ firstName, sender }: Props) {
   const router = useRouter()
@@ -37,21 +32,11 @@ export function PresentClient({ firstName, sender }: Props) {
   const [state, setState] = useState<GiftState>('wrapped')
   const [talking, setTalking] = useState(false)
   const [leaving, setLeaving] = useState(false)
-  const [computer, setComputer] = useState(true)
   // a fresh key replays the whole thing (the super users' "Play it again")
   const [round, setRound] = useState(0)
 
-  useEffect(() => {
-    const query = window.matchMedia(COMPUTER)
-    const update = () => setComputer(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
 
-  const say = computer
-    ? `Surprise, ${firstName}! I’m Sqysh. The whole website is yours to edit now, with Studio: every page, the menus and the forms. Let me show you around!`
-    : `Surprise, ${firstName}! I’m Sqysh. The whole website is yours to edit now, with Studio. It needs a bigger screen, so open this same link on your computer and I’ll show you around there.`
+  const say = `Surprise, ${firstName}! I’m Sqysh. The whole website is yours to edit now, with Studio: every page, the menus and the forms, on your computer or your phone. Let me show you around!`
   const { shown, done, finish } = useTypewriter(say, talking)
 
   const open = () => {
@@ -155,22 +140,17 @@ export function PresentClient({ firstName, sender }: Props) {
               Open your present
             </motion.button>
           )}
-          {done &&
-            (computer ? (
-              <motion.button
-                type="button"
-                onClick={goToStudio}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="h-12 bg-blaze px-8 text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-blazehover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                Show me around
-              </motion.button>
-            ) : (
-              <Link href="/admin/dashboard" className="text-sm text-white/70 underline underline-offset-4 hover:text-white">
-                Back to the dashboard
-              </Link>
-            ))}
+          {done && (
+            <motion.button
+              type="button"
+              onClick={goToStudio}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="h-12 bg-blaze px-8 text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-blazehover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Show me around
+            </motion.button>
+          )}
         </div>
       </motion.div>
     </main>

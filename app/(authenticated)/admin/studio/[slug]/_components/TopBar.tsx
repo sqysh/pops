@@ -128,7 +128,7 @@ const SAVE_TEXT: Record<SaveState['state'], string> = {
   conflict: 'Not saved'
 }
 
-function SaveStatus({ save }: { save: SaveState }) {
+export function SaveStatus({ save }: { save: SaveState }) {
   const text = save.state === 'saved' && save.at ? `Saved ${clockTime(save.at)}` : SAVE_TEXT[save.state]
   const warn = save.state === 'error' || save.state === 'conflict'
   return (

@@ -82,3 +82,22 @@ export const EDITOR_TOUR: TourStep[] = [
     move: 'boop'
   }
 ]
+
+export const EDITOR_PHONE_TOUR: TourStep[] = [
+  {
+    target: q('[data-tour="parts"]'),
+    say: 'Here are the parts of the page, top to bottom. Tap one to change its words, photos or links.'
+  },
+  {
+    target: q('[data-tour="publish"]'),
+    say: 'Everything saves as you go, but only you can see it. When it looks right, press Publish to put it on the website.'
+  },
+  {
+    target: q('[data-tour="preview"]'),
+    say: 'Preview shows the page with your changes, just as visitors will see it.'
+  },
+  {
+    say: 'To add new blocks or move them around, open Studio on a computer, and I’ll show you the rest there. Tap me in the corner any time to see this again.',
+    move: 'boop'
+  }
+]

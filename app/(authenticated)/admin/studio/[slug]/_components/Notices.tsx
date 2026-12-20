@@ -1,8 +1,5 @@
 'use client'
 
-// the link back to Pages is a full page load, so the browser can warn about unsaved changes
-/* eslint-disable @next/next/no-html-link-for-pages */
-
 import { useEffect } from 'react'
 import type { StudioVersion } from '@/lib/actions/page/getStudioVersions'
 import type { DroppedBlock } from '@/lib/studio/document'
@@ -99,24 +96,6 @@ export function VersionBar({ version, dropped, onRestore, onBack }: { version: S
       <button type="button" onClick={onRestore} className="h-8 shrink-0 rounded bg-sky-700 px-3 text-xs font-semibold text-white hover:bg-sky-800">
         Restore this version
       </button>
-    </div>
-  )
-}
-
-/** Covers the editor on phones and small tablets, where there isn't room for the panel and the page. */
-export function SmallScreen({ slug }: { slug: string }) {
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-neutral-900 p-8 text-center text-white lg:hidden">
-      <div className="grid max-w-sm gap-3">
-        <p className="text-lg font-semibold">Studio needs a bigger screen</p>
-        <p className="text-white/70">Open this page on a computer to edit it. You can still preview it here.</p>
-        <a href={`/api/studio/preview?slug=${encodeURIComponent(slug)}`} className="justify-self-center rounded bg-white/10 px-4 py-2 font-medium hover:bg-white/20">
-          Preview the draft
-        </a>
-        <a href="/admin/studio" className="text-sm text-white/70 underline">
-          Back to Pages
-        </a>
-      </div>
     </div>
   )
 }
