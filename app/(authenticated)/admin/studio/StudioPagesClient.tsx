@@ -1,0 +1,141 @@
+'use client'
+
+import { useState } from 'react'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
+import type { ThemeKey } from '@/lib/studio/registry'
+import { NewPageDrawer } from './_components/NewPageDrawer'
+import { PageRow, PAGE_COL } from './_components/PageRow'
+
+export interface StudioPageRow {
+  slug: string
+  title: string
+  path: string
+  /** published: visitors see the Studio version. draft: Studio version not live yet. old: not moved into Studio. trash: in the Trash. */
+  status: 'published' | 'draft' | 'old' | 'trash'
+  /** Published, with saved changes that aren't live yet. */
+  changes: boolean
+  /** One of the site's own pages, which can't be trashed; the rest were made in Studio. */
+  builtIn: boolean
+  editedAt: string | null
+  editedBy: string | null
+}
+
+/** A Studio page a new page can start as a copy of. */
+export interface CopySource {
+  slug: string
+  title: string
+  path: string
+  theme: ThemeKey
+}
+
+const COLUMNS = [
+  { key: 'title', label: 'Title' },
+  { key: 'path', label: 'Address' },
+  { key: 'status', label: 'Status' },
+  { key: 'editedAt', label: 'Last edited' }
+]
+
+const STATUS_ORDER = { published: 0, draft: 1, old: 2, trash: 3 }
+
+const NOTE =
+  'Pages are moved into Studio one at a time. Until a page is published from Studio, visitors see the current page, and its wording is still edited in Page Content.'
+
+interface Props {
+  pages: StudioPageRow[]
+  copySources: CopySource[]
+  taken: string[]
+  trashed: string[]
+  siteHost: string
+}
+
+/** Studio's Pages screen: every page on the site, like WordPress's Pages list. */
+export function StudioPagesClient({ pages, copySources, taken, trashed: trashedNames, siteHost }: Props) {
+  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [creating, setCreating] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+
+  const { filtered, search, setSearch, sortKey, sortDir, toggleSort, clearFilters, isFiltered } = useTableFilter({
+    data: pages,
+    searchKeys: ['title', 'path'],
+    defaultSortKey: 'title',
+    sortConfigs: {
+      title: { getValue: (p) => p.title.toLowerCase() },
+      path: { getValue: (p) => p.path },
+      status: { getValue: (p) => STATUS_ORDER[p.status] },
+      editedAt: { getValue: (p) => (p.editedAt ? new Date(p.editedAt).getTime() : 0) }
+    }
+  })
+
+  const count = (status: StudioPageRow['status']) => pages.filter((p) => p.status === status).length
+  const trashed = count('trash')
+  // like WordPress, All leaves out the Trash, which has its own tab
+  const shown = filtered.filter((p) => (statusFilter === 'ALL' ? p.status !== 'trash' : p.status === statusFilter))
+  const filter = trashed === 0 && statusFilter === 'trash' ? 'ALL' : statusFilter
+
+  return (
+    <>
+      <NewPageDrawer
+        open={creating}
+        onClose={() => setCreating(false)}
+        copySources={copySources}
+        taken={taken}
+        trashed={trashedNames}
+        siteHost={siteHost}
+      />
+
+      <TableShell
+        label="STUDIO · PAGES"
+        count={pages.length - trashed}
+        pills={[
+          { label: 'Published', value: count('published') },
+          { label: 'Drafts', value: count('draft') }
+        ]}
+        action={{ label: '+ Add New Page', onClick: () => setCreating(true) }}
+        note={notice ?? NOTE}
+        toolbar={
+          <>
+            <TableSearch value={search} onChange={setSearch} placeholder="Search pages..." />
+            <div className="ml-auto">
+              <TableFilterPills
+                options={[
+                  { label: `All (${pages.length - trashed})`, value: 'ALL' },
+                  { label: `Published (${count('published')})`, value: 'published' },
+                  { label: `Drafts (${count('draft')})`, value: 'draft' },
+                  { label: `Not in Studio yet (${count('old')})`, value: 'old' },
+                  ...(trashed > 0 ? [{ label: `Trash (${trashed})`, value: 'trash' }] : [])
+                ]}
+                active={filter}
+                onChange={(value) => {
+                  setStatusFilter(value)
+                  setNotice(null)
+                }}
+              />
+            </div>
+          </>
+        }
+        columns={COLUMNS}
+        colClass={PAGE_COL}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        toggleSort={toggleSort}
+        filteredCount={shown.length}
+        totalCount={pages.length - trashed}
+        empty={
+          <TableEmptyState
+            noun="pages"
+            isFiltered={isFiltered || statusFilter !== 'ALL'}
+            onClear={() => {
+              clearFilters()
+              setStatusFilter('ALL')
+            }}
+          />
+        }
+      >
+        {shown.map((page) => (
+          <PageRow key={page.slug} page={page} onNotice={setNotice} />
+        ))}
+      </TableShell>
+    </>
+  )
+}

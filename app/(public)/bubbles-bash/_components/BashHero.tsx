@@ -1,7 +1,7 @@
 'use client'
 
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/bubbles-bash'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/bubbles-bash'
 import { GOLD_BUTTON, GOLD_OUTLINE_BUTTON, GOLD_TEXT } from './gold'
 import { ticketUrlFrom } from './links'
 

@@ -1,26 +1,33 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import Link from 'next/link'
 import { Calendar, MapPin, ArrowRight } from 'lucide-react'
 import type { Event } from '@prisma/client'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import type { SectionText } from './SponsorsBlock'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 interface EventsBlockProps {
-  events: Event[]
+  events: (Pick<Event, 'id' | 'title' | 'location' | 'description'> & { date: Date | string; status?: Event['status'] })[]
   content?: unknown
+  text?: SectionText
 }
 
-export function EventsBlock({ events, content }: EventsBlockProps) {
+/** The home page's upcoming events: a date square, the name, when and where, a line about it. */
+export function EventsBlock({ events, content, text }: EventsBlockProps) {
   const { t } = pageCopy(content, pageContent)
-  const published = events.filter((e) => e.status === 'PUBLISHED')
+  // Studio hands over published events only
+  const published = events.filter((e) => !e.status || e.status === 'PUBLISHED')
+  const headingId = text?.id ?? 'events-heading'
+  // there's no page listing every event, so the home page links to none; a Studio block can name one
+  const all = text?.all ?? null
 
   if (!published.length) return null
 
   return (
-    <section className="bg-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16" aria-labelledby="events-heading">
+    <section className="bg-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16" aria-labelledby={headingId}>
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -33,23 +40,24 @@ export function EventsBlock({ events, content }: EventsBlockProps) {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-6 h-px bg-blaze" aria-hidden="true" />
-              <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{t('events_eyebrow')}</span>
+              <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{text?.eyebrow ?? t('events_eyebrow')}</span>
             </div>
             <h2
-              id="events-heading"
+              id={headingId}
               className="font-c-infant font-bold text-4xl sm:text-5xl uppercase tracking-wide text-white leading-none"
             >
-              {t('events_heading')}
+              {text?.heading ?? t('events_heading')}
             </h2>
           </div>
-          <Link
-            href="/events"
-            aria-label={t('events_all_link_label')}
-            className="group inline-flex items-center gap-3 font-heebo text-sm uppercase tracking-[0.25em] text-blaze-text hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze shrink-0"
-          >
-            {t('events_all_link_text')}
-            <div className="w-6 h-px bg-blaze group-hover:w-10 transition-all duration-300" aria-hidden="true" />
-          </Link>
+          {all && (
+            <Link
+              href={all.href}
+              className="group inline-flex items-center gap-3 font-heebo text-sm uppercase tracking-[0.25em] text-blaze-text hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze shrink-0"
+            >
+              {all.label}
+              <div className="w-6 h-px bg-blaze group-hover:w-10 transition-all duration-300" aria-hidden="true" />
+            </Link>
+          )}
         </motion.div>
 
         {/* Events list */}

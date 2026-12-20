@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/login'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/login'
 
 const ADMIN_CONTACT_EMAIL = 'greg@sqysh.com'
 

@@ -1,7 +1,7 @@
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { FormError } from '@/app/(public)/_components/form'
 import { LAST_STEP } from '../_constants/camp-application.constants'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import type { pageCopy } from '@/lib/page-content/copy'
 
 type Copy = ReturnType<typeof pageCopy>
 

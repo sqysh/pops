@@ -2,7 +2,7 @@
 
 import { AlertCircle, Info, Loader2, Plus } from 'lucide-react'
 import type { TeamMember } from '@prisma/client'
-import { Role, ROLE_LABELS, ROLES } from '@/app/types/entities/team-member'
+import { Role, ROLE_LABELS, ROLES } from '@/types/entities/team-member'
 
 interface Props {
   lists: Record<Role, TeamMember[]>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { ApiReference } from './board/ApiReference'
 import { BoardHeadline } from './board/BoardHeadline'
 import { BoardSummary } from './board/BoardSummary'

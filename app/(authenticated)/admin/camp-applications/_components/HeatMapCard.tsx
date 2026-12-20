@@ -1,6 +1,6 @@
 'use client'
 
-import exportCampApplications from '@/app/lib/utils/exportCampApplications'
+import exportCampApplications from '@/lib/utils/exportCampApplications'
 import Link from 'next/link'
 import { LinkSpinner } from '@/components/common/LinkBody'
 

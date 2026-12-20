@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2 } from 'lucide-react'
-import { CUEBOX_ORG_ID } from '@/app/lib/constants/cueBox.constants'
+import { CUEBOX_ORG_ID } from '@/lib/constants/cueBox.constants'
 import type { buildRows } from './rows'
 
 type Board = ReturnType<typeof buildRows>

@@ -1,7 +1,7 @@
 'use client'
 
 import { Calendar, ExternalLink, MapPin } from 'lucide-react'
-import { formatDateLong, formatTime } from '@/app/lib/utils/date.utils'
+import { formatDateLong, formatTime } from '@/lib/utils/date.utils'
 import { nextBookable } from '../_lib/concert-health'
 import { Panel } from './Panel'
 

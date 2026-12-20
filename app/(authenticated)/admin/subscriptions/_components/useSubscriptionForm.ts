@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { IPricingTier, ISubscriptionInput } from '@/app/types/entities/subscription.types'
-import { createSubscription, deleteSubscription, updateSubscription } from '@/app/lib/actions/subscription'
+import { IPricingTier, ISubscriptionInput } from '@/types/entities/subscription.types'
+import { createSubscription, deleteSubscription, updateSubscription } from '@/lib/actions/subscription'
 import type { SubscriptionDrawerProps } from './SubscriptionDrawer'
 
 /** The subscription form: its fields and their errors, and saving or deleting. */

@@ -5,7 +5,7 @@ import { Mail } from 'lucide-react'
 import { FacebookIcon } from '@/public/data/home.data'
 import Picture from '@/components/common/Picture'
 import { FloatingParticles } from '../FloatingParticles'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import type { pageCopy } from '@/lib/page-content/copy'
 
 type Copy = ReturnType<typeof pageCopy>['t']
 

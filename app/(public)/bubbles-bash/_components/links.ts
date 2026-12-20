@@ -1,4 +1,4 @@
-import { publicUrlProblem } from '@/app/lib/page-content/url'
+import { publicUrlProblem } from '@/lib/page-content/url'
 
 /** A link field's value, or blank when it is missing, malformed or an admin-only link (whatever uses it then hides). */
 const publicUrlFrom = (t: (id: string) => string, id: string) => {

@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react'
-import { formSteps } from '@/app/lib/constants/camp-application.constants'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import { formSteps } from '@/lib/constants/camp-application.constants'
+import type { pageCopy } from '@/lib/page-content/copy'
 
 type Copy = ReturnType<typeof pageCopy>
 

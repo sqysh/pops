@@ -1,4 +1,4 @@
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 
 export type ConcertRow = ReturnType<typeof buildRows>['rows'][number]
 

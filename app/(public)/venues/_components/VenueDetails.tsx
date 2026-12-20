@@ -1,9 +1,9 @@
 'use client'
 
 import { MapPin, Car, Zap, Users } from 'lucide-react'
-import { IVenue } from '@/app/types/entities/venue'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/venues'
+import { IVenue } from '@/types/entities/venue'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/venues'
 
 export function VenueDetails({ venue, content }: { venue: IVenue; content?: unknown }) {
   const { t } = pageCopy(content, pageContent)

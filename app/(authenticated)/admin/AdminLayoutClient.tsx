@@ -9,10 +9,12 @@ import {
   Image,
   Layout,
   MapPin,
+  MenuSquare,
   MessageSquare,
   Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
+  PanelsTopLeft,
   Quote,
   Repeat,
   Settings,
@@ -26,7 +28,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LinkBody } from '@/components/common/LinkBody'
 import { UserRole } from '@prisma/client'
-import { formatDate } from '@/app/utils/date.functions'
+import { canUseStudio } from '@/lib/constants/studio-access'
+import { formatDate } from '@/lib/utils/date.functions'
 
 /** Static now that the rail carries no counts. Icons let it collapse to a strip. */
 const SECTIONS = [
@@ -39,6 +42,8 @@ const SECTIONS = [
   { label: 'News', href: '/admin/news', Icon: Newspaper },
   { label: 'Venues', href: '/admin/venues', Icon: MapPin },
   { label: 'Users', href: '/admin/users', Icon: UserCog },
+  { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },
+  { label: 'Menus', href: '/admin/studio/menus', Icon: MenuSquare, studio: true },
   { label: 'Page Content', href: '/admin/page-content-editor', Icon: FileText },
   { label: 'Camp Applications', href: '/admin/camp-applications', Icon: ClipboardList },
   { label: 'Gallery', href: '/admin/gallery', Icon: Image },
@@ -52,7 +57,15 @@ export default function AdminLayoutClient({ user, children }) {
   const [collapsed, setCollapsed] = useState(false)
   const pathname = usePathname()
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  // the closest match wins, so Menus (inside Studio's addresses) doesn't light up Studio too
+  const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const activeHref = SECTIONS.map((s) => s.href)
+    .filter(matches)
+    .sort((a, b) => b.length - a.length)[0]
+  const isActive = (href: string) => href === activeHref
+
+  // the Studio editor and its canvas take the whole window, like Elementor; Menus keeps the admin around it
+  if (pathname.startsWith('/admin/studio/') && !pathname.startsWith('/admin/studio/menus')) return children
 
   const date = formatDate(new Date())
   const firstName = user?.name?.split(' ')[0] ?? 'there'
@@ -88,7 +101,8 @@ export default function AdminLayoutClient({ user, children }) {
 
           <nav aria-label="Dashboard sections" className="border border-neutral-300 bg-white">
             <ul role="list" className="flex flex-col">
-              {SECTIONS.map(({ label, href, Icon }) => {
+              {/* Studio and Menus show only to those who can use them (STUDIO_ROLES) */}
+              {SECTIONS.filter((s) => !('studio' in s) || canUseStudio(user.role)).map(({ label, href, Icon }) => {
                 const active = isActive(href)
 
                 return (

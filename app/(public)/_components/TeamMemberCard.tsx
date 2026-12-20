@@ -1,14 +1,17 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import type { TeamMember } from '@prisma/client'
 import Link from 'next/link'
 import Picture from '@/components/common/Picture'
 import { LinkSpinner } from '@/components/common/LinkBody'
 
+/** What a card shows of a team member: their name, position, and photo or video. */
+export type CardMember = Pick<TeamMember, 'firstName' | 'lastName' | 'position' | 'imageUrl' | 'videoUrl'>
+
 interface Props {
-  teamMember: TeamMember
+  teamMember: CardMember
   index: number
   href: string
 }

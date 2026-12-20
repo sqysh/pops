@@ -1,6 +1,6 @@
 import prisma from '@/prisma/client'
 import { EventsClient } from './EventsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function EventsPage() {
   await requireStaffPage()

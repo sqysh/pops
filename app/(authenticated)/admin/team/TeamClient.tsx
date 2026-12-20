@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { TeamMember } from '@prisma/client'
-import { ROLES, TeamClientProps } from '@/app/types/entities/team-member'
+import { ROLES, TeamClientProps } from '@/types/entities/team-member'
 import { TeamMemberDrawer } from '@/app/(authenticated)/admin/team/_components/TeamMemberDrawer'
 import { TeamColumn } from './_components/TeamColumn'
 import { TeamHeader } from './_components/TeamHeader'

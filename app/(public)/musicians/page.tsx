@@ -1,7 +1,10 @@
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { getTeamMemberByRole } from '@/app/lib/actions/team/getTeamMemberByRole'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioPage } from '@/components/studio/StudioPage'
+import { getTeamMemberByRole } from '@/lib/actions/team/getTeamMemberByRole'
 import { MusiciansClient } from './MusiciansClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +15,9 @@ export const metadata = pageMetadata({
 })
 
 export default async function MusiciansPage() {
+  const studio = await getStudioDocument('musicians')
+  if (studio) return <StudioPage doc={studio.doc} slug="musicians" preview={studio.preview} live={await getLiveData(studio.doc)} />
+
   const [data, page] = await Promise.all([getTeamMemberByRole('MUSICIAN'), getPage('musicians')])
   return <MusiciansClient data={data} content={page?.content} />
 }

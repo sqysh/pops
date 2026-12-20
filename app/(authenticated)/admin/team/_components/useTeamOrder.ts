@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { TeamMember } from '@prisma/client'
-import { updateTeamMembersOrder } from '@/app/lib/actions/team/updateTeamMemberOrder'
-import { Role } from '@/app/types/entities/team-member'
+import { updateTeamMembersOrder } from '@/lib/actions/team/updateTeamMemberOrder'
+import { Role } from '@/types/entities/team-member'
 
 const byOrder = (a: TeamMember, b: TeamMember) => a.displayOrder - b.displayOrder
 

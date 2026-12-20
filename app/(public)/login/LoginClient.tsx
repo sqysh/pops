@@ -6,12 +6,12 @@ import Link from 'next/link'
 import { signIn } from 'next-auth/react'
 import { useSearchParams } from 'next/navigation'
 import { getAuthErrorMessage } from '../auth/error/AuthErrorClient'
-import { logAuthError } from '@/app/lib/actions/log/logAuthError'
+import { logAuthError } from '@/lib/actions/log/logAuthError'
 import { motion } from 'framer-motion'
-import { enter } from '@/app/lib/constants/motion'
+import { enter } from '@/lib/constants/motion'
 import { CopyEmail } from './_components/CopyEmail'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/login'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/login'
 
 export default function LoginClient({ content, authErrorContent }: { content: unknown; authErrorContent: unknown }) {
   const { t } = pageCopy(content, pageContent)

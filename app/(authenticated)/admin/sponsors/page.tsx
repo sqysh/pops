@@ -1,6 +1,6 @@
-import { getSponsors } from '@/app/lib/actions/sponsor/getSponsors'
+import { getSponsors } from '@/lib/actions/sponsor/getSponsors'
 import { SponsorsClient } from './SponsorsClient'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function SponsorsPage() {
   await requireStaffPage()

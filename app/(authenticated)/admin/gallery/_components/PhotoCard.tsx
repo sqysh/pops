@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Loader2, Trash2 } from 'lucide-react'
 import type { PhotoGalleryImage } from '@prisma/client'
-import { deleteGalleryPhoto } from '@/app/lib/actions/super/deleteGalleryPhoto'
+import { deleteGalleryPhoto } from '@/lib/actions/super/deleteGalleryPhoto'
 import Picture from '@/components/common/Picture'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
+import { formatDate } from '@/lib/utils/date.utils'
 
 export function PhotoCard({
   photo,

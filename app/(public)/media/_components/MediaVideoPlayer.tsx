@@ -3,8 +3,8 @@
 import { useRef, useState } from 'react'
 import Picture from '@/components/common/Picture'
 import { Play } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/media'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/media'
 
 const videos = [
   {
@@ -60,12 +60,21 @@ const defaultVideos = videos.map((video) => {
   }
 })
 
-export const MediaVideoPlayer = ({ content }: { content: unknown }) => {
+/**
+ * The media page's video player and playlist. Studio's Video block passes its
+ * own `videos`; the media page leaves them out and shows the ones above.
+ */
+export const MediaVideoPlayer = ({ content, videos: given }: { content?: unknown; videos?: { title: string; url: string }[] }) => {
   const { t } = pageCopy(content, pageContent)
-  const videosWithThumbnails = defaultVideos.map((video, i) => ({
-    ...video,
-    title: t(`media_video_${i + 1}_title`)
-  }))
+  const videosWithThumbnails = given
+    ? given.map((video) => {
+        const videoId = getVideoId(video.url)
+        return { ...video, thumbnail: videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '/default-thumbnail.jpg' }
+      })
+    : defaultVideos.map((video, i) => ({
+        ...video,
+        title: t(`media_video_${i + 1}_title`)
+      }))
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)

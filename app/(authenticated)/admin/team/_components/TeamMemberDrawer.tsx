@@ -1,7 +1,7 @@
 'use client'
 
 import { TeamMember } from '@prisma/client'
-import { TEAM_MEMBER_ROLES } from '@/app/lib/constants/team-member.constants'
+import { TEAM_MEMBER_ROLES } from '@/lib/constants/team-member.constants'
 import { DrawerShell } from '../../_components/DrawerShell'
 import { DrawerBody } from '../../_components/drawer'
 import { DrawerFormFooter } from '../../_components/DrawerFormFooter'

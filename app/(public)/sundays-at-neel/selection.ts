@@ -1,5 +1,5 @@
-import { isSunday } from '@/app/lib/utils/date.utils'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { isSunday } from '@/lib/utils/date.utils'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 
 /** The series is every Sunday performance at Neel Performing Arts Center. */
 const VENUE_MATCH = 'neel'

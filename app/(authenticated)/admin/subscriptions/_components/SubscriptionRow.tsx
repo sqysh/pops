@@ -2,9 +2,9 @@
 
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
-import { COL, STATUS_LABEL, TYPE_LABEL } from '@/app/lib/constants/subscription.constants'
-import { ISubscription } from '@/app/types/entities/subscription.types'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import { COL, STATUS_LABEL, TYPE_LABEL } from '@/lib/constants/subscription.constants'
+import { ISubscription } from '@/types/entities/subscription.types'
+import { formatDate } from '@/lib/utils/date.utils'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 import type { Tone } from '@/app/(authenticated)/admin/_components/tones'
 

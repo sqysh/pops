@@ -1,7 +1,7 @@
 import prisma from '@/prisma/client'
 import TeamClient from './TeamClient'
 import { Suspense } from 'react'
-import { requireStaffPage } from '@/app/lib/auth/guards'
+import { requireStaffPage } from '@/lib/auth/guards'
 
 export default async function TeamPage() {
   await requireStaffPage()

@@ -2,23 +2,27 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import type { Testimonial } from '@prisma/client'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 
 interface TestimonialsBlockProps {
-  testimonials: Testimonial[]
+  testimonials: (Pick<Testimonial, 'id' | 'quote' | 'author' | 'title'> & { isPublished?: boolean })[]
   content?: unknown
+  text?: { id: string; eyebrow: string; heading: string }
 }
 
-export function TestimonialsBlock({ testimonials, content }: TestimonialsBlockProps) {
+/** The home page's testimonials: one quote at a time, with arrows, dots and a count. */
+export function TestimonialsBlock({ testimonials, content, text }: TestimonialsBlockProps) {
   const { t } = pageCopy(content, pageContent)
+  const headingId = text?.id ?? 'testimonials-heading'
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
 
-  const published = testimonials.filter((t) => t.isPublished)
+  // Studio hands over published testimonials only
+  const published = testimonials.filter((t) => t.isPublished !== false)
 
   if (!published.length) return null
 
@@ -41,7 +45,7 @@ export function TestimonialsBlock({ testimonials, content }: TestimonialsBlockPr
   }
 
   return (
-    <section className="bg-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden" aria-labelledby="testimonials-heading">
+    <section className="bg-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden" aria-labelledby={headingId}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <motion.div
@@ -53,14 +57,14 @@ export function TestimonialsBlock({ testimonials, content }: TestimonialsBlockPr
         >
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="w-8 h-px bg-blaze" aria-hidden="true" />
-            <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{t('testimonials_eyebrow')}</span>
+            <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{text?.eyebrow ?? t('testimonials_eyebrow')}</span>
             <div className="w-8 h-px bg-blaze" aria-hidden="true" />
           </div>
           <h2
-            id="testimonials-heading"
+            id={headingId}
             className="font-c-infant font-bold text-4xl sm:text-5xl uppercase tracking-wide text-white"
           >
-            {t('testimonials_heading')}
+            {text?.heading ?? t('testimonials_heading')}
           </h2>
         </motion.div>
 

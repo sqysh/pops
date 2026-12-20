@@ -1,0 +1,284 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Block, DroppedBlock, PageDocument } from '@/lib/studio/document'
+import type { TakeDown } from '@/lib/studio/publishing'
+import { BLOCKS } from '@/lib/studio/registry'
+import { BlockLibrary } from './_components/panel/BlockLibrary'
+import { BlockSettings } from './_components/panel/BlockSettings'
+import { HistoryPanel } from './_components/panel/HistoryPanel'
+import { useVersionPreview } from './_components/panel/useVersionPreview'
+import { Navigator } from './_components/panel/Navigator'
+import { ConflictBanner, DroppedNotice, SmallScreen, Toast, VersionBar, type ToastMessage } from './_components/Notices'
+import { AddToMenuDialog } from './_components/publish/AddToMenuDialog'
+import { ProblemsBanner } from './_components/publish/ProblemsBanner'
+import { PublishButton } from './_components/publish/PublishButton'
+import { PublishConfirm } from './_components/publish/PublishConfirm'
+import { usePublishing } from './_components/publish/usePublishing'
+import { DEVICES, TopBar, type Device } from './_components/TopBar'
+import { SITE_PAGES_LIST } from './_components/fields/ui'
+import { duplicateBlock, insertBlock, moveBlock, nudgeBlock, removeBlock, toggleHidden, updateBlock } from './_components/operations'
+import { useCanvasLink } from './_components/canvas/useCanvasLink'
+import { send, type BlockAction } from './_components/protocol'
+import { useAutosave } from './_components/useAutosave'
+import { useHistory } from './_components/useHistory'
+
+interface Props {
+  slug: string
+  title: string
+  path: string
+  doc: PageDocument
+  revision: number
+  sitePaths: string[]
+  /** Blocks in the stored draft that couldn't be read and were left out. */
+  dropped: DroppedBlock[]
+  /** What visitors see now, while the page is live in Studio. */
+  published: PageDocument | null
+  /** Whether the page is Studio's (live or offline) rather than the site's old built-in page. */
+  inStudio: boolean
+  /** One of the site's own pages, rather than one made in Studio. */
+  builtIn: boolean
+  takeDown: TakeDown
+}
+
+/** Typing in a field keeps the field's own undo, and a dialog keeps Escape to close itself; the editor's shortcuts apply everywhere else. */
+const isTyping = (target: EventTarget | null) => !!(target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"], dialog')
+
+/** Studio's page editor, laid out like Elementor: the panel on the left, the page in the middle, the Navigator on the right. */
+export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, inStudio, builtIn, takeDown }: Props) {
+  const { doc, docRef, commit, undo, redo, canUndo, canRedo } = useHistory(initialDoc)
+  const { save, publish } = useAutosave({ slug, doc, docRef, revision })
+
+  const [selected, setSelected] = useState<string | null>(null)
+  const [panel, setPanel] = useState<'library' | 'block' | 'history'>('library')
+  const [navigator, setNavigator] = useState(true)
+  const [device, setDevice] = useState<Device>('desktop')
+  const [toast, setToast] = useState<ToastMessage | null>(null)
+  const clearToast = useCallback(() => setToast(null), [])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const canvas = () => frame.current?.contentWindow
+
+  const publishing = usePublishing({ slug, path, doc, published, inStudio, builtIn, takeDown, publish, notify: setToast })
+  const versions = useVersionPreview({ slug, commit, notify: setToast })
+  const { preview, close: closePreview } = versions
+
+  /* ── Changing the page ── */
+
+  const select = useCallback((id: string | null, scroll = false) => {
+    setSelected(id)
+    setPanel(id ? 'block' : 'library')
+    closePreview()
+    send(frame.current?.contentWindow, { kind: 'select', id, scroll })
+  }, [closePreview])
+
+  /** Adds a block at `index`, or below the selected block, or at the end. */
+  const add = useCallback(
+    (type: string, index?: number) => {
+      const current = docRef.current
+      const at = index ?? (selected ? current.blocks.findIndex((b) => b.id === selected) + 1 : current.blocks.length)
+      const { doc: next, id } = insertBlock(current, type, at)
+      commit(next)
+      select(id, true)
+    },
+    [commit, docRef, select, selected]
+  )
+
+  const act = useCallback(
+    (action: BlockAction, id: string) => {
+      const current = docRef.current
+      if (action === 'up' || action === 'down') commit(nudgeBlock(current, id, action === 'up' ? -1 : 1))
+      if (action === 'hide') commit(toggleHidden(current, id))
+      if (action === 'duplicate') {
+        const { doc: next, id: copy } = duplicateBlock(current, id)
+        commit(next)
+        if (copy) select(copy, true)
+      }
+      if (action === 'delete') {
+        const name = BLOCKS[current.blocks.find((b) => b.id === id)?.type ?? '']?.name ?? 'Block'
+        commit(removeBlock(current, id))
+        if (selected === id) select(null)
+        setToast({ message: `${name} deleted.`, undo: true })
+      }
+    },
+    [commit, docRef, select, selected]
+  )
+
+  const onKey = useCallback(
+    (key: string, meta: boolean, shift: boolean) => {
+      // a saved version on show can't be changed; Escape goes back to the draft
+      if (preview) return key === 'Escape' ? closePreview() : undefined
+      const k = key.toLowerCase()
+      if (meta && k === 'z') return shift ? redo() : undo()
+      if (meta && k === 'y') return redo()
+      if (meta && k === 'd' && selected) return act('duplicate', selected)
+      if ((key === 'Delete' || key === 'Backspace') && selected) return act('delete', selected)
+      if (key === 'Escape') select(null)
+    },
+    [act, closePreview, preview, redo, select, selected, undo]
+  )
+
+  /* ── Talking to the canvas ── */
+
+  const fromCanvas = useCallback((id: string | null) => {
+    setSelected(id)
+    setPanel(id ? 'block' : 'library')
+  }, [])
+  useCanvasLink({ frame, doc, version: preview?.doc ?? null, selected, onSelect: fromCanvas, onAction: act, onDrop: add, onKey })
+
+  // the same shortcuts while the panel has focus (the canvas forwards its own)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTyping(e.target)) return
+      const meta = e.metaKey || e.ctrlKey
+      const ours = (meta && ['z', 'y', 'd'].includes(e.key.toLowerCase())) || ((e.key === 'Delete' || e.key === 'Backspace') && selected) || e.key === 'Escape'
+      if (!ours) return
+      e.preventDefault()
+      onKey(e.key, meta, e.shiftKey)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onKey, selected])
+
+  /* ── Drawing ── */
+
+  const block = doc.blocks.find((b) => b.id === selected) ?? null
+  const editing = panel === 'block' && block
+  const heading = editing ? `Edit ${BLOCKS[block.type]?.name}` : panel === 'history' ? 'History' : 'Add a block'
+  const toggleHistory = () => {
+    select(null)
+    if (panel !== 'history') setPanel('history')
+  }
+  const changeBlock = (change: (b: Block) => Block, group: string) => {
+    if (block) commit(updateBlock(docRef.current, block.id, change), group)
+  }
+
+  return (
+    <div className="fixed inset-0 flex flex-col bg-neutral-200 font-sans text-sm text-neutral-900">
+      <datalist id={SITE_PAGES_LIST}>
+        {sitePaths.map((p) => (
+          <option key={p} value={p} />
+        ))}
+      </datalist>
+
+      <TopBar
+        slug={slug}
+        title={title}
+        path={path}
+        save={save}
+        live={publishing.live}
+        libraryOpen={panel === 'library'}
+        onLibrary={() => select(null)}
+        navigatorOpen={navigator}
+        onNavigator={() => setNavigator((v) => !v)}
+        historyOpen={panel === 'history'}
+        onHistory={toggleHistory}
+        canUndo={canUndo && !preview}
+        canRedo={canRedo && !preview}
+        onUndo={undo}
+        onRedo={redo}
+        device={device}
+        onDevice={setDevice}
+        publish={
+          <PublishButton
+            label={publishing.label}
+            busy={publishing.busy}
+            disabled={!!preview || save.state === 'conflict'}
+            onPublish={publishing.requestPublish}
+            {...publishing.menu}
+          />
+        }
+      />
+      {save.state === 'conflict' && <ConflictBanner by={save.by} at={save.at} />}
+      {publishing.problems.length > 0 && (
+        <ProblemsBanner problems={publishing.problems} onShow={(id) => select(id, true)} onClose={publishing.closeProblems} />
+      )}
+      {preview && (
+        <VersionBar
+          version={preview.version}
+          dropped={preview.dropped}
+          onRestore={() => {
+            versions.restore()
+            setSelected(null)
+          }}
+          onBack={closePreview}
+        />
+      )}
+      <DroppedNotice dropped={dropped} />
+
+      <div className="flex min-h-0 flex-1">
+        <aside aria-label={heading} className="flex w-90 shrink-0 flex-col border-r border-neutral-300 bg-white">
+          <div className="flex h-10 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-700">{heading}</h2>
+            {(editing || panel === 'history') && (
+              <button type="button" onClick={() => select(null)} className="text-xs font-medium text-sky-700 hover:underline">
+                {editing ? 'All blocks' : 'Close'}
+              </button>
+            )}
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {editing ? (
+              <BlockSettings
+                key={block.id}
+                block={block}
+                theme={doc.theme}
+                takenAnchors={doc.blocks.filter((b) => b.id !== block.id && b.anchor).map((b) => b.anchor)}
+                onChange={changeBlock}
+                onDuplicate={() => act('duplicate', block.id)}
+                onToggleHidden={() => act('hide', block.id)}
+                onDelete={() => act('delete', block.id)}
+              />
+            ) : panel === 'history' ? (
+              <HistoryPanel
+                slug={slug}
+                live={publishing.live}
+                publishes={publishing.publishes}
+                previewing={preview?.version.id ?? null}
+                opening={versions.opening}
+                onPreview={versions.show}
+              />
+            ) : (
+              <BlockLibrary theme={doc.theme} onAdd={(type) => add(type)} onDragStart={() => undefined} onDragEnd={() => send(canvas(), { kind: 'dragEnd' })} />
+            )}
+          </div>
+        </aside>
+
+        <main className="flex min-w-0 flex-1 justify-center overflow-hidden bg-neutral-300">
+          <iframe
+            ref={frame}
+            src={`/admin/studio/${encodeURIComponent(slug)}/canvas`}
+            title={`${title} as visitors will see it`}
+            className={`h-full bg-black transition-[width] duration-300 ${device === 'desktop' ? '' : 'shadow-xl'}`}
+            style={{ width: DEVICES.find((d) => d.key === device)!.width }}
+          />
+        </main>
+
+        {navigator && (
+          <Navigator
+            blocks={doc.blocks}
+            selected={selected}
+            onSelect={(id) => select(id, true)}
+            onMove={(id, to) => commit(moveBlock(docRef.current, id, to))}
+            onNudge={(id, by) => commit(nudgeBlock(docRef.current, id, by))}
+            onToggleHidden={(id) => act('hide', id)}
+            onClose={() => setNavigator(false)}
+          />
+        )}
+      </div>
+
+      {publishing.confirming && (
+        <PublishConfirm
+          confirming={publishing.confirming}
+          title={title}
+          path={path}
+          hasSwitch={builtIn && takeDown.offline}
+          offlineShows={takeDown.offlineShows}
+          onConfirm={publishing.confirm}
+          onCancel={publishing.cancel}
+        />
+      )}
+      {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
+      {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
+      <SmallScreen slug={slug} />
+    </div>
+  )
+}

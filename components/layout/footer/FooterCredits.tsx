@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ChevronUp } from 'lucide-react'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import type { pageCopy } from '@/lib/page-content/copy'
 
 type Copy = ReturnType<typeof pageCopy>['t']
 

@@ -1,12 +1,12 @@
-import { deleteTestimonial } from '@/app/lib/actions/super/deleteTestimonial'
-import { createTestimonial } from '@/app/lib/actions/testimonial/createTestimonial'
-import { updateTestimonial } from '@/app/lib/actions/testimonial/updateTestimonial'
+import { deleteTestimonial } from '@/lib/actions/super/deleteTestimonial'
+import { createTestimonial } from '@/lib/actions/testimonial/createTestimonial'
+import { updateTestimonial } from '@/lib/actions/testimonial/updateTestimonial'
 import { Testimonial } from '@prisma/client'
 import { useState } from 'react'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { FormError, FormField, FormInput, FormTextarea, FormToggle } from '@/app/(authenticated)/admin/_components/FormField'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { DangerZone } from '@/app/(authenticated)/admin/_components/DangerZone'
 
 interface FormData {

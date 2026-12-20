@@ -37,6 +37,14 @@ const nextConfig: NextConfig = {
     ]
     return [
       { source: '/:path*', headers: security },
+      // the Studio editor draws the page it edits in a frame; only this site may frame it (later rules win)
+      {
+        source: '/admin/studio/:slug/canvas',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" }
+        ]
+      },
       ...['/videos', '/images', '/mp3'].map((folder) => ({ source: `${folder}/:path*`, headers: week }))
     ]
   },

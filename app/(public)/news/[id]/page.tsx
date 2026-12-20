@@ -1,11 +1,11 @@
 import NewsDetailsClient from '@/app/(public)/news/[id]/NewsDetailsClient'
 import prisma from '@/prisma/client'
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPage } from '@/lib/actions/page/getPage'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { pageMetadata, summarize } from '@/app/lib/config/seo'
-import { JsonLd } from '@/app/lib/layout/JsonLd'
-import { newsArticleJsonLd } from '@/app/lib/config/structured-data'
+import { pageMetadata, summarize } from '@/lib/config/seo'
+import { JsonLd } from '@/lib/layout/JsonLd'
+import { newsArticleJsonLd } from '@/lib/config/structured-data'
 
 type Props = { params: Promise<{ id: string }> }
 

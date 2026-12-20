@@ -1,9 +1,9 @@
 import TeamMemberClient from '@/app/(public)/_components/TeamMemberClient'
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPage } from '@/lib/actions/page/getPage'
 import prisma from '@/prisma/client'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { pageMetadata, summarize } from '@/app/lib/config/seo'
+import { pageMetadata, summarize } from '@/lib/config/seo'
 
 type Props = { params: Promise<{ id: string }> }
 

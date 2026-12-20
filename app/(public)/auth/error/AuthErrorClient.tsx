@@ -4,9 +4,9 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { AlertTriangle, Clock, Shield, Mail, Lock, ArrowLeft } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { enter } from '@/app/lib/constants/motion'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/auth-error'
+import { enter } from '@/lib/constants/motion'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/auth-error'
 
 /** Title and message for a sign in error code. Pass no content to get the default
  *  (English) wording, e.g. for logs. */

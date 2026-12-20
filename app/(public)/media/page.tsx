@@ -1,7 +1,10 @@
-import { getPhotoGalleryImages } from '@/app/lib/actions/photo-gallery-image/getPhotoGalleryImages'
-import { getPage } from '@/app/lib/actions/page/getPage'
+import { getPhotoGalleryImages } from '@/lib/actions/photo-gallery-image/getPhotoGalleryImages'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioPage } from '@/components/studio/StudioPage'
 import { MediaClient } from './MediaClient'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'Media',
@@ -10,6 +13,9 @@ export const metadata = pageMetadata({
 })
 
 export default async function MediaPage() {
+  const studio = await getStudioDocument('media')
+  if (studio) return <StudioPage doc={studio.doc} slug="media" preview={studio.preview} live={await getLiveData(studio.doc)} />
+
   const [photoGalleryImages, page] = await Promise.all([getPhotoGalleryImages(), getPage('media')])
   return <MediaClient photoGalleryImages={photoGalleryImages} content={page?.content} />
 }

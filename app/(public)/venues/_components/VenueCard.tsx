@@ -2,9 +2,9 @@
 
 import { motion } from 'framer-motion'
 import Picture from '@/components/common/Picture'
-import { REVEAL_VIEWPORT, enter } from '@/app/lib/constants/motion'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/venues'
+import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/venues'
 import { VenueDetails } from './VenueDetails'
 import { VenueSeatMap } from './VenueSeatMap'
 

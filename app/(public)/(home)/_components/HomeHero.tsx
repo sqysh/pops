@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
-import { enter } from '@/app/lib/constants/motion'
+import { enter } from '@/lib/constants/motion'
 import { ArrowRightIcon } from 'lucide-react'
 import Link from 'next/link'
 import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 
-export function HomeHero({ content }: { content?: unknown }) {
+/** Wording in place of the home page's, from Studio's Hero block. A blank button label hides the button. */
+export interface HomeHeroText {
+  heading: string
+  subheading: string
+  button: { label: string; href: string }
+}
+
+export function HomeHero({ content, text }: { content?: unknown; text?: HomeHeroText }) {
   const shouldReduceMotion = useReducedMotion()
   const { paused } = useMotionPaused()
 
@@ -31,7 +38,8 @@ export function HomeHero({ content }: { content?: unknown }) {
   const [videoPlaying, setVideoPlaying] = useState(false)
 
   const { t } = pageCopy(content, pageContent)
-  const heading = t('hero_heading')
+  const heading = text?.heading ?? t('hero_heading')
+  const button = text?.button ?? { label: t('hero_btnText'), href: '/concerts' }
 
   return (
     // visible in the page's HTML: fading the whole hero in from nothing hid it until the scripts had run
@@ -131,7 +139,7 @@ export function HomeHero({ content }: { content?: unknown }) {
           >
             <span className="sr-only">{heading}</span>
             <span aria-hidden="true" className="text-blaze-text uppercase tracking-[0.3em]">
-              {t('hero_subheading')}
+              {text?.subheading ?? t('hero_subheading')}
             </span>
           </motion.p>
 
@@ -144,6 +152,7 @@ export function HomeHero({ content }: { content?: unknown }) {
           />
 
           {/* CTA */}
+          {button.label && button.href && (
           <motion.div
             initial={{ y: 12 }}
             animate={{ y: 0 }}
@@ -156,8 +165,8 @@ export function HomeHero({ content }: { content?: unknown }) {
               className="inline-block"
             >
               <Link
-                href="/concerts"
-                aria-label={t('hero_concerts_link_label')}
+                href={button.href}
+                aria-label={text ? undefined : t('hero_concerts_link_label')}
                 className="group inline-flex items-center gap-2 bg-blaze hover:bg-blazehover text-white font-changa uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black cursor-pointer"
                 style={{
                   fontSize: 'clamp(0.65rem, 1.5vw, 0.875rem)',
@@ -173,11 +182,12 @@ export function HomeHero({ content }: { content?: unknown }) {
                     />
                   }
                   spinnerClass="w-4 h-4 shrink-0"
-                  label={<span>{t('hero_btnText')}</span>}
+                  label={<span>{button.label}</span>}
                 />
               </Link>
             </motion.div>
           </motion.div>
+          )}
         </div>
 
         {/* Scroll indicator */}

@@ -1,13 +1,13 @@
 'use client'
 
 import { motion, useMotionValue, useTransform } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import Picture from '@/components/common/Picture'
 import { useEffect } from 'react'
 import { FloatingParticles } from '@/components/layout/FloatingParticles'
 import Link from 'next/link'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 import { LinkSpinner } from '@/components/common/LinkBody'
 
 // Wording for each concert lives in the page content (season_concert_<n>_name/_date).
@@ -20,14 +20,47 @@ const CONCERTS = [
   { n: 6, image: '/images/season-5.jpg' }
 ]
 
-export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: boolean; content?: unknown }) {
+// two across on phones and four on wide screens; a shorter lineup (CueBox drops concerts once they're over) fills its row instead of leaving gaps
+const COLUMNS: Record<number, string> = { 1: 'grid-cols-1 max-w-sm mx-auto', 2: 'grid-cols-2', 3: 'grid-cols-3' }
+
+export interface LineupConcert {
+  name: string
+  date: string
+  image: string
+  /** Where the card goes (the concert on /concerts), or null while that page isn't live. */
+  href: string | null
+}
+
+/** Wording in place of the home page's, from Studio's Concerts block (season lineup). */
+export interface LineupText {
+  eyebrow: string
+  titleImage: string
+  titleAlt: string
+  taglines: string[]
+  intro: string
+  heading: string
+}
+
+interface Props {
+  concertsPageLive?: boolean
+  content?: unknown
+  /** CueBox's concerts, from Studio; the home page's own four otherwise. */
+  concerts?: LineupConcert[]
+  text?: LineupText
+}
+
+/** The home page's season: the fire backdrop, the season's title artwork and gold lines, then a card per concert. */
+export function SeasonDates({ concertsPageLive, content, concerts: given, text }: Props) {
   const { t, list } = pageCopy(content, pageContent)
 
-  const concerts = CONCERTS.map(({ n, image }) => ({
-    name: t(`season_concert_${n}_name`),
-    date: t(`season_concert_${n}_date`),
-    image
-  }))
+  const concerts: LineupConcert[] =
+    given ??
+    CONCERTS.map(({ n, image }) => {
+      const name = t(`season_concert_${n}_name`)
+      return { name, date: t(`season_concert_${n}_date`), image, href: concertsPageLive ? `/concerts?ref=${name}` : null }
+    })
+  const taglines = text?.taglines ?? list('season_taglines')
+  const titleImage = text ? text.titleImage : '/images/like-no-other.png'
 
   const scrollY = useMotionValue(0)
   const bgY = useTransform(scrollY, [0, 953], ['0%', '20%'])
@@ -89,9 +122,10 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             transition={enter()}
             className="font-changa text-sm uppercase tracking-[0.4em] text-blaze-text mb-6"
           >
-            {t('season_eyebrow')}
+            {text?.eyebrow ?? t('season_eyebrow')}
           </motion.h2>
 
+          {titleImage && (
           <motion.div
             initial={{ y: 12 }}
             whileInView={{ y: 0 }}
@@ -100,15 +134,16 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             className="mb-8"
           >
             <Picture
-              src="/images/like-no-other.png"
-              alt={t('season_title_image_alt')}
+              src={titleImage}
+              alt={text?.titleAlt ?? t('season_title_image_alt')}
               className="w-full h-full max-w-lg mx-auto"
               quality={75}
             />
           </motion.div>
+          )}
 
           <div className="flex flex-col items-center gap-1 mb-8">
-            {list('season_taglines').map((line, i) => (
+            {taglines.map((line, i) => (
               <motion.h2
                 key={i}
                 initial={{ x: -12 }}
@@ -138,7 +173,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             transition={enter(0.1)}
             className="font-lato text-sm text-white/80 max-w-lg mx-auto leading-relaxed"
           >
-            {t('season_intro')}
+            {text?.intro ?? t('season_intro')}
           </motion.p>
         </div>
       </div>
@@ -155,7 +190,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             className="flex items-center gap-3 mb-8"
           >
             <div className="w-6 h-px bg-blaze" aria-hidden="true" />
-            <h3 className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text">{t('season_lineup_heading')}</h3>
+            <h3 className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text">{text?.heading ?? t('season_lineup_heading')}</h3>
           </motion.div>
 
           <motion.div
@@ -163,7 +198,7 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
             whileInView={{ y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={enter()}
-            className="grid grid-cols-2 990:grid-cols-4 gap-px bg-white/10"
+            className={`grid gap-px bg-white/10 ${COLUMNS[concerts.length] ?? 'grid-cols-2 990:grid-cols-4'}`}
           >
             {concerts.map((concert, i) => {
               const card = (
@@ -184,10 +219,10 @@ export function SeasonDates({ concertsPageLive, content }: { concertsPageLive?: 
                 </>
               )
 
-              return concertsPageLive ? (
+              return concert.href ? (
                 <Link
                   key={i}
-                  href={`/concerts?ref=${concert.name}`}
+                  href={concert.href}
                   aria-label={t('season_concert_link_label', { name: concert.name })}
                   className="relative overflow-hidden bg-black group aspect-3/4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                 >

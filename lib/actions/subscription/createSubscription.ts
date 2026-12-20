@@ -1,0 +1,53 @@
+'use server'
+
+import { ISubscription, ISubscriptionInput } from '@/types/entities/subscription.types'
+import { serialize, validate } from '../../utils/subscription.utils'
+import prisma from '@/prisma/client'
+import { createLog } from '@/lib/utils/logHelper'
+import { ActionResult } from '@/types/common.types'
+import { requireStaff, deniedResult } from '@/lib/auth/guards'
+import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
+
+export async function createSubscription(input: ISubscriptionInput): Promise<ActionResult<ISubscription>> {
+  const gate = await requireStaff()
+  if (gate.ok === false) return deniedResult(gate)
+
+  const actor = gate.name
+
+  const validationError = validate(input)
+  if (validationError) return { success: false, error: validationError }
+
+  // Drop empty tier rows so blanks don't render on the public page
+  const pricingTiers = input.pricingTiers
+    .map((t) => ({ label: t.label.trim(), price: t.price.trim() }))
+    .filter((t) => t.label || t.price)
+
+  try {
+    const created = await prisma.subscription.create({
+      data: {
+        name: input.name.trim(),
+        type: input.type,
+        status: input.status,
+        isVisible: input.isVisible,
+        publicUrl: input.publicUrl.trim(),
+        cueboxEditUrl: input.cueboxEditUrl.trim(),
+        tagline: input.tagline.trim() || null,
+        description: input.description.trim() || null,
+        pricingTiers
+      }
+    })
+
+    await createLog('INFO', 'Subscription created', {
+      id: created.id,
+      name: created.name,
+      by: actor
+    })
+
+    refreshPublicPages()
+
+    return { success: true, data: serialize(created) }
+  } catch (err) {
+    await createLog('ERROR', 'createSubscription failed', { error: String(err) })
+    return { success: false, error: 'Failed to create subscription' }
+  }
+}

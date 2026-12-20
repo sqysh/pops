@@ -8,8 +8,8 @@ import SCFNeel2ndHalf from '@/app/(public)/venues/_components/SCFNeel2ndHalf'
 import OperaHouseMezzAndBalc from '@/app/(public)/venues/_components/OperaHouseMezzAndBalc'
 import OperaHouseMainFloor from '@/app/(public)/venues/_components/OperaHouseMainFloor'
 import ParrishHsSeatmap from './ParrishHsSeatmap'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/venues'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/venues'
 import { EMPTY_SEAT, SeatInfo, type SVGSeatProps } from './SeatInfo'
 
 function SeatSectionHeading({ id, children }: { id: string; children: React.ReactNode }) {

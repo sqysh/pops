@@ -1,4 +1,4 @@
-import { CampApplicationFormInput } from '@/app/lib/schemas/camp-application.schema'
+import { CampApplicationFormInput } from '@/lib/schemas/camp-application.schema'
 
 export type FieldName = keyof CampApplicationFormInput
 

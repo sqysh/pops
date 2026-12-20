@@ -1,25 +1,32 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/app/lib/constants/motion'
+import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/home'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/home'
 import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
+import type { SectionText } from './SponsorsBlock'
 
-export function NewsBlock({ news, content }: { news: News[]; content?: unknown }) {
+type Article = Pick<News, 'id' | 'title' | 'excerpt' | 'imageUrl'> & { createdAt: Date | string; isPublished?: boolean }
+
+/** The home page's latest news: the newest article large, the next two beside it. */
+export function NewsBlock({ news, content, text }: { news: Article[]; content?: unknown; text?: SectionText }) {
   const { t } = pageCopy(content, pageContent)
-  const published = news.filter((n) => n.isPublished).slice(0, 3)
+  // Studio hands over published articles only
+  const published = news.filter((n) => n.isPublished !== false).slice(0, 3)
+  const headingId = text?.id ?? 'news-heading'
+  const all = text ? text.all : { label: t('news_all_link_text'), href: '/news' }
 
   if (!published.length) return null
 
   const [featured, ...rest] = published
 
   return (
-    <section className="bg-neutral-950 py-24 sm:py-32 px-4 990:px-12 xl:px-4" aria-labelledby="news-heading">
+    <section className="bg-neutral-950 py-24 sm:py-32 px-4 990:px-12 xl:px-4" aria-labelledby={headingId}>
       <div className="max-w-[320px] 430:max-w-130 760:max-w-xl 990:max-w-200 1200:max-w-screen-1160 1590:max-w-300 mx-auto">
         {/* Header */}
         <motion.div
@@ -32,23 +39,25 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-6 h-px bg-blaze" aria-hidden="true" />
-              <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{t('news_eyebrow')}</span>
+              <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{text?.eyebrow ?? t('news_eyebrow')}</span>
             </div>
             <h2
-              id="news-heading"
+              id={headingId}
               className="font-c-infant font-bold text-4xl sm:text-5xl uppercase tracking-wide text-white leading-none"
             >
-              {t('news_heading')}
+              {text?.heading ?? t('news_heading')}
             </h2>
           </div>
-          <Link
-            href="/news"
-            aria-label={t('news_all_link_label')}
-            className="group inline-flex items-center gap-3 font-heebo text-sm uppercase tracking-[0.25em] text-blaze-text hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze shrink-0"
-          >
-            {t('news_all_link_text')}
-            <div className="w-6 h-px bg-blaze group-hover:w-10 transition-all duration-300" aria-hidden="true" />
-          </Link>
+          {all && (
+            <Link
+              href={all.href}
+              aria-label={text ? undefined : t('news_all_link_label')}
+              className="group inline-flex items-center gap-3 font-heebo text-sm uppercase tracking-[0.25em] text-blaze-text hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze shrink-0"
+            >
+              {all.label}
+              <div className="w-6 h-px bg-blaze group-hover:w-10 transition-all duration-300" aria-hidden="true" />
+            </Link>
+          )}
         </motion.div>
 
         {/* Grid — featured large + two smaller */}
@@ -109,7 +118,7 @@ export function NewsBlock({ news, content }: { news: News[]; content?: unknown }
                         />
                       }
                       spinnerClass="w-3.5 h-3.5"
-                      label={t('news_read_more')}
+                      label={text?.readMore || t('news_read_more')}
                     />
                   </div>
                 </div>

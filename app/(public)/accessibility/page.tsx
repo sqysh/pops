@@ -1,8 +1,11 @@
 import { Fragment, type ReactNode } from 'react'
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/accessibility'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { StudioPage } from '@/components/studio/StudioPage'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/accessibility'
+import { pageMetadata } from '@/lib/config/seo'
+import { getLiveData } from '@/lib/actions/page/getLiveData'
 
 /** Puts elements where the wording has {name} markers, e.g. "pressing the {key} key". */
 const withParts = (text: string, parts: Record<string, ReactNode>) =>
@@ -12,6 +15,9 @@ const withParts = (text: string, parts: Record<string, ReactNode>) =>
   })
 
 const Accessibility = async () => {
+  const studio = await getStudioDocument('accessibility')
+  if (studio) return <StudioPage doc={studio.doc} slug="accessibility" preview={studio.preview} live={await getLiveData(studio.doc)} />
+
   const page = await getPage('accessibility')
   const { t, list } = pageCopy(page?.content, pageContent)
 

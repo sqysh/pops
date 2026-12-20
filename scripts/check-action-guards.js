@@ -24,7 +24,7 @@ const PUBLIC = {
   buildLogMessage: 'pure string formatting'
 }
 
-const GUARDS = /\b(requireStaff|requireAdmin|requireSuper)\(\)/
+const GUARDS = /\b(requireStaff|requireAdmin|requireSuper|requireStudio)\(\)/
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -53,7 +53,7 @@ const problems = []
 let checked = 0
 const seenPublic = new Set()
 
-for (const file of [...walk(join(root, 'app')), ...walk(join(root, 'components'))]) {
+for (const file of [...walk(join(root, 'app')), ...walk(join(root, 'lib')), ...walk(join(root, 'components'))]) {
   const source = readFileSync(file, 'utf8')
   if (!/^\s*['"]use server['"]/.test(source)) continue
 
@@ -69,7 +69,7 @@ for (const file of [...walk(join(root, 'app')), ...walk(join(root, 'components')
     const body = match[1] ? bodyFrom(source, match.index) : source.slice(match.index, match.index + 600)
     // the check has to come first: within the opening lines, before any work is done
     const opening = body.split('\n').slice(0, 8).join('\n')
-    if (!GUARDS.test(opening)) problems.push(`${relative(root, file)}: ${name}() has no guard (requireStaff/requireAdmin/requireSuper) and is not on the public list`)
+    if (!GUARDS.test(opening)) problems.push(`${relative(root, file)}: ${name}() has no guard (requireStaff/requireAdmin/requireSuper/requireStudio) and is not on the public list`)
   }
 }
 

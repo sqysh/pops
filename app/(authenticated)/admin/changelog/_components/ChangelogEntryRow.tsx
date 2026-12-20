@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-import type { ChangeType, ChangelogEntry } from '@/app/lib/constants/changelog.constants'
+import type { ChangeType, ChangelogEntry } from '@/lib/constants/changelog.constants'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 

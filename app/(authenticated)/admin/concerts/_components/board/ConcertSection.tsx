@@ -1,5 +1,5 @@
 import { ExternalLink, AlertTriangle } from 'lucide-react'
-import { CUEBOX_ORG_ID } from '@/app/lib/constants/cueBox.constants'
+import { CUEBOX_ORG_ID } from '@/lib/constants/cueBox.constants'
 import { CELL_PAD, Dot, ROW, STATUS_DOT, STATUS_LABEL, formatDay, formatTime } from './shared'
 import type { ConcertRow } from './rows'
 

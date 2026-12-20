@@ -5,17 +5,17 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { motion } from 'framer-motion'
-import { enter, stagger } from '@/app/lib/constants/motion'
+import { enter, stagger } from '@/lib/constants/motion'
 import { LayoutDashboard, Menu, Pause, Play } from 'lucide-react'
-import { SiteSetting } from '@prisma/client'
-import { getNavigationLinks, NavigationLinksProps } from '@/app/utils/navigation.utils'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/navigation'
-import { useHeaderAtTop } from '@/app/lib/hooks/useHeaderAtTop'
+import { getNavigationLinks, NavigationLinksProps } from '@/lib/utils/navigation.utils'
+import type { MenuBreakpoint, ShownHeaderItem } from '@/lib/studio/menus'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/navigation'
+import { useHeaderAtTop } from '@/lib/hooks/useHeaderAtTop'
 import LogoSVG from './LogoSVG'
 import { useAppStore } from '@/stores/useAppStore'
 import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 
 const NAV_LINK =
   'relative group font-changa text-sm uppercase tracking-[0.2em] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm'
@@ -23,6 +23,20 @@ const NAV_LINK =
 const FLANK = 'absolute left-0 right-0 top-1/2 h-px bg-white transition-transform duration-300 ease-in-out'
 
 const slug = (text: string) => text.toLowerCase().replace(/\s+/g, '-')
+
+/**
+ * From which screen width the full menu shows (and the menu button and the staff
+ * slot follow it): narrower screens use the drawer. Menus picks the width from how
+ * long the menu is (headerBreakpoint); each is written out so Tailwind keeps it.
+ */
+const HEADER_BREAKPOINT: Record<MenuBreakpoint, { menu: string; button: string; slot: string }> = {
+  1315: { menu: 'hidden 1315:flex', button: '1315:hidden', slot: 'hidden 1315:flex' },
+  1400: { menu: 'hidden 1400:flex', button: '1400:hidden', slot: 'hidden 1400:flex' },
+  1590: { menu: 'hidden 1590:flex', button: '1590:hidden', slot: 'hidden 1590:flex' },
+  1690: { menu: 'hidden 1690:flex', button: '1690:hidden', slot: 'hidden 1690:flex' },
+  2300: { menu: 'hidden 2300:flex', button: '2300:hidden', slot: 'hidden 2300:flex' },
+  never: { menu: 'hidden', button: '', slot: 'hidden' }
+}
 
 interface HeaderNavLinkProps {
   link: NavigationLinksProps
@@ -55,11 +69,13 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
     >
       <Link
         href={link.linkKey ?? ''}
+        target={link.isExternal ? '_blank' : undefined}
+        rel={link.isExternal ? 'noopener noreferrer' : undefined}
         aria-current={link.active ? 'page' : undefined}
         aria-expanded={hasDropdown ? isOpen : undefined}
         aria-controls={hasDropdown && isOpen ? dropdownId : undefined}
         className={`${NAV_LINK} ${hasDropdown ? 'cursor-default' : 'cursor-pointer'} ${
-          link.isBubblesBash
+          link.gold
             ? 'text-[#d4af37] hover:text-[#f4d03f]'
             : link.active
               ? 'text-white'
@@ -108,15 +124,16 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
 }
 
 interface HeaderProps {
-  campApplicationsSetting?: SiteSetting['value']
-  concertsPageLive?: SiteSetting['value']
-  bubblesBashTitle?: string | null
+  /** The header menu from Studio → Menus, as visitors see it now. */
+  menu: ShownHeaderItem[]
+  breakpoint: MenuBreakpoint
   navContent?: unknown
 }
 
-export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashTitle, navContent = [] }: HeaderProps) {
+export function Header({ menu, breakpoint, navContent = [] }: HeaderProps) {
   const path = usePathname()
-  const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
+  const navLinks = getNavigationLinks(path, menu)
+  const widths = HEADER_BREAKPOINT[breakpoint] ?? HEADER_BREAKPOINT[1315]
   const [openTextKey, setOpenTextKey] = useState('')
   // a menu left open while its page loaded closes once the new page arrives
   const [shownPath, setShownPath] = useState(path)
@@ -144,8 +161,8 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           </Link>
         </motion.div>
 
-        {/* the full menu needs about 1260px (1310px with the staff Dashboard icon); narrower windows use the drawer */}
-        <div className="hidden 1315:flex items-center gap-x-5 h-full">
+        {/* today's full menu needs about 1260px (1310px with the staff Dashboard icon); narrower windows use the drawer */}
+        <div className={`${widths.menu} items-center gap-x-5 h-full`}>
           {navLinks.map((link, i) => (
             <motion.div
               key={link.textKey}
@@ -167,7 +184,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
           {/* Staff only. Sign-in is only known once the page is running, so on wide screens the slot is
               kept for everyone: otherwise the menu links in the middle would slide over when it appears.
               Narrower screens have nothing beside this group, so nothing moves there. */}
-          <div className={`${isStaff ? 'flex' : 'hidden 1315:flex'} w-11 h-11 items-center justify-center`}>
+          <div className={`${isStaff ? 'flex' : widths.slot} w-11 h-11 items-center justify-center`}>
             {isStaff && (
               <Link
                 href="/admin/dashboard"
@@ -199,7 +216,7 @@ export function Header({ campApplicationsSetting, concertsPageLive, bubblesBashT
             type="button"
             onClick={() => open()}
             aria-label={t('nav_header_menu_button_label')}
-            className="w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text 1315:hidden transition-colors duration-300 rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+            className={`w-11 h-11 flex items-center justify-center text-white/70 hover:text-blaze-text ${widths.button} transition-colors duration-300 rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze`}
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>

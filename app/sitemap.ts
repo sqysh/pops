@@ -2,8 +2,10 @@ export const dynamic = 'force-dynamic'
 
 import { MetadataRoute } from 'next'
 import prisma from '@/prisma/client'
-import { BUBBLES_BASH_SETTING_KEY } from '@/app/lib/constants/bubbles-bash.constants'
-import { SITE_URL } from '@/app/lib/config/seo'
+import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
+import { PAGE_CONTENT } from '@/lib/constants/page-content'
+import { bubblesBashLive } from '@/lib/utils/bubbles-bash.utils'
+import { SITE_URL } from '@/lib/config/seo'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
@@ -99,13 +101,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // pages that come from the database; a database hiccup must not take the sitemap down with it
-  const [news, team, bubblesBash, pageDates] = await Promise.all([
+  const [news, team, bashSetting, bashPage, pageDates] = await Promise.all([
     prisma.news.findMany({ where: { isPublished: true }, select: { id: true, updatedAt: true } }).catch(() => []),
     prisma.teamMember
       .findMany({ where: { isPublished: true }, select: { id: true, role: true, updatedAt: true } })
       .catch(() => []),
     prisma.siteSetting.findUnique({ where: { key: BUBBLES_BASH_SETTING_KEY } }).catch(() => null),
-    prisma.page.findMany({ select: { slug: true, updatedAt: true } }).catch(() => [])
+    prisma.page
+      .findUnique({ where: { slug: BUBBLES_BASH_SLUG }, select: { mode: true, published: true, title: true, trashedAt: true } })
+      .catch(() => null),
+    prisma.page
+      .findMany({ select: { slug: true, path: true, mode: true, updatedAt: true, publishedAt: true, trashedAt: true } })
+      .catch(() => [])
   ])
 
   const savedAt = new Map<string, Date>(pageDates.map((page) => [page.slug, page.updatedAt] as const))
@@ -114,12 +121,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return date ? { lastModified: date } : {}
   }
 
+  // pages made in Studio, once published (the site's own pages are listed above)
+  const builtIn = new Set(PAGE_CONTENT.map((p) => p.slug))
+  const studioPages = pageDates.filter((p) => p.path && p.mode === 'BLOCKS' && p.publishedAt && !p.trashedAt && !builtIn.has(p.slug))
+
   const teamFolder: Record<string, string> = { MUSICIAN: 'musicians', STAFF: 'staff', BOARD_MEMBER: 'board-members' }
 
   return [
     ...staticPages.map((page) => ({ ...page, ...datedBySlug(page.url) })),
     { url: `${baseUrl}/news`, ...datedBySlug(`${baseUrl}/news`), changeFrequency: 'weekly' as const, priority: 0.7 },
-    ...(bubblesBash?.value
+    ...(bubblesBashLive(bashSetting, bashPage)
       ? [
           {
             url: `${baseUrl}/bubbles-bash`,
@@ -129,6 +140,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           }
         ]
       : []),
+    ...studioPages.map((page) => ({
+      url: `${baseUrl}${page.path}`,
+      lastModified: page.publishedAt!,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7
+    })),
     ...news.map((article) => ({
       url: `${baseUrl}/news/${article.id}`,
       lastModified: article.updatedAt,

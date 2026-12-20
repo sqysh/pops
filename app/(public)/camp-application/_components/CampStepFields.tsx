@@ -1,10 +1,10 @@
 import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form'
 import { AnimatePresence, motion } from 'framer-motion'
-import { variants } from '@/app/lib/constants/camp-application.constants'
+import { variants } from '@/lib/constants/camp-application.constants'
 import { FormField, FormInput, FormSelect, FormToggle } from '@/app/(public)/_components/form'
-import { CampApplicationFormInput, CampApplicationFormValues, SKILL_LEVELS } from '@/app/lib/schemas/camp-application.schema'
+import { CampApplicationFormInput, CampApplicationFormValues, SKILL_LEVELS } from '@/lib/schemas/camp-application.schema'
 import { COLS, LAST_STEP, STEP_ROWS } from '../_constants/camp-application.constants'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import type { pageCopy } from '@/lib/page-content/copy'
 
 type Copy = ReturnType<typeof pageCopy>
 

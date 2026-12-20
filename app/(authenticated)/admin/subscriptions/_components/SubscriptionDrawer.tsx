@@ -1,8 +1,8 @@
 'use client'
 
 import { ExternalLink, Plus, Trash2 } from 'lucide-react'
-import { STATUS_SELECT_OPTIONS, TYPE_SELECT_OPTIONS } from '@/app/lib/constants/subscription.constants'
-import { ISubscription, SubscriptionStatus, SubscriptionType } from '@/app/types/entities/subscription.types'
+import { STATUS_SELECT_OPTIONS, TYPE_SELECT_OPTIONS } from '@/lib/constants/subscription.constants'
+import { ISubscription, SubscriptionStatus, SubscriptionType } from '@/types/entities/subscription.types'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { DrawerBody } from '@/app/(authenticated)/admin/_components/drawer'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'

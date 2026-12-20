@@ -1,9 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
 import { Download, ExternalLink } from 'lucide-react'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/advertise-with-us'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/advertise-with-us'
 import { SectionLabel } from '@/app/(public)/_components/SectionLabel'
 
 const BENEFITS = ['reach', 'recognition', 'alignment', 'visibility', 'special_invitations', 'who_benefits']
@@ -196,12 +197,12 @@ export const AdvertiseWithUsClient = ({ data }: { data?: unknown }) => {
                     <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
 
-                  <a
+                  <Link
                     href="/contact"
                     className="inline-flex items-center justify-center px-7 py-3.5 border border-white/15 hover:border-blaze/40 hover:bg-blaze/5 text-white font-changa text-sm uppercase tracking-[0.2em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                   >
                     {t('advertise_cta_secondary_label')}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </section>

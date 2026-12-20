@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { mergePageContent } from '../app/lib/page-content/merge.ts'
+import { mergePageContent } from '../lib/page-content/merge.ts'
 import prisma from '../prisma/client.ts'
 
 // Makes sure every page the code reads has a row and every field it reads
@@ -15,7 +15,7 @@ import prisma from '../prisma/client.ts'
 
 const dryRun = process.argv.includes('--dry-run')
 const tag = dryRun ? '[dry run] ' : ''
-const dir = new URL('../app/lib/constants/page-content/', import.meta.url)
+const dir = new URL('../lib/constants/page-content/', import.meta.url)
 
 /** Rows saved under an old slug before a page moved. Carried over, wording and all. */
 const RENAMED = { 'bubble-bash': 'bubbles-bash' }

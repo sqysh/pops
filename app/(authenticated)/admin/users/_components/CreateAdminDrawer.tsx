@@ -1,11 +1,11 @@
-import { createAdminUser } from '@/app/lib/actions/user/createAdminUser'
+import { createAdminUser } from '@/lib/actions/user/createAdminUser'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { ShieldCheck } from 'lucide-react'
 import { FormError, FormField, FormInput } from '@/app/(authenticated)/admin/_components/FormField'
 import { DrawerFormFooter } from '@/app/(authenticated)/admin/_components/DrawerFormFooter'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 
 export function CreateAdminDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '' })

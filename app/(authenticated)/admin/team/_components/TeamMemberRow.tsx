@@ -2,8 +2,8 @@
 
 import { GripVertical, Pencil } from 'lucide-react'
 import type { TeamMember } from '@prisma/client'
-import { COL } from '@/app/lib/constants/team-member.constants'
-import { Role } from '@/app/types/entities/team-member'
+import { COL } from '@/lib/constants/team-member.constants'
+import { Role } from '@/types/entities/team-member'
 import type { TeamDrag } from './useTeamOrder'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 

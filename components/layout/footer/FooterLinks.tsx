@@ -3,24 +3,13 @@
 import Link from 'next/link'
 import { Phone, MapPin, Mail, ArrowRight } from 'lucide-react'
 import { LinkSpinner } from '@/components/common/LinkBody'
-import type { pageCopy } from '@/app/lib/page-content/copy'
+import type { pageCopy } from '@/lib/page-content/copy'
+import type { ShownFooterColumn } from '@/lib/studio/menus'
 
 type Copy = ReturnType<typeof pageCopy>['t']
 
-/** The link columns: contact, quick links, the season and getting involved. */
-export function FooterLinks({
-  t,
-  footerLinks,
-  footerLinksSeason,
-  footerLinksGetInvolved,
-  bubblesBashTitle
-}: {
-  t: Copy
-  footerLinks: { text: string; href: string }[]
-  footerLinksSeason: { text: string; href: string }[]
-  footerLinksGetInvolved: { text: string; href: string }[]
-  bubblesBashTitle?: string | null
-}) {
+/** The footer's columns: contact, then the link columns from Studio → Menus. */
+export function FooterLinks({ t, columns }: { t: Copy; columns: ShownFooterColumn[] }) {
   return (
     <>
       {/* ── Tier 2 — Links ─────────────────────────────────────────────── */}
@@ -70,101 +59,36 @@ export function FooterLinks({
                 </li>
               </ul>
             </div>
-            {/* Quick links */}
-            <nav aria-label={t('footer_quick_links_label')} className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                <span className="font-changa text-[9px] uppercase tracking-[0.3em] text-blaze-text">
-                  {t('footer_quick_links_title')}
-                </span>
-              </div>
-              <ul role="list" className="flex flex-col gap-2.5">
-                {footerLinks.map(({ text, href }, i) => (
-                  <li key={i} className="flex items-center gap-2 group">
-                    <ArrowRight
-                      className="w-2.5 h-2.5 text-blaze/40 group-hover:text-blaze transition-colors shrink-0"
-                      aria-hidden="true"
-                    />
-                    <Link
-                      href={href}
-                      target={href.startsWith('http') ? '_blank' : undefined}
-                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
-                    >
-                      {text}
-                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            {/* Season */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                <span className="font-changa text-[9px] uppercase tracking-[0.3em] text-blaze-text">
-                  {t('footer_season_title')}
-                </span>
-              </div>
-              <ul className="flex flex-col gap-2.5">
-                {footerLinksSeason.map(({ text, href }) => (
-                  <li key={text} className="flex items-center gap-2 group">
-                    <ArrowRight
-                      className="w-2.5 h-2.5 text-blaze/40 group-hover:text-blaze transition-colors shrink-0"
-                      aria-hidden="true"
-                    />
-                    <Link
-                      href={href}
-                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
-                    >
-                      {text}
-                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
-                    </Link>
-                  </li>
-                ))}
-                {bubblesBashTitle && (
-                  <li className="flex items-center gap-2 group">
-                    <ArrowRight
-                      className="w-2.5 h-2.5 text-gold/60 group-hover:text-gold transition-colors shrink-0"
-                      aria-hidden="true"
-                    />
-                    <Link
-                      href="/bubbles-bash"
-                      className="relative font-lato text-sm text-gold hover:text-gold-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
-                    >
-                      {bubblesBashTitle}
-                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </div>
-            {/* Get Involved */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
-                <span className="font-changa text-[9px] uppercase tracking-[0.3em] text-blaze-text">
-                  {t('footer_involved_title')}
-                </span>
-              </div>
-              <ul className="flex flex-col gap-2.5">
-                {footerLinksGetInvolved.map(({ text, href }) => (
-                  <li key={text} className="flex items-center gap-2 group">
-                    <ArrowRight
-                      className="w-2.5 h-2.5 text-blaze/40 group-hover:text-blaze transition-colors shrink-0"
-                      aria-hidden="true"
-                    />
-                    <Link
-                      href={href}
-                      className="relative font-lato text-sm text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
-                    >
-                      {text}
-                      <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* The link columns, from Studio → Menus */}
+            {columns.map((column, c) => (
+              <nav key={c} aria-label={column.title || t('footer_quick_links_label')} className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-px bg-blaze shrink-0" aria-hidden="true" />
+                  <span className="font-changa text-[9px] uppercase tracking-[0.3em] text-blaze-text">{column.title}</span>
+                </div>
+                <ul role="list" className="flex flex-col gap-2.5">
+                  {column.links.map((link, i) => (
+                    <li key={i} className="flex items-center gap-2 group">
+                      <ArrowRight
+                        className={`w-2.5 h-2.5 transition-colors shrink-0 ${link.gold ? 'text-gold/60 group-hover:text-gold' : 'text-blaze/40 group-hover:text-blaze'}`}
+                        aria-hidden="true"
+                      />
+                      <Link
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noopener noreferrer' : undefined}
+                        className={`relative font-lato text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze ${
+                          link.gold ? 'text-gold hover:text-gold-light' : 'text-white/60 hover:text-white'
+                        }`}
+                      >
+                        {link.label}
+                        <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
       </div>

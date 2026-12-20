@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 
 interface Particle {
   x: number

@@ -6,7 +6,8 @@ export const MusiciansClient = ({ data, content }: { data: any; content?: unknow
   const sortedMusicians = [...data].sort((a, b) => a.displayOrder - b.displayOrder)
 
   return (
-    <div id="main-content">
+    // the grid draws the page's <main id="main-content">; a second one here would confuse "skip to content"
+    <div>
       <TeamMemberGrid content={content} teamMembers={sortedMusicians} headingId="musicians-heading" role="musicians" />
     </div>
   )

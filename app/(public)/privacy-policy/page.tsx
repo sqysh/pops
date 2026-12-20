@@ -1,8 +1,11 @@
 import { Fragment, type ReactNode } from 'react'
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/privacy-policy'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { StudioPage } from '@/components/studio/StudioPage'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/privacy-policy'
+import { pageMetadata } from '@/lib/config/seo'
+import { getLiveData } from '@/lib/actions/page/getLiveData'
 
 /** Puts links where the wording has {name} markers, e.g. "contact us at {email}". */
 const withLinks = (text: string, links: Record<string, ReactNode>) =>
@@ -12,6 +15,9 @@ const withLinks = (text: string, links: Record<string, ReactNode>) =>
   })
 
 const PrivacyPolicy = async () => {
+  const studio = await getStudioDocument('privacy-policy')
+  if (studio) return <StudioPage doc={studio.doc} slug="privacy-policy" preview={studio.preview} live={await getLiveData(studio.doc)} />
+
   const page = await getPage('privacy-policy')
   const { t, list } = pageCopy(page?.content, pageContent)
   const today = new Date()

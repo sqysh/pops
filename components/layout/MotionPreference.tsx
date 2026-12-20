@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { useAppStore, MOTION_STORAGE_KEY } from '@/stores/useAppStore'
-import { useMotionPaused } from '@/app/lib/hooks/useMotionPaused'
+import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
 
 /**
  * Applies the visitor's motion choice to the page: CSS animations pause through

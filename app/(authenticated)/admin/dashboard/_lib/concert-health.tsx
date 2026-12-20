@@ -1,4 +1,4 @@
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 
 export interface PerformanceView extends CueBoxEventInstance {
   /** A patron sees a performance only when the concert AND the performance

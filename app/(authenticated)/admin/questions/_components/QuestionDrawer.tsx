@@ -1,9 +1,9 @@
 'use client'
 
-import { sendQuestionReply } from '@/app/lib/actions/question/sendQuestionReply'
-import { deleteQuestion } from '@/app/lib/actions/question/deleteQuestion'
-import { markQuestionAsResponded } from '@/app/lib/actions/question/markQuestionAsResponded'
-import { IQuestion } from '@/app/types/entities/question'
+import { sendQuestionReply } from '@/lib/actions/question/sendQuestionReply'
+import { deleteQuestion } from '@/lib/actions/question/deleteQuestion'
+import { markQuestionAsResponded } from '@/lib/actions/question/markQuestionAsResponded'
+import { IQuestion } from '@/types/entities/question'
 import { useState } from 'react'
 import { DrawerShell } from '@/app/(authenticated)/admin/_components/DrawerShell'
 import { FormError, FormField, FormTextarea } from '@/app/(authenticated)/admin/_components/FormField'
@@ -19,9 +19,9 @@ import {
   MetaField,
   ReadonlyBlock
 } from '@/app/(authenticated)/admin/_components/drawer'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { MailCheck, Trash2 } from 'lucide-react'
-import { formatDate, formatTime } from '@/app/lib/utils/date.utils'
+import { formatDate, formatTime } from '@/lib/utils/date.utils'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export function QuestionDrawer({

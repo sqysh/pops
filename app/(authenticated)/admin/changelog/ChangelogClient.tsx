@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { LinkBody } from '@/components/common/LinkBody'
-import { CHANGELOG, type ChangeType } from '@/app/lib/constants/changelog.constants'
+import { CHANGELOG, type ChangeType } from '@/lib/constants/changelog.constants'
 import { ChangelogEntryRow, TYPE_CONFIG } from './_components/ChangelogEntryRow'
 
 // ─── ChangelogClient ──────────────────────────────────────────────────────────

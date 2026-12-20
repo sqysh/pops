@@ -17,8 +17,8 @@ import {
   X
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { PageConflict, updatePageContent } from '@/app/lib/actions/page/updatePageContent'
-import useSoundEffect from '@/app/lib/hooks/useSoundEffect'
+import { PageConflict, updatePageContent } from '@/lib/actions/page/updatePageContent'
+import useSoundEffect from '@/lib/hooks/useSoundEffect'
 import { FormField, FormInput, FormTextarea, LABEL } from '@/app/(authenticated)/admin/_components/FormField'
 
 type Value = string | string[]
@@ -40,6 +40,8 @@ export interface EditorPage {
   fields: EditorField[]
   /** Stored on the page but not read by the website any more. */
   unused: { id: string; label: string; value: string }[]
+  /** Wording on this page that has moved elsewhere, said where. */
+  notice?: string | null
 }
 
 const TRAILING_SECTIONS = ['Form Labels', 'Form Messages', 'Image Descriptions', 'Screen Reader Text']
@@ -463,6 +465,13 @@ export default function PageContentEditorClient({ pages, slug }: { pages: Editor
                     className="pl-9"
                   />
                 </label>
+              )}
+
+              {selectedPage.notice && (
+                <div role="note" className="flex items-start gap-2 border border-sky-300 bg-sky-50 px-4 py-3 text-sky-950 leading-relaxed">
+                  <EyeOff className="w-4 h-4 shrink-0 mt-0.5 text-sky-700" aria-hidden="true" />
+                  <span>{selectedPage.notice}</span>
+                </div>
               )}
 
               {selectedPage.fields.length === 0 && (

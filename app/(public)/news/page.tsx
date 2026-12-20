@@ -1,7 +1,10 @@
 import PublicNewsClient from '@/app/(public)/news/PublicNewsClient'
 import prisma from '@/prisma/client'
-import { getPage } from '@/app/lib/actions/page/getPage'
-import { pageMetadata } from '@/app/lib/config/seo'
+import { getPage } from '@/lib/actions/page/getPage'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
+import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioPage } from '@/components/studio/StudioPage'
+import { pageMetadata } from '@/lib/config/seo'
 
 export const metadata = pageMetadata({
   title: 'News',
@@ -10,6 +13,9 @@ export const metadata = pageMetadata({
 })
 
 export default async function NewsPage() {
+  const studio = await getStudioDocument('news')
+  if (studio) return <StudioPage doc={studio.doc} slug="news" preview={studio.preview} live={await getLiveData(studio.doc)} />
+
   const [news, page] = await Promise.all([
     prisma.news
       .findMany({

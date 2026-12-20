@@ -1,9 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { COL } from '@/app/lib/constants/question.constants'
-import { IQuestion } from '@/app/types/entities/question'
-import { formatDate } from '@/app/lib/utils/date.utils'
+import { COL } from '@/lib/constants/question.constants'
+import { IQuestion } from '@/types/entities/question'
+import { formatDate } from '@/lib/utils/date.utils'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 export function QuestionRow({

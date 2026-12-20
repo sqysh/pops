@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { AlertTriangle, ClipboardList, MessageSquare } from 'lucide-react'
-import { CueBoxEvent, CueBoxEventInstance } from '@/app/types/cuebox.types'
+import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { buildConcertViews, nextBookable, readClientNow, readServerNow, subscribeToNothing } from './_lib/concert-health'
 import { AudiencePanel } from './_components/AudiencePanel'
 import { ContentPanel } from './_components/ContentPanel'

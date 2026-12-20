@@ -1,8 +1,8 @@
 'use client'
 
 import CompactPageHero from '@/app/(public)/_components/CompactPageHero'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/venues'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/venues'
 
 import { VenueCard } from './_components/VenueCard'
 

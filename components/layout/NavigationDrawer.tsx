@@ -1,17 +1,17 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { SiteSetting } from '@prisma/client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Heart, X } from 'lucide-react'
 
 import { LinkSpinner } from '@/components/common/LinkBody'
-import { getNavigationLinks } from '@/app/utils/navigation.utils'
+import { getNavigationLinks } from '@/lib/utils/navigation.utils'
+import type { ShownHeaderItem } from '@/lib/studio/menus'
 import Picture from '@/components/common/Picture'
 import { useAppStore } from '@/stores/useAppStore'
-import { pageCopy } from '@/app/lib/page-content/copy'
-import { pageContent } from '@/app/lib/constants/page-content/navigation'
+import { pageCopy } from '@/lib/page-content/copy'
+import { pageContent } from '@/lib/constants/page-content/navigation'
 
 /**
  * Every link in the menu has to be on screen at once, so a row's height follows the
@@ -21,18 +21,12 @@ const ROW =
   'flex items-center gap-2 py-[clamp(0.2rem,1.1dvh,0.7rem)] px-2 font-changa tracking-wide uppercase text-[clamp(0.8125rem,1.7dvh,0.9375rem)] leading-tight transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset'
 
 interface NavigationDrawerProps {
-  campApplicationsSetting?: SiteSetting['value']
-  concertsPageLive?: SiteSetting['value']
-  bubblesBashTitle?: string | null
+  /** The header menu from Studio → Menus, as visitors see it now. */
+  menu: ShownHeaderItem[]
   navContent?: unknown
 }
 
-const NavigationDrawer = ({
-  campApplicationsSetting,
-  concertsPageLive,
-  bubblesBashTitle,
-  navContent = []
-}: NavigationDrawerProps) => {
+const NavigationDrawer = ({ menu, navContent = [] }: NavigationDrawerProps) => {
   const path = usePathname()
   const navigationDrawerOpen = useAppStore((s) => s.navigationDrawerOpen)
   const closeDrawer = useAppStore((s) => s.closeNavigationDrawer)
@@ -81,7 +75,7 @@ const NavigationDrawer = ({
     closeDrawer()
   }, [path, closeDrawer])
   const { t } = pageCopy(navContent, pageContent)
-  const navLinks = getNavigationLinks(path, concertsPageLive, campApplicationsSetting, navContent, bubblesBashTitle)
+  const navLinks = getNavigationLinks(path, menu)
 
   return (
     <>
@@ -148,7 +142,9 @@ const NavigationDrawer = ({
                   <Link
                     onClick={link.active ? closeDrawer : undefined}
                     href={link.linkKey}
-                    className={`${ROW} ${link.isBubblesBash ? 'text-gold' : link.active ? 'text-blaze-text' : 'text-white'}`}
+                    target={link.isExternal ? '_blank' : undefined}
+                    rel={link.isExternal ? 'noopener noreferrer' : undefined}
+                    className={`${ROW} ${link.gold ? 'text-gold' : link.active ? 'text-blaze-text' : 'text-white'}`}
                   >
                     {link.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                     {link.textKey}
@@ -176,6 +172,8 @@ const NavigationDrawer = ({
                         <Link
                           onClick={obj.active ? closeDrawer : undefined}
                           href={obj.linkKey}
+                          target={obj.isExternal ? '_blank' : undefined}
+                          rel={obj.isExternal ? 'noopener noreferrer' : undefined}
                           className={`${ROW} ${obj.active ? 'text-blaze-text' : 'text-white/80'}`}
                         >
                           {obj.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}

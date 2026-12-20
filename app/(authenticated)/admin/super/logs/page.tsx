@@ -1,5 +1,5 @@
 import LogsClient from '@/app/(authenticated)/admin/super/logs/LogsClient'
-import { requireSuperPage } from '@/app/lib/auth/guards'
+import { requireSuperPage } from '@/lib/auth/guards'
 import prisma from '@/prisma/client'
 
 export default async function SuperLogsPage() {

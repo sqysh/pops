@@ -2,10 +2,10 @@
 
 import { motion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
-import { acknowledgeApplication } from '@/app/lib/actions/camp-applications/acknowledgeApplication'
-import { COL } from '@/app/lib/constants/camp-application.constants'
-import { CampApplicationWithRelations } from '@/app/types/entities/camp-application'
-import { formatDate, formatTime } from '@/app/lib/utils/date.utils'
+import { acknowledgeApplication } from '@/lib/actions/camp-applications/acknowledgeApplication'
+import { COL } from '@/lib/constants/camp-application.constants'
+import { CampApplicationWithRelations } from '@/types/entities/camp-application'
+import { formatDate, formatTime } from '@/lib/utils/date.utils'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 
 const STATUS = {
