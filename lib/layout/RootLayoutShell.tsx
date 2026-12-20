@@ -7,6 +7,7 @@ import { toggleHeaderFooter } from '@/lib/utils/string.functions'
 import Footer from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import NavigationDrawer from '@/components/layout/NavigationDrawer'
+import { SqyshFeedback } from '@/components/layout/SqyshFeedback'
 import type { MenuBreakpoint, ShownFooterColumn, ShownHeaderItem } from '@/lib/studio/menus'
 import { FooterDataParsed } from '@/types/footer.types'
 import { PageField } from '@/types/page.types'
@@ -49,6 +50,8 @@ export default function RootLayoutShell({
         {showChrome && site('header', <Header menu={menus.header} breakpoint={menus.breakpoint} navContent={navContent} />)}
         {children}
         {showChrome && site('footer', <Footer data={footerData} columns={menus.footer} />)}
+        {/* Sqysh in the corner of the public pages; not in Studio's editor, which has its own */}
+        {showChrome && !editing && <SqyshFeedback />}
       </div>
     </MotionConfig>
   )

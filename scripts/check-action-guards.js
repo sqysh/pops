@@ -12,6 +12,7 @@ const root = new URL('..', import.meta.url).pathname
 const PUBLIC = {
   createCampApplication: 'public camp application form',
   createQuestion: 'public contact form',
+  sendSiteFeedback: 'the public Sqysh widget, emailed to Sqysh; bot checks and a per-IP limit',
   subscribeToMailchimp: 'public newsletter form',
   logAuthError: 'the login page reports sign-in problems before anyone is signed in',
   getSubscriptions: 'public subscription packages, read-only',
