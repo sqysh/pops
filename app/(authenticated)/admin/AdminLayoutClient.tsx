@@ -17,7 +17,6 @@ import {
   PanelsTopLeft,
   Quote,
   Repeat,
-  Settings,
   Theater,
   UserCog,
   Users
@@ -49,7 +48,6 @@ const SECTIONS = [
   { label: 'Gallery', href: '/admin/gallery', Icon: Image },
   { label: 'Events', href: '/admin/events', Icon: Calendar },
   { label: 'Testimonials', href: '/admin/testimonials', Icon: Quote },
-  { label: 'Settings', href: '/admin/settings', Icon: Settings },
   { label: 'Changelog', href: '/admin/changelog', Icon: History }
 ]
 
