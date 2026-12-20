@@ -70,8 +70,9 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
   const count = (status: StudioPageRow['status']) => pages.filter((p) => p.status === status).length
   const trashed = count('trash')
   // like WordPress, All leaves out the Trash, which has its own tab
-  const shown = filtered.filter((p) => (statusFilter === 'ALL' ? p.status !== 'trash' : p.status === statusFilter))
+  // an emptied Trash has no tab, so the list goes back to every page (the rows as well as the tabs)
   const filter = trashed === 0 && statusFilter === 'trash' ? 'ALL' : statusFilter
+  const shown = filtered.filter((p) => (filter === 'ALL' ? p.status !== 'trash' : p.status === filter))
 
   return (
     <>
@@ -124,7 +125,7 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
         empty={
           <TableEmptyState
             noun="pages"
-            isFiltered={isFiltered || statusFilter !== 'ALL'}
+            isFiltered={isFiltered || filter !== 'ALL'}
             onClear={() => {
               clearFilters()
               setStatusFilter('ALL')

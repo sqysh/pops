@@ -81,7 +81,7 @@ export function BlockLibrary({
       ))}
       {!groups.length && <p className="text-sm text-neutral-500">No blocks match “{query}”.</p>}
       <p className="border-t border-neutral-200 pt-3 text-xs leading-snug text-neutral-500">
-        More blocks (photo grids, people, FAQs and more) are added here as the site learns to draw them.
+        More blocks (quotes, questions and answers, schedules and dividers) are added here as the site learns to draw them.
       </p>
     </div>
   )

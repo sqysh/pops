@@ -138,7 +138,8 @@ export function TableShell({
       )}
 
       {/* Column headers + scrollable rows */}
-      <div className="flex-1 min-h-0 overflow-auto">
+      {/* relative, so text hidden for screen readers inside the rows stays in this box instead of stretching the page (the window then scrolled, showing black below the admin) */}
+      <div className="relative flex-1 min-h-0 overflow-auto">
         <div className="w-full min-w-max 990:min-w-0">
           <div
             className={`sticky top-0 z-10 grid ${colClass} items-center gap-3 px-4 py-2 border-b border-neutral-300 bg-neutral-100`}
