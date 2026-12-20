@@ -240,6 +240,14 @@ model Page {
   trashedAt DateTime?
   trashedBy String?
 
+  // Studio can put a page live, or take it offline, at a set time (lib/studio/schedule.ts does it when due).
+  // A scheduled publish puts the draft as it is then live; doing either by hand clears that schedule.
+  publishAt    DateTime?
+  publishAtBy  String?
+  offlineAt    DateTime?
+  offlineAtBy  String?
+  scheduleNote String? // why a scheduled change didn't happen, shown in the editor until it's rescheduled or done by hand
+
   versions PageVersion[]
 }
 

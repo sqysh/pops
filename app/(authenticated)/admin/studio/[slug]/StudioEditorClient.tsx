@@ -17,6 +17,10 @@ import { ProblemsBanner } from './_components/publish/ProblemsBanner'
 import { PublishButton } from './_components/publish/PublishButton'
 import { PublishConfirm } from './_components/publish/PublishConfirm'
 import { usePublishing } from './_components/publish/usePublishing'
+import { useSchedule } from './_components/publish/useSchedule'
+import { ScheduleBar } from './_components/publish/ScheduleBar'
+import { ScheduleDialog } from './_components/publish/ScheduleDialog'
+import type { StudioSchedule } from '@/lib/actions/page/scheduleStudioPage'
 import { DEVICES, TopBar, type Device } from './_components/TopBar'
 import { SITE_PAGES_LIST } from './_components/fields/ui'
 import { duplicateBlock, insertBlock, moveBlock, nudgeBlock, removeBlock, toggleHidden, updateBlock } from './_components/operations'
@@ -46,6 +50,9 @@ interface Props {
   takeDown: TakeDown
   /** The site header and footer, edited here when selected. */
   site: SiteParts
+  /** When the page goes live and offline by itself, and why a scheduled change didn't happen. */
+  schedule: StudioSchedule
+  scheduleNote: string | null
 }
 
 /** Typing in a field keeps the field's own undo, and a dialog keeps Escape to close itself; the editor's shortcuts apply everywhere else. */
@@ -55,7 +62,7 @@ const isTyping = (target: EventTarget | null) => !!(target as HTMLElement | null
 const panelFor = (id: string | null) => (!id ? 'library' : sitePartOf(id) ? 'site' : 'block')
 
 /** Studio's page editor, laid out like Elementor: the panel on the left, the page in the middle, the Navigator on the right. */
-export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown, site }: Props) {
+export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown, site, schedule: initialSchedule, scheduleNote }: Props) {
   const { doc, docRef, commit, undo, redo, canUndo, canRedo } = useHistory(initialDoc)
   // a phone gets the phone layout (the parts in a list); null until the browser says which
   const computer = useIsComputer()
@@ -70,7 +77,19 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
   const frame = useRef<HTMLIFrameElement>(null)
   const canvas = () => frame.current?.contentWindow
 
-  const publishing = usePublishing({ slug, path, doc, published, builtIn, takeDown, publish, notify: setToast })
+  const scheduling = useSchedule({ slug, initial: initialSchedule, note: scheduleNote, notify: setToast })
+  const publishing = usePublishing({
+    slug,
+    path,
+    doc,
+    published,
+    builtIn,
+    takeDown,
+    publish,
+    notify: setToast,
+    onPublished: scheduling.published,
+    onTakenOffline: scheduling.takenOffline
+  })
   const versions = useVersionPreview({ slug, commit, notify: setToast })
   const { preview, close: closePreview } = versions
 
@@ -183,10 +202,18 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
       disabled={!!preview || save.state === 'conflict'}
       onPublish={publishing.requestPublish}
       {...publishing.menu}
+      onSchedule={scheduling.open}
     />
   )
   const banners = (
     <>
+      <ScheduleBar
+        schedule={scheduling.schedule}
+        note={scheduling.note}
+        live={publishing.live}
+        onChange={scheduling.open}
+        onRemove={() => void scheduling.save({ publishAt: null, offlineAt: null })}
+      />
       {save.state === 'conflict' && <ConflictBanner by={save.by} at={save.at} />}
       {publishing.problems.length > 0 && (
         <ProblemsBanner problems={publishing.problems} onShow={(id) => select(id, true)} onClose={publishing.closeProblems} />
@@ -219,6 +246,16 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         />
       )}
       {publishing.offerMenu && <AddToMenuDialog title={title} path={path} onClose={publishing.closeMenuOffer} notify={setToast} />}
+      {scheduling.editing && (
+        <ScheduleDialog
+          schedule={scheduling.schedule}
+          live={publishing.live}
+          canTakeOffline={takeDown.offline}
+          saving={scheduling.saving}
+          onSave={(change) => void scheduling.save(change)}
+          onCancel={scheduling.close}
+        />
+      )}
       {toast && <Toast toast={toast} onUndo={undo} onDone={clearToast} />}
     </>
   )

@@ -58,7 +58,11 @@ export async function publishStudioPage(slug: string, doc: unknown, revision: nu
           publishedAt: now,
           publishedBy: gate.name,
           // one of the site's own pages now shows its Studio version instead of the old one
-          mode: 'BLOCKS'
+          mode: 'BLOCKS',
+          // published by hand, so a time set to publish it later no longer applies
+          publishAt: null,
+          publishAtBy: null,
+          scheduleNote: null
         }
       })
       if (result.count === 0) return false
@@ -100,7 +104,8 @@ export async function takeStudioPageDown(slug: string): Promise<TakeDownResult> 
     .updateMany({
       where: { slug, mode: 'BLOCKS', published: { not: Prisma.DbNull } },
       // DbNull empties the column; a plain null would store the JSON value null
-      data: { published: Prisma.DbNull, publishedAt: null, publishedBy: null }
+      // taken offline by hand, so a time set to take it offline later no longer applies
+      data: { published: Prisma.DbNull, publishedAt: null, publishedBy: null, offlineAt: null, offlineAtBy: null }
     })
     .catch(() => null)
   if (!result) return { success: false, error: 'The page couldn’t be changed. Check your connection and try again.' }

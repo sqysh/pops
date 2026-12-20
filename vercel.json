@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "studio-schedule": {
+      "schedule": "* * * * *",
+      "path": "/api/studio/schedule",
+      "requestMethod": "GET"
+    }
+  }
+}

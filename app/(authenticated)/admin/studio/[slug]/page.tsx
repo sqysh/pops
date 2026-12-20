@@ -19,7 +19,10 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
 
   const [page, routed, site] = await Promise.all([
     prisma.page
-      .findUnique({ where: { slug }, select: { title: true, path: true, draft: true, draftRevision: true, trashedAt: true, mode: true, published: true } })
+      .findUnique({
+        where: { slug },
+        select: { title: true, path: true, draft: true, draftRevision: true, trashedAt: true, mode: true, published: true, publishAt: true, offlineAt: true, scheduleNote: true }
+      })
       .catch(() => null),
     prisma.page.findMany({ where: { path: { not: null } }, select: { path: true } }).catch(() => []),
     // the site header and footer, edited here when selected
@@ -56,6 +59,8 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
       builtIn={builtIn}
       takeDown={takeDownOptions(slug, builtIn)}
       site={site}
+      schedule={{ publishAt: page.publishAt?.toISOString() ?? null, offlineAt: page.offlineAt?.toISOString() ?? null }}
+      scheduleNote={page.scheduleNote}
     />
   )
 }

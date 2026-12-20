@@ -29,6 +29,8 @@ export default async function StudioPagesPage() {
           draftUpdatedAt: true,
           draftUpdatedBy: true,
           trashedAt: true,
+          publishAt: true,
+          offlineAt: true,
           trashedBy: true,
           updatedAt: true
         }
@@ -59,6 +61,8 @@ export default async function StudioPagesPage() {
       changes,
       builtIn: builtIn.has(slug),
       editedAt: (status === 'trash' ? row?.trashedAt : status === 'old' ? row?.updatedAt : row?.draftUpdatedAt)?.toISOString() ?? null,
+      publishAt: status === 'trash' ? null : (row?.publishAt?.toISOString() ?? null),
+      offlineAt: status === 'trash' ? null : (row?.offlineAt?.toISOString() ?? null),
       editedBy: status === 'trash' ? `Trashed by ${row?.trashedBy ?? 'someone'}` : status === 'old' ? null : editorName(row?.draftUpdatedBy ?? null)
     }
   })

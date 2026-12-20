@@ -21,10 +21,13 @@ interface Options {
   /** From useAutosave: null once saving has stopped over a conflict, which the editor already shows. */
   publish: () => Promise<{ result: PublishStudioPageResult | null; doc: PageDocument } | null>
   notify: (toast: ToastMessage) => void
+  /** After a publish, and a take-down, by hand (each clears that part of the page's schedule). */
+  onPublished?: () => void
+  onTakenOffline?: () => void
 }
 
 /** The page's live state and the steps that change it: publishing (after checking it's finished) and taking it offline. */
-export function usePublishing({ slug, path, doc, published: initialPublished, builtIn, takeDown, publish, notify }: Options) {
+export function usePublishing({ slug, path, doc, published: initialPublished, builtIn, takeDown, publish, notify, onPublished, onTakenOffline }: Options) {
   const [published, setPublished] = useState(initialPublished)
   const [checking, setChecking] = useState(false)
   const [confirming, setConfirming] = useState<Confirming>(null)
@@ -52,6 +55,7 @@ export function usePublishing({ slug, path, doc, published: initialPublished, bu
       setChecking(false)
       setPublished(sent.doc)
       setPublishes((n) => n + 1)
+      onPublished?.()
       notify({ message: live ? 'Updated. Visitors see the changes now.' : 'Published. Visitors can see the page now.', href: path })
       if (!live && !builtIn) setOfferMenu(true)
     } else if (result?.success === false && result.problems?.length) {
@@ -76,6 +80,7 @@ export function usePublishing({ slug, path, doc, published: initialPublished, bu
       return notify({ message: (result?.success === false && result.error) || 'The page couldn’t be changed. Check your connection and try again.' })
     }
     setPublished(null)
+    onTakenOffline?.()
     notify({ message: `Taken offline. Visitors now see ${takeDown.offlineShows} at ${path}.` })
   }
 

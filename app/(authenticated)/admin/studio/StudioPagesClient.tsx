@@ -21,6 +21,9 @@ export interface StudioPageRow {
   builtIn: boolean
   editedAt: string | null
   editedBy: string | null
+  /** When it goes live, and offline, by itself (set with Schedule in the editor). */
+  publishAt: string | null
+  offlineAt: string | null
 }
 
 /** A Studio page a new page can start as a copy of. */

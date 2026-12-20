@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition, type ReactNode } from 'react'
 import { deleteStudioPage, restoreStudioPage, trashStudioPage, type StudioTrashResult } from '@/lib/actions/page/trashStudioPage'
 import { formatDate } from '@/lib/utils/date.utils'
+import { scheduleWhen } from '@/lib/studio/schedule-text'
 import { StatusBadge } from '@/app/(authenticated)/admin/_components/StatusBadge'
 import type { StudioPageRow } from '../StudioPagesClient'
 
@@ -139,6 +140,12 @@ export function PageRow({ page, onNotice }: { page: StudioPageRow; onNotice: (me
       <div className="flex flex-col items-start gap-1">
         <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
         {page.changes && <span className="text-xs text-sky-800">Changes not published</span>}
+        {page.publishAt && (
+          <span className="text-xs text-violet-800">
+            {page.status === 'published' ? 'Changes go live' : 'Goes live'} {scheduleWhen(page.publishAt)}
+          </span>
+        )}
+        {page.offlineAt && <span className="text-xs text-violet-800">Goes offline {scheduleWhen(page.offlineAt)}</span>}
       </div>
 
       <div className="flex flex-col text-neutral-600 tabular-nums leading-5">

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, ExternalLink, Loader2 } from 'lucide-react'
+import { CalendarClock, ChevronDown, ExternalLink, Loader2 } from 'lucide-react'
 
 export type PublishLabel = 'Publish' | 'Update' | 'Published'
 
@@ -13,6 +13,8 @@ interface Props {
   /** The live page's address, while it is live. */
   liveHref: string | null
   onTakeOffline: (() => void) | null
+  /** Opens the schedule: when the page goes live, and offline, by itself. */
+  onSchedule: () => void
 }
 
 const ITEM = 'flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-neutral-100'
@@ -22,10 +24,11 @@ const ITEM = 'flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-neutra
  * "Update" once it is and has changed, and a quiet "Published" when what's
  * live is what's here. The arrow beside it holds the ways to take it down.
  */
-export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTakeOffline }: Props) {
+export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTakeOffline, onSchedule }: Props) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
-  const hasMenu = !!(liveHref || onTakeOffline)
+  // scheduling is always there, so the menu always is
+  const hasMenu = true
 
   useEffect(() => {
     if (!open) return
@@ -72,6 +75,9 @@ export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTa
 
       {open && (
         <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-64 rounded border border-neutral-200 bg-white py-1 text-sm text-neutral-900 shadow-xl">
+          <button type="button" role="menuitem" onClick={choose(onSchedule)} className={ITEM}>
+            <CalendarClock className="h-4 w-4 text-neutral-500" aria-hidden="true" /> Schedule…
+          </button>
           {liveHref && (
             <a role="menuitem" href={liveHref} target="_blank" rel="noopener" onClick={() => setOpen(false)} className={ITEM}>
               <ExternalLink className="h-4 w-4 text-neutral-500" aria-hidden="true" /> View the live page<span className="sr-only"> (opens in new tab)</span>
