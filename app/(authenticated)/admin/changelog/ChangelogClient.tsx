@@ -1,83 +1,90 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { LinkBody } from '@/components/common/LinkBody'
+import { useState } from 'react'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { CHANGELOG, type ChangeType } from '@/lib/constants/changelog.constants'
-import { ChangelogEntryRow, TYPE_CONFIG } from './_components/ChangelogEntryRow'
+import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../_components/table'
+import { CHANGELOG_COL, ChangelogEntryRow, releaseDate, TYPE_CONFIG } from './_components/ChangelogEntryRow'
 
-// ─── ChangelogClient ──────────────────────────────────────────────────────────
+const COLUMNS = [
+  { key: 'version', label: 'Version' },
+  { key: null, label: 'What changed' },
+  { key: null, label: 'Changes' },
+  { key: 'date', label: 'Date' }
+]
 
+const TYPES = Object.keys(TYPE_CONFIG) as ChangeType[]
+
+// each release with its changes' words to search, and its place in the list (newest first)
+const ROWS = CHANGELOG.map((entry, i) => ({ ...entry, order: CHANGELOG.length - i, words: entry.changes.map((c) => c.text).join(' ') }))
+
+const changesOf = (type: ChangeType) => CHANGELOG.reduce((n, e) => n + e.changes.filter((c) => c.type === type).length, 0)
+
+/** The admin's Changelog: what changed on the website in each release, newest first, like the admin's other lists. */
 export function ChangelogClient() {
+  const [typeFilter, setTypeFilter] = useState('ALL')
+
+  const { filtered, search, setSearch, sortKey, sortDir, toggleSort, clearFilters, isFiltered } = useTableFilter({
+    data: ROWS,
+    searchKeys: ['version', 'summary', 'words'],
+    defaultSortKey: 'version',
+    defaultSortDir: 'desc',
+    sortConfigs: {
+      version: { getValue: (e) => e.order },
+      date: { getValue: (e) => releaseDate(e.date).getTime() }
+    }
+  })
+
+  const shown = filtered.filter((e) => typeFilter === 'ALL' || e.changes.some((c) => c.type === typeFilter))
+
   return (
-    <div className="flex flex-col h-screen bg-bg-dark overflow-hidden">
-      {/* Header */}
-      <div className="bg-black shrink-0 border-b border-border-dark">
-        <div className="flex items-center justify-between px-4 py-2.5">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/admin/dashboard"
-              className="text-[10px] font-mono uppercase tracking-widest text-muted-dark hover:text-primary-dark transition-colors"
-            >
-              <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-2" label="← Dashboard" />
-            </Link>
-            <div className="w-px h-3 bg-border-dark" aria-hidden="true" />
-            <span className="text-[10px] font-mono text-muted-dark uppercase tracking-widest">[ CHANGELOG ]</span>
-            <div className="w-px h-3 bg-border-dark" aria-hidden="true" />
-            <span className="text-[10px] font-mono text-muted-dark">{CHANGELOG.length} releases</span>
+    <TableShell
+      label="CHANGELOG"
+      count={CHANGELOG.length}
+      pills={TYPES.map((type) => ({ label: TYPE_CONFIG[type].label, value: changesOf(type) }))}
+      note={
+        <>
+          What changed on the website in each release, newest first. Click a release to see its changes. Questions?{' '}
+          <a href={`mailto:${SQYSH_EMAIL}`} className="font-medium underline underline-offset-2 hover:text-sky-700">
+            Email Sqysh
+          </a>
+          .
+        </>
+      }
+      toolbar={
+        <>
+          <TableSearch value={search} onChange={setSearch} placeholder="Search changes..." />
+          <div className="ml-auto">
+            <TableFilterPills
+              options={[{ label: 'All', value: 'ALL' }, ...TYPES.map((type) => ({ label: TYPE_CONFIG[type].label, value: type }))]}
+              active={typeFilter}
+              onChange={setTypeFilter}
+            />
           </div>
-        </div>
-
-        {/* Marquee */}
-        <div className="border-t border-border-dark/40 bg-white/2 overflow-hidden py-1">
-          <motion.div
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-            className="flex whitespace-nowrap"
-          >
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <span key={i} className="text-[10px] font-mono text-muted-dark pr-12">
-                <span className="text-primary-dark">▸</span> Latest version is always at the top
-                <span className="text-muted-dark/30 mx-3">·</span>
-                Click any release to expand the full list of changes
-                <span className="text-muted-dark/30 mx-3">·</span>
-                Contact Sqysh with any questions
-                <span className="text-muted-dark/30 mx-3">·</span>
-              </span>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Legend */}
-      <div className="shrink-0 flex items-center gap-3 px-4 py-2 border-b border-border-dark bg-surface-dark">
-        <span className="text-[9px] font-mono uppercase tracking-widest text-muted-dark shrink-0">Key</span>
-        {(Object.entries(TYPE_CONFIG) as [ChangeType, (typeof TYPE_CONFIG)[ChangeType]][]).map(([type, { label, color }]) => (
-          <span key={type} className={`text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 border ${color}`}>
-            {label}
-          </span>
-        ))}
-      </div>
-
-      {/* Entries */}
-      <div className="flex-1 min-h-0 overflow-y-auto">
-        <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col gap-3">
-          {CHANGELOG.map((entry, i) => (
-            <ChangelogEntryRow key={entry.version} entry={entry} index={i} />
-          ))}
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="shrink-0 flex items-center justify-between px-4 py-2 border-t border-border-dark bg-surface-dark">
-        <Link
-          href="/admin/dashboard"
-          className="text-[10px] font-mono uppercase tracking-widest text-muted-dark hover:text-primary-dark transition-colors"
-        >
-          <LinkBody icon={null} iconAfter spinnerClass="w-3 h-3 ml-2" label="← Dashboard" />
-        </Link>
-        <span className="text-[10px] font-mono uppercase tracking-widest text-muted-dark">Built by Sqysh · sqysh.com</span>
-      </div>
-    </div>
+        </>
+      }
+      columns={COLUMNS}
+      colClass={CHANGELOG_COL}
+      sortKey={sortKey}
+      sortDir={sortDir}
+      toggleSort={toggleSort}
+      filteredCount={shown.length}
+      totalCount={CHANGELOG.length}
+      empty={
+        <TableEmptyState
+          noun="releases"
+          isFiltered={isFiltered || typeFilter !== 'ALL'}
+          onClear={() => {
+            clearFilters()
+            setTypeFilter('ALL')
+          }}
+        />
+      }
+    >
+      {shown.map((entry) => (
+        <ChangelogEntryRow key={entry.version} entry={entry} latest={entry.version === CHANGELOG[0].version} />
+      ))}
+    </TableShell>
   )
 }

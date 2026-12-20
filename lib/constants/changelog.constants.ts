@@ -16,6 +16,89 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.28.0',
+    date: '2026-12-19',
+    summary: 'Studio: every page of the website is now built and edited like WordPress and Elementor, and the header, footer and forms are edited right where they show.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Studio, under Studio in the admin, is where every page of the website is now edited. Drag blocks onto the page, click any part of it to change it, and see it exactly as visitors will, at computer, tablet and phone widths. Changes save as you go into a draft only you can see, until you press Publish. Studio is open to super users for now.'
+      },
+      {
+        type: 'new',
+        text: 'Studio’s Pages list shows every page, Published or Draft. Add New Page starts a page from scratch or as a copy of another, and pages you no longer need go to the Trash, where they can be brought back.'
+      },
+      {
+        type: 'new',
+        text: 'Publish puts a page live, and Update puts later changes live. Every publish is kept in History, so an earlier version can be looked at and brought back. Pages that come and go, such as Bubbles Bash, Concerts and Camp Application, can be taken offline and published again later.'
+      },
+      {
+        type: 'new',
+        text: 'Blocks such as Concerts, Ticket packages, Venues, the team, Gallery, News, Sponsors, Testimonials and Events show what is in the admin (and CueBox for concerts), so the pages stay up to date by themselves.'
+      },
+      {
+        type: 'new',
+        text: 'The site header and footer are edited from any page in Studio: select them in the Navigator, or click them on the page, to change their links and wording. They are on every page, so saving changes all of them at once, and earlier versions of the menus are kept.'
+      },
+      {
+        type: 'new',
+        text: 'The contact, newsletter and camp application forms’ labels and messages are edited on the form itself, and the Concerts “coming soon” screen on the Concerts page. A field left blank keeps the usual wording.'
+      },
+      {
+        type: 'new',
+        text: 'Sqysh shows you around each Studio screen the first time you open it. Click him in the corner any time to see the tour again.'
+      },
+      {
+        type: 'improved',
+        text: 'Changes made in the admin, such as a new concert, team member or news article, now show on the public site straight away.'
+      },
+      {
+        type: 'improved',
+        text: 'Camp Application now comes and goes like Bubbles Bash. While it is offline, its address shows “page not found” and its menu link is hidden. Concerts shows its “coming soon” screen while it is offline.'
+      },
+      {
+        type: 'improved',
+        text: 'On screens a little narrower than a laptop’s, the header menu no longer cuts off the Donate button or makes the page scroll sideways. The full menu shows from 1315px wide, and narrower screens use the menu button.'
+      },
+      {
+        type: 'improved',
+        text: 'The home page’s main picture shows sooner on phones: it now loads at the size a phone draws it, and pictures further down the page no longer hold it up.'
+      },
+      {
+        type: 'improved',
+        text: 'The error screen shown when something goes wrong now works even when the database can’t be reached.'
+      },
+      {
+        type: 'improved',
+        text: 'The Changelog now looks like the admin’s other lists, with search and New, Improved, Fixed and Removed filters.'
+      },
+      {
+        type: 'improved',
+        text: 'The /sqysh page has the new Sqysh, and links to Sqysh now go to sqysh.com.'
+      },
+      {
+        type: 'fixed',
+        text: 'Typing in an admin drawer no longer moves the cursor out of the field after the first letter.'
+      },
+      {
+        type: 'fixed',
+        text: 'The cookie banner no longer blocks clicks on the page beside it.'
+      },
+      {
+        type: 'fixed',
+        text: 'Scrolling an admin list no longer shows a black band below the admin.'
+      },
+      {
+        type: 'removed',
+        text: 'The Settings page is gone. Its switches for Concerts, Bubbles Bash and camp applications are replaced by Publish and Take offline in Studio.'
+      },
+      {
+        type: 'removed',
+        text: 'Page Content is gone. Its wording is now edited where it shows: on the pages, the forms, and the site header and footer in Studio. Old Page Content links open Studio.'
+      }
+    ]
+  },
+  {
     version: '3.27.1',
     date: '2026-12-10',
     summary: 'The links on a news article now lead back to the news list.',
