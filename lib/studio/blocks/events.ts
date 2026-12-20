@@ -1,7 +1,16 @@
 import { defineBlock, liveNote } from '../define.ts'
 import { eyebrow, intro, heading, optionalHeading } from './shared.ts'
+import type { Variant } from '../fields.ts'
 
 /* Concerts and events: concert lists, packages, venues, and the event-page blocks. */
+
+const isRows = (v: Variant) => v.layout === 'rows'
+const OFFLINE = [
+  { key: 'soonEyebrow', kind: 'text', label: 'Offline: small line above the heading', max: 60, optional: true, placeholder: 'The Pops Orchestra', when: isRows },
+  { key: 'soonHeading', kind: 'text', label: 'Offline: heading', max: 60, optional: true, placeholder: 'Coming Soon', when: isRows },
+  { key: 'soonMessage', kind: 'textarea', label: 'Offline: message', max: 300, optional: true, placeholder: 'Our concerts page is on its way. In the meantime, visit our homepage for the latest news and upcoming performances.', when: isRows },
+  { key: 'soonButton', kind: 'text', label: 'Offline: button back home', max: 30, optional: true, placeholder: 'Back to Home', when: isRows }
+] as const
 
 export const concerts = defineBlock({
   type: 'concerts',
@@ -31,7 +40,10 @@ export const concerts = defineBlock({
     { key: 'all', kind: 'link', label: 'Link to all concerts', optional: true, when: (v) => v.layout === 'lineup' },
     { key: 'cardLabel', kind: 'text', label: 'Small label on each concert', max: 40, placeholder: '2026–27 Season', when: (v) => v.layout === 'rows' },
     { key: 'buttonLabel', kind: 'text', label: 'Ticket button text', max: 20, placeholder: 'Tickets', when: (v) => v.layout !== 'lineup' },
-    { key: 'empty', kind: 'textarea', label: 'When there are no concerts', max: 200, optional: true, placeholder: 'No concerts on sale right now. Check back soon.' }
+    { key: 'empty', kind: 'textarea', label: 'When there are no concerts', max: 200, optional: true, placeholder: 'No concerts on sale right now. Check back soon.' },
+    // what shows at /concerts while the page is taken offline; blank keeps the usual wording
+    ...OFFLINE,
+    { key: 'soonNote', kind: 'note', label: '', text: 'The four “Offline” lines show at /concerts while this page is taken offline, in place of the concerts.', when: isRows }
   ]
 })
 

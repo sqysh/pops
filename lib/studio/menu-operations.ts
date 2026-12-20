@@ -4,7 +4,7 @@ import type { FooterMenu, HeaderItem, HeaderMenu, MenuLink } from './menus.ts'
 // Studio core: loaded by Next, the editor and plain `node`, so it imports only relative `.ts` files.
 
 /*
- * The changes Studio → Menus makes, as pure functions: each takes a menu and
+ * The changes Studio makes to the menus, as pure functions: each takes a menu and
  * returns a new one, leaving the old one as it was (for Undo and for telling
  * whether anything changed).
  */

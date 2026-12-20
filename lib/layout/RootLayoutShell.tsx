@@ -18,7 +18,8 @@ export default function RootLayoutShell({
   footerData,
   navContent,
   menus,
-  studioPaths
+  studioPaths,
+  editing
 }: {
   children: React.ReactNode
   footerData: FooterDataParsed | null
@@ -27,12 +28,15 @@ export default function RootLayoutShell({
   menus: { header: ShownHeaderItem[]; footer: ShownFooterColumn[]; breakpoint: MenuBreakpoint }
   /** Pages Studio is drawing; they always get the site's header and footer. */
   studioPaths?: string[]
+  /** In Studio's editor, where the header and footer are marked so they can be selected. */
+  editing?: boolean
 }) {
   useScrollToTop()
   const pathname = usePathname()
   const { paused } = useMotionPaused()
 
   const showChrome = toggleHeaderFooter(pathname) || !!studioPaths?.includes(pathname)
+  const site = (part: 'header' | 'footer', drawn: React.ReactNode) => (editing ? <div data-studio-site={part}>{drawn}</div> : drawn)
 
 
   return (
@@ -42,9 +46,9 @@ export default function RootLayoutShell({
       <div className="main-content">
         <NavigationDrawer menu={menus.header} navContent={navContent} />
 
-        {showChrome && <Header menu={menus.header} breakpoint={menus.breakpoint} navContent={navContent} />}
+        {showChrome && site('header', <Header menu={menus.header} breakpoint={menus.breakpoint} navContent={navContent} />)}
         {children}
-        {showChrome && <Footer data={footerData} columns={menus.footer} />}
+        {showChrome && site('footer', <Footer data={footerData} columns={menus.footer} />)}
       </div>
     </MotionConfig>
   )

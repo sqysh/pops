@@ -124,7 +124,7 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
 }
 
 interface HeaderProps {
-  /** The header menu from Studio → Menus, as visitors see it now. */
+  /** The header menu from Studio (the site header), as visitors see it now. */
   menu: ShownHeaderItem[]
   breakpoint: MenuBreakpoint
   navContent?: unknown

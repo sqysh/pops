@@ -9,14 +9,30 @@ import { getLiveData } from '@/lib/actions/page/getLiveData'
 import { StudioPage } from '@/components/studio/StudioPage'
 import { concertsOnPage } from '@/lib/utils/concert-selection'
 import { ComingSoon } from './_components/ComingSoon'
+import { readDocument } from '@/lib/studio/document'
 
 export const dynamic = 'force-dynamic'
 
 const SLUG = 'concerts'
 
 const loadPage = cache(() =>
-  Promise.all([getStudioDocument(SLUG), prisma.page.findUnique({ where: { slug: SLUG }, select: { content: true } }).catch(() => null)])
+  Promise.all([
+    getStudioDocument(SLUG),
+    prisma.page.findUnique({ where: { slug: SLUG }, select: { draft: true } }).catch(() => null)
+  ])
 )
+
+/** The offline screen's wording, from the Concerts block in the page's draft (a blank line keeps the usual wording). */
+function offlineWording(draft: unknown) {
+  const block = (draft ? readDocument(draft).doc : null)?.blocks.find((b) => b.type === 'concerts' && b.variant.layout === 'rows')
+  const c = block?.content ?? {}
+  return [
+    { id: 'concerts_soon_eyebrow', value: c.soonEyebrow },
+    { id: 'concerts_soon_heading', value: c.soonHeading },
+    { id: 'concerts_soon_message', value: c.soonMessage },
+    { id: 'concerts_soon_button', value: c.soonButton }
+  ].filter((f) => typeof f.value === 'string' && f.value.trim())
+}
 
 /** The search title follows the page's heading ("2026–27 Season Concerts"), so a new season needs no code change. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,11 +50,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Shown while published in Studio (a preview shows even while it's offline, so
  * the season can be prepared in advance); taken offline, it says the season is
- * coming soon, in the wording Studio → Site text keeps for that screen.
+ * coming soon, in the wording set on the page's Concerts block.
  */
 export default async function ConcertsPage() {
   const [studio, page] = await loadPage()
-  if (!studio) return <ComingSoon content={page?.content} />
+  if (!studio) return <ComingSoon content={offlineWording(page?.draft)} />
 
   const live = await getLiveData(studio.doc)
   const { events, instances } = concertsOnPage(studio.doc, live)

@@ -51,7 +51,7 @@ export function FooterEditor({ menu, onChange, names, hidden, fresh }: Props) {
   }
 
   return (
-    <div className="grid gap-4 990:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4">
       {menu.map((column, c) => (
         // min-w-0 lets a column narrow past a long address, which its bar then cuts short
         <section key={column.id} aria-label={column.title || `Column ${c + 1}`} className="grid min-w-0 content-start gap-3 rounded border border-neutral-300 bg-neutral-50 p-3">

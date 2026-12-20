@@ -1,7 +1,7 @@
 import 'server-only'
 import prisma from '@/prisma/client'
 import type { PageDocument } from '@/lib/studio/document'
-import { FORM_PAGES, type FormKey, type LiveData, type TeamGroup } from '@/lib/studio/live'
+import type { LiveData, TeamGroup } from '@/lib/studio/live'
 import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
 import { listCueBoxEventInstances } from '@/lib/actions/cuebox/listCueBoxEventInstances'
 import { getSubscriptions } from '@/lib/actions/subscription'
@@ -25,11 +25,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ? GROUPS
     : GROUPS.filter((g) => blocks.some((b) => b.type === 'people' && b.variant.source !== 'typed' && b.content.group === g))
 
-  const formKeys = (Object.keys(FORM_PAGES) as FormKey[]).filter(
-    (k) => everything || blocks.some((b) => b.type === 'form' && (b.variant.form ?? 'contact') === k)
-  )
-
-  const [members, photos, articles, concerts, packages, venues, sponsors, testimonials, events, menu, formPages] = await Promise.all([
+  const [members, photos, articles, concerts, packages, venues, sponsors, testimonials, events, menu] = await Promise.all([
     groups.length
       ? prisma.teamMember
           .findMany({
@@ -82,10 +78,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
           .catch(() => [])
       : null,
     // links to pages that aren't live hide (the lineup's, a promo's button): the same rule the menus follow
-    getMenuContext().catch(() => null),
-    formKeys.length
-      ? prisma.page.findMany({ where: { slug: { in: formKeys.map((k) => FORM_PAGES[k]) } }, select: { slug: true, content: true } }).catch(() => [])
-      : null
+    getMenuContext().catch(() => null)
   ])
 
   return {
@@ -116,7 +109,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ...(sponsors ? { sponsors } : {}),
     ...(testimonials ? { testimonials } : {}),
     ...(events ? { events: events.map((e) => ({ ...e, date: e.date.toISOString() })) } : {}),
-    hidden: menu?.hidden ?? [],
-    ...(formPages ? { forms: Object.fromEntries(formKeys.map((k) => [k, formPages.find((p) => p.slug === FORM_PAGES[k])?.content ?? []])) } : {})
+    hidden: menu?.hidden ?? []
   }
 }

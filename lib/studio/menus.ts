@@ -4,7 +4,7 @@ import { safeHref } from './links.ts'
 // Studio core: loaded by Next, the editor and plain `node`, so it imports only zod and relative `.ts` files.
 
 /*
- * The site's menus as Studio → Menus stores them (SiteMenu.items): the header
+ * The site's menus as Studio stores them (SiteMenu.items): the header
  * menu, which the phone drawer also uses, and the footer's link columns. A
  * link to a page that isn't live is kept but not shown (see shownHeader and
  * shownFooter), so it comes back by itself when the page does.
@@ -79,7 +79,7 @@ export function menuProblems(key: MenuKey, items: HeaderMenu | FooterMenu): stri
 /** Footer addresses saved before Menus that only redirect (see next.config.ts); a new menu points straight at the page. */
 const REDIRECTED: Record<string, string> = { '/support': '/donate', '/connect-with-us': '/subscribe', '/subscriptions': '/concerts' }
 
-/** An id for a link added in Menus; today's links have readable ones (see below). */
+/** An id for a link added in Studio; today's links have readable ones (see below). */
 export const newMenuId = () => globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 12)
 
 const link = (id: string, label: string, href: string, gold = false): MenuLink => ({ id, label, href, gold })

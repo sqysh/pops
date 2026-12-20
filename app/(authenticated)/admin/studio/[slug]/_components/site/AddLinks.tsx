@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { safeHref } from '@/lib/studio/links'
-import type { MenuPage } from '../MenusClient'
+import type { MenuPage } from './loadSiteParts'
 
 interface Props {
   /** Where new links can go: the top row or a dropdown, or a footer column. */

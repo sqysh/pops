@@ -72,8 +72,8 @@ export function StudioCanvasClient({ slug, live }: { slug: string; live: LiveDat
 
   const wrap = (block: Block, drawn: ReactNode) => {
     const def = BLOCKS[block.type]
-    // only blocks with something to fill in; a block made only of choices is never "empty"
-    const fillable = !!def?.fields.some((f) => f.kind !== 'select' && f.kind !== 'note')
+    // only blocks with something they need filled in; a block made only of choices, or of fields that can stay blank (a form's wording), is never "empty"
+    const fillable = !!def?.fields.some((f) => f.kind !== 'select' && f.kind !== 'note' && !f.optional)
     // a block showing admin data (news, a team) has something to show even with nothing typed
     const live = !!def?.live && block.variant.source !== 'typed'
     const empty = fillable && !live && !hasContent(def.fields, block.content)

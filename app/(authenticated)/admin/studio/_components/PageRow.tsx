@@ -34,7 +34,7 @@ export function PageRow({ page, onNotice }: { page: StudioPageRow; onNotice: (me
   const [confirmDelete, setConfirmDelete] = useState(false)
   const inStudio = page.status !== 'old'
   const trashed = page.status === 'trash'
-  const editHref = inStudio ? `/admin/studio/${page.slug}` : `/admin/studio/site-text?slug=${encodeURIComponent(page.slug)}`
+  const editHref = `/admin/studio/${page.slug}`
   const status = STATUS[page.status]
 
   const run = (action: (slug: string) => Promise<StudioTrashResult>, done: string) =>
@@ -74,7 +74,7 @@ export function PageRow({ page, onNotice }: { page: StudioPageRow; onNotice: (me
     actions = (
       <>
         <Link href={editHref} className={ACTION}>
-          {inStudio ? 'Edit' : 'Edit wording in Site text'}
+          Edit
         </Link>
         {inStudio && (
           <>

@@ -29,7 +29,7 @@ export interface SavedMenu {
 const contentOf = (row: { content: unknown } | null) => (Array.isArray(row?.content) ? row.content : [])
 
 /**
- * Both menus as Studio → Menus last saved them, or, until a menu is first
+ * Both menus as Studio last saved them, or, until a menu is first
  * saved, the one the site has always drawn, built from the navigation and
  * footer wording. A saved menu that no longer reads is treated as unsaved.
  */

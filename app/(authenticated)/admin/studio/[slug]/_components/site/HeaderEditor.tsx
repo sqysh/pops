@@ -104,8 +104,8 @@ export function HeaderEditor({ menu, onChange, names, hidden, fresh }: Props) {
   }
 
   return (
-    <div className="grid gap-3">
-      <ol className="grid gap-2">
+    <div className="grid grid-cols-1 gap-3">
+      <ol className="grid grid-cols-1 gap-2">
         {menu.map((item, i) => {
           const previous = menu[i - 1]
           const intoAbove = previous && !item.children.length ? { parent: previous.id, index: previous.children.length } : null
@@ -127,7 +127,7 @@ export function HeaderEditor({ menu, onChange, names, hidden, fresh }: Props) {
             <li key={item.id}>
               {bar(item.id, { parent: null, index: i }, true, actions)}
               {item.children.length > 0 && (
-                <ol className="ml-8 mt-2 grid gap-2 border-l-2 border-neutral-200 pl-3">
+                <ol className="ml-8 mt-2 grid grid-cols-1 gap-2 border-l-2 border-neutral-200 pl-3">
                   {item.children.map((child, j) => (
                     <li key={child.id}>
                       {bar(child.id, { parent: item.id, index: j }, false, [

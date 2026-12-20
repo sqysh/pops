@@ -8,7 +8,7 @@ import type { ShownFooterColumn } from '@/lib/studio/menus'
 
 type Copy = ReturnType<typeof pageCopy>['t']
 
-/** The footer's columns: contact, then the link columns from Studio → Menus. */
+/** The footer's columns: contact, then the link columns from Studio (the site footer). */
 export function FooterLinks({ t, columns }: { t: Copy; columns: ShownFooterColumn[] }) {
   return (
     <>
@@ -59,7 +59,7 @@ export function FooterLinks({ t, columns }: { t: Copy; columns: ShownFooterColum
                 </li>
               </ul>
             </div>
-            {/* The link columns, from Studio → Menus */}
+            {/* The link columns, from Studio (the site footer) */}
             {columns.map((column, c) => (
               <nav key={c} aria-label={column.title || t('footer_quick_links_label')} className="flex flex-col gap-4">
                 <div className="flex items-center gap-3">

@@ -21,6 +21,12 @@ export type ToEditor =
   | { kind: 'drop'; type: string; index: number }
   | { kind: 'key'; key: string; meta: boolean; shift: boolean }
 
+/** The site header and footer, selected like blocks; they're on every page, so they aren't in the document. */
+export const SITE_IDS = { header: 'site:header', footer: 'site:footer' } as const
+
+/** Which of the site header or footer an id selects, if either. */
+export const sitePartOf = (id: string | null) => (id === SITE_IDS.header ? 'header' : id === SITE_IDS.footer ? 'footer' : null)
+
 /** The drag data type for a block dragged from the library onto the page. */
 export const DRAG_TYPE = 'application/x-studio-block'
 

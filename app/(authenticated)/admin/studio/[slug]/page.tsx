@@ -6,6 +6,7 @@ import { readDocument } from '@/lib/studio/document'
 import { takeDownOptions } from '@/lib/studio/publishing'
 import { pageName, pagePath } from '@/lib/utils/page.utils'
 import { StudioEditorClient } from './StudioEditorClient'
+import { loadSiteParts } from './_components/site/loadSiteParts'
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params
@@ -16,17 +17,19 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
   await requireStudioPage()
   const { slug } = await props.params
 
-  const [page, routed] = await Promise.all([
+  const [page, routed, site] = await Promise.all([
     prisma.page
       .findUnique({ where: { slug }, select: { title: true, path: true, draft: true, draftRevision: true, trashedAt: true, mode: true, published: true } })
       .catch(() => null),
-    prisma.page.findMany({ where: { path: { not: null } }, select: { path: true } }).catch(() => [])
+    prisma.page.findMany({ where: { path: { not: null } }, select: { path: true } }).catch(() => []),
+    // the site header and footer, edited here when selected
+    loadSiteParts()
   ])
   if (!page) notFound()
   // like WordPress, a page in the Trash is restored before it can be edited
   if (page.trashedAt) redirect('/admin/studio')
-  // a page with no Studio draft has only its Site text wording
-  if (!page.draft) redirect(`/admin/studio/site-text?slug=${encodeURIComponent(slug)}`)
+  // a page with no Studio draft (one the site has retired) has nothing to edit
+  if (!page.draft) redirect('/admin/studio')
 
   const { doc, dropped } = readDocument(page.draft)
   if (!doc) redirect('/admin/studio')
@@ -52,6 +55,7 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
       published={published}
       builtIn={builtIn}
       takeDown={takeDownOptions(slug, builtIn)}
+      site={site}
     />
   )
 }

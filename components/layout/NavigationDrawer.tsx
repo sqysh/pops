@@ -21,7 +21,7 @@ const ROW =
   'flex items-center gap-2 py-[clamp(0.2rem,1.1dvh,0.7rem)] px-2 font-changa tracking-wide uppercase text-[clamp(0.8125rem,1.7dvh,0.9375rem)] leading-tight transition-colors duration-200 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset'
 
 interface NavigationDrawerProps {
-  /** The header menu from Studio → Menus, as visitors see it now. */
+  /** The header menu from Studio (the site header), as visitors see it now. */
   menu: ShownHeaderItem[]
   navContent?: unknown
 }

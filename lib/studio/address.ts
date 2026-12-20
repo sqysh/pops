@@ -37,7 +37,7 @@ export const RESERVED_ADDRESSES = [
   // the rest of the app
   'admin',
   'api',
-  // Studio's Menus and Site text screens are at /admin/studio/menus and /admin/studio/site-text, where pages with these addresses would be edited
+  // Studio's old Menus and Site text screens, /admin/studio/menus and /admin/studio/site-text, redirect, so pages with these addresses couldn't be edited
   'menus',
   'site-text',
   // old addresses that redirect elsewhere (next.config.ts)

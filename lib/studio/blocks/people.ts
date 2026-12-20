@@ -1,6 +1,9 @@
 import { defineBlock, isLive, isTyped, liveNote, sourceGroup } from '../define.ts'
 import { eyebrow, intro, heading, optionalHeading } from './shared.ts'
-import type { Variant } from '../fields.ts'
+import type { FieldSpec, Variant } from '../fields.ts'
+import { pageContent as contactWords } from '../../constants/page-content/contact.ts'
+import { pageContent as subscribeWords } from '../../constants/page-content/subscribe.ts'
+import { pageContent as campWords } from '../../constants/page-content/camp-application.ts'
 
 /* People and information: people, testimonials, quotes, FAQs, contact. */
 
@@ -148,17 +151,45 @@ export const contact = defineBlock({
   ]
 })
 
+// each form's wording, as the site has it in code; the block's fields are made from it
+const FORM_WORDS = { contact: contactWords, newsletter: subscribeWords, camp: campWords } as const
+type FormKey = keyof typeof FORM_WORDS
+
+/**
+ * A form's wording as the Form block's fields, grouped under their sections
+ * (all but the page header, which is the Page header block's). They start
+ * blank, and a blank field shows the usual wording, given as its placeholder.
+ */
+function wordingFields(form: FormKey): FieldSpec[] {
+  const when = (v: Variant) => (v.form ?? 'contact') === form
+  const bySection = new Map<string, (typeof FORM_WORDS)[FormKey]['content'][number][]>()
+  for (const def of FORM_WORDS[form].content) {
+    if (def.section === 'Hero') continue
+    bySection.set(def.section, [...(bySection.get(def.section) ?? []), def])
+  }
+  return [...bySection].flatMap(([section, defs], i): FieldSpec[] => [
+    { key: `${form}Section${i}`, kind: 'note', label: '', text: section, when },
+    ...defs.map((def): FieldSpec => {
+      const base = { key: def.id, label: def.label, optional: true, placeholder: typeof def.value === 'string' ? def.value : '', when }
+      return def.type === 'textarea' ? { ...base, kind: 'textarea', max: 2000 } : { ...base, kind: 'text', max: 300 }
+    })
+  ])
+}
+
 export const form = defineBlock({
   type: 'form',
   name: 'Form',
-  blurb: 'One of the site’s forms: the contact form, the newsletter sign-up or the camp application.',
+  blurb: 'One of the site’s forms: the contact form, the newsletter sign-up or the camp application, with its wording.',
   variants: [{ key: 'form', label: 'Which form', options: [['contact', 'Contact'], ['newsletter', 'Newsletter sign-up'], ['camp', 'Camp application']] }],
   fields: [
     {
       key: 'formNote',
       kind: 'note',
       label: '',
-      text: 'The form’s labels and messages (and the contact form’s details beside it) are edited in Site text, beside Menus, under the form’s page. What it sends goes where it does now.'
-    }
+      text: 'The form’s wording is below: its labels, messages and the thank-you note (and, for the contact form, the details beside it). Leave a field blank for the usual wording. What the form sends goes where it does now.'
+    },
+    ...wordingFields('contact'),
+    ...wordingFields('newsletter'),
+    ...wordingFields('camp')
   ]
 })

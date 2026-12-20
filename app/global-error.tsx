@@ -1,31 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/server-error'
-import { getPublicPageContent } from '@/lib/actions/page/getPublicPageContent'
 
 export default function GlobalError({ reset }: { reset: () => void }) {
-  // Render straight away from the defaults; swap in the saved wording if the
-  // database can still be reached. This page must never fail itself.
-  const [content, setContent] = useState<unknown>(null)
-  const { t } = pageCopy(content, pageContent)
-
-  useEffect(() => {
-    let active = true
-    try {
-      getPublicPageContent('server-error')
-        .then((stored) => {
-          if (active && stored) setContent(stored)
-        })
-        .catch(() => {})
-    } catch {
-      // keep the defaults
-    }
-    return () => {
-      active = false
-    }
-  }, [])
+  // the wording is the code's, so this page works even when the database doesn't
+  const { t } = pageCopy(null, pageContent)
 
   return (
     <html>

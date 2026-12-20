@@ -12,8 +12,21 @@ export const BLOCK_ATTR = 'data-studio-block'
 /** Marks the editor's own outlines and handle, which clicks and hovers pass over. */
 export const UI_ATTR = 'data-studio-ui'
 export const blockEls = () => [...document.querySelectorAll<HTMLElement>(`[${BLOCK_ATTR}]`)]
+/** Marks the site header's and footer's wrappers ("header", "footer"), selected as site:header and site:footer. */
+export const SITE_ATTR = 'data-studio-site'
 export const blockEl = (id: string | null) =>
-  id ? document.querySelector<HTMLElement>(`[${BLOCK_ATTR}="${CSS.escape(id)}"]`) : null
+  !id
+    ? null
+    : id.startsWith('site:')
+      ? document.querySelector<HTMLElement>(`[${SITE_ATTR}="${CSS.escape(id.slice(5))}"]`)
+      : document.querySelector<HTMLElement>(`[${BLOCK_ATTR}="${CSS.escape(id)}"]`)
+/** The block, or the site header or footer, an element is in, as a selection id. */
+export const selectableOf = (el: Element) => {
+  const block = el.closest(`[${BLOCK_ATTR}]`)
+  if (block) return block.getAttribute(BLOCK_ATTR)
+  const site = el.closest(`[${SITE_ATTR}]`)
+  return site ? `site:${site.getAttribute(SITE_ATTR)}` : null
+}
 export const rectOf = (el: HTMLElement | null): Rect | null => {
   if (!el) return null
   const r = el.getBoundingClientRect()

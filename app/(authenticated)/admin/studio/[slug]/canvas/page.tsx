@@ -27,6 +27,7 @@ export default async function StudioCanvasPage(props: { params: Promise<{ slug: 
       footerData={layoutData.footerData}
       // every Studio page gets the site header and footer, so the canvas does too
       studioPaths={[`/admin/studio/${slug}/canvas`]}
+      editing
     >
       <StudioCanvasClient slug={slug} live={live} />
     </RootLayoutClient>

@@ -1,7 +1,6 @@
 import NotFoundClient from './NotFoundClient'
-import { getPageContentBySlug } from '@/lib/actions/getLayoutData'
 
-export default async function NotFound() {
-  const content = await getPageContentBySlug('not-found')
-  return <NotFoundClient content={content} />
+// its wording is the code's (lib/constants/page-content/not-found.ts)
+export default function NotFound() {
+  return <NotFoundClient content={null} />
 }

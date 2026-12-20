@@ -6,8 +6,8 @@ import { THEMES, type ThemeKey } from '@/lib/studio/registry'
 import { pageName, pagePath } from '@/lib/utils/page.utils'
 import { StudioPagesClient, type CopySource, type StudioPageRow } from './StudioPagesClient'
 
-/** Sign-in screens have an address but are site text, not pages to build, like the menu and footer. */
-const SITE_TEXT = new Set(['login', 'auth-error'])
+/** Sign-in screens have an address but aren't pages to build; their wording is the code's. */
+const SIGN_IN = new Set(['login', 'auth-error'])
 
 /** Who saved a draft, as stored, to how the list shows it. */
 const editorName = (by: string | null) => (by === 'studio-migrate' ? 'Moved from Page Content' : by && `by ${by}`)
@@ -43,7 +43,7 @@ export default async function StudioPagesPage() {
   const pages: StudioPageRow[] = [...slugs].flatMap((slug) => {
     const row = rowsBySlug.get(slug)
     const path = row?.path ?? pagePath(slug)
-    if (!path || SITE_TEXT.has(slug)) return []
+    if (!path || SIGN_IN.has(slug)) return []
 
     const live = row?.mode === 'BLOCKS' && !!row.published
     const status: StudioPageRow['status'] = row?.trashedAt ? 'trash' : live ? 'published' : row?.draft ? 'draft' : 'old'

@@ -14,7 +14,6 @@ const PUBLIC = {
   createQuestion: 'public contact form',
   subscribeToMailchimp: 'public newsletter form',
   logAuthError: 'the login page reports sign-in problems before anyone is signed in',
-  getPublicPageContent: 'public page wording, limited to an allowlist of pages',
   getSubscriptions: 'public subscription packages, read-only',
   getFirstHeroImage: 'public home page image, read-only',
   getVenueById: 'public venue details, read-only',

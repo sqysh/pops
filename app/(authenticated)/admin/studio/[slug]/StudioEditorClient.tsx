@@ -19,11 +19,13 @@ import { DEVICES, TopBar, type Device } from './_components/TopBar'
 import { SITE_PAGES_LIST } from './_components/fields/ui'
 import { duplicateBlock, insertBlock, moveBlock, nudgeBlock, removeBlock, toggleHidden, updateBlock } from './_components/operations'
 import { useCanvasLink } from './_components/canvas/useCanvasLink'
-import { send, type BlockAction } from './_components/protocol'
+import { send, sitePartOf, SITE_IDS, type BlockAction } from './_components/protocol'
 import { useAutosave } from './_components/useAutosave'
 import { useHistory } from './_components/useHistory'
 import { SqyshTour } from '@/components/studio/tour/SqyshTour'
 import { EDITOR_TOUR } from '@/components/studio/tour/steps'
+import { SitePanel } from './_components/site/SitePanel'
+import type { SiteParts } from './_components/site/loadSiteParts'
 
 interface Props {
   slug: string
@@ -40,18 +42,23 @@ interface Props {
   /** One of the site's own pages, rather than one made in Studio. */
   builtIn: boolean
   takeDown: TakeDown
+  /** The site header and footer, edited here when selected. */
+  site: SiteParts
 }
 
 /** Typing in a field keeps the field's own undo, and a dialog keeps Escape to close itself; the editor's shortcuts apply everywhere else. */
 const isTyping = (target: EventTarget | null) => !!(target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"], dialog')
 
+/** Which panel selecting this shows: the blocks to add, a block's settings, or the site header's or footer's. */
+const panelFor = (id: string | null) => (!id ? 'library' : sitePartOf(id) ? 'site' : 'block')
+
 /** Studio's page editor, laid out like Elementor: the panel on the left, the page in the middle, the Navigator on the right. */
-export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown }: Props) {
+export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown, site }: Props) {
   const { doc, docRef, commit, undo, redo, canUndo, canRedo } = useHistory(initialDoc)
   const { save, publish } = useAutosave({ slug, doc, docRef, revision })
 
   const [selected, setSelected] = useState<string | null>(null)
-  const [panel, setPanel] = useState<'library' | 'block' | 'history'>('library')
+  const [panel, setPanel] = useState<'library' | 'block' | 'site' | 'history'>('library')
   const [navigator, setNavigator] = useState(true)
   const [device, setDevice] = useState<Device>('desktop')
   const [toast, setToast] = useState<ToastMessage | null>(null)
@@ -67,7 +74,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
 
   const select = useCallback((id: string | null, scroll = false) => {
     setSelected(id)
-    setPanel(id ? 'block' : 'library')
+    setPanel(panelFor(id))
     closePreview()
     send(frame.current?.contentWindow, { kind: 'select', id, scroll })
   }, [closePreview])
@@ -108,6 +115,8 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
     (key: string, meta: boolean, shift: boolean) => {
       // a saved version on show can't be changed; Escape goes back to the draft
       if (preview) return key === 'Escape' ? closePreview() : undefined
+      // the site header and footer can't be duplicated or deleted
+      if (sitePartOf(selected) && (key === 'Delete' || key === 'Backspace' || (meta && key.toLowerCase() === 'd'))) return
       const k = key.toLowerCase()
       if (meta && k === 'z') return shift ? redo() : undo()
       if (meta && k === 'y') return redo()
@@ -122,7 +131,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
 
   const fromCanvas = useCallback((id: string | null) => {
     setSelected(id)
-    setPanel(id ? 'block' : 'library')
+    setPanel(panelFor(id))
   }, [])
   useCanvasLink({ frame, doc, version: preview?.doc ?? null, selected, onSelect: fromCanvas, onAction: act, onDrop: add, onKey })
 
@@ -144,7 +153,10 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
 
   const block = doc.blocks.find((b) => b.id === selected) ?? null
   const editing = panel === 'block' && block
-  const heading = editing ? `Edit ${BLOCKS[block.type]?.name}` : panel === 'history' ? 'History' : 'Add a block'
+  const part = panel === 'site' ? sitePartOf(selected) : null
+  const heading = editing ? `Edit ${BLOCKS[block.type]?.name}` : part ? `Edit Site ${part}` : panel === 'history' ? 'History' : 'Add a block'
+  // after the header or footer is saved, the page draws it afresh
+  const reloadCanvas = () => canvas()?.location.reload()
   const toggleHistory = () => {
     select(null)
     if (panel !== 'history') setPanel('history')
@@ -210,14 +222,15 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         <aside aria-label={heading} className="flex w-90 shrink-0 flex-col border-r border-neutral-300 bg-white">
           <div className="flex h-10 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-700">{heading}</h2>
-            {(editing || panel === 'history') && (
+            {(editing || part || panel === 'history') && (
               <button type="button" onClick={() => select(null)} className="text-xs font-medium text-sky-700 hover:underline">
-                {editing ? 'All blocks' : 'Close'}
+                {editing || part ? 'All blocks' : 'Close'}
               </button>
             )}
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">
-            {editing ? (
+            <SitePanel parts={site} part={part} onSaved={reloadCanvas} />
+            {part ? null : editing ? (
               <BlockSettings
                 key={block.id}
                 block={block}
@@ -258,6 +271,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
             blocks={doc.blocks}
             selected={selected}
             onSelect={(id) => select(id, true)}
+            onSelectSite={(which) => select(SITE_IDS[which], true)}
             onMove={(id, to) => commit(moveBlock(docRef.current, id, to))}
             onNudge={(id, by) => commit(nudgeBlock(docRef.current, id, by))}
             onToggleHidden={(id) => act('hide', id)}

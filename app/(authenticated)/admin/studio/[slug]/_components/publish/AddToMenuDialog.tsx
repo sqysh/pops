@@ -50,14 +50,14 @@ export function AddToMenuDialog({ title, path, onClose, notify }: Props) {
     onClose()
     notify({
       message: result?.success
-        ? 'Added to the menu. Change it any time in Studio → Menus.'
-        : (result?.success === false && result.error) || 'The link couldn’t be added. Add it in Studio → Menus instead.'
+        ? 'Added to the menu. Change it any time: select the Site header in the editor.'
+        : (result?.success === false && result.error) || 'The link couldn’t be added. Select the Site header in the editor to add it there instead.'
     })
   }
 
   return (
     <ConfirmDialog title="Add it to the menu?" confirmLabel={busy ? 'Adding…' : 'Add to the menu'} cancelLabel="Not now" tone="publish" onConfirm={add} onCancel={onClose}>
-      <p>So visitors can find {path}. You can move or rename the link later in Studio → Menus.</p>
+      <p>So visitors can find {path}. You can move or rename the link later by selecting the Site header in the editor.</p>
       <label className="grid gap-1 text-xs font-medium text-neutral-700">
         Where
         <select value={choice} onChange={(e) => setChoice(Number(e.target.value))} className={INPUT}>

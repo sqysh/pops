@@ -27,10 +27,6 @@ export const PAGES_TOUR: TourStep[] = [
     say: 'Need a new page, like a special event? Start one here: blank, or as a copy of a page you like. It stays a draft until you publish it.'
   },
   {
-    target: q('nav[aria-label="Dashboard sections"] a[href="/admin/studio/menus"]'),
-    say: 'The links in the header and footer of every page live in Menus, and the rest of the site’s wording, like the forms’ labels, in Site text just below it. I’ll show you around both.'
-  },
-  {
     say: 'That’s this screen! Open any page and I’ll walk you through the editor. Click me in the corner any time to see this again.',
     move: 'boop'
   }
@@ -52,6 +48,10 @@ export const EDITOR_TOUR: TourStep[] = [
   {
     target: q('button[aria-label="Navigator"]'),
     say: 'The Navigator lists the page’s blocks in order. Drag them to rearrange the page, or hide one for a while without deleting it.'
+  },
+  {
+    target: q('aside[aria-label="Navigator"] [data-site-part="header"]'),
+    say: 'The site header and footer are on every page. Click either one, here or on the page, to change its links and wording. Saving them changes every page at once.'
   },
   {
     target: q('button[aria-label="Undo (⌘Z)"]'),
@@ -79,47 +79,6 @@ export const EDITOR_TOUR: TourStep[] = [
   },
   {
     say: 'That’s the editor! Click me in the corner whenever you’d like this tour again. Have fun!',
-    move: 'boop'
-  }
-]
-
-export const MENUS_TOUR: TourStep[] = [
-  {
-    target: q('[role="tablist"][aria-label="Menu"]'),
-    say: 'Here are the website’s two menus: the header across the top of every page, and the footer’s columns of links.'
-  },
-  {
-    target: q('aside[aria-label="Add links"]'),
-    say: 'Add one of the site’s pages, or any web address, to the menu from here.'
-  },
-  {
-    target: q('section[aria-label="Header menu"], section[aria-label="Footer links"]'),
-    say: 'Drag links to put them in order, or under another link to make a dropdown. Click a link to rename it or change where it goes.'
-  },
-  {
-    target: withText('button', 'Save menu'),
-    say: 'Nothing changes on the website until you press Save menu. Earlier versions are kept, so you can always go back.'
-  },
-  {
-    say: 'That’s Menus! Click me in the corner any time to see this again.',
-    move: 'boop'
-  }
-]
-
-export const SITE_TEXT_TOUR: TourStep[] = [
-  {
-    say: 'Site text holds the wording that isn’t part of a page: the forms’ labels and messages, the Concerts “coming soon” screen, and the header, footer, sign-in and error screens.'
-  },
-  {
-    target: () => withText('h2', 'Wording')()?.parentElement?.parentElement ?? null,
-    say: 'Pick one here to see its wording.'
-  },
-  {
-    target: withText('button', 'Save changes'),
-    say: 'Change the words, then press Save changes. They show on the website straight away.'
-  },
-  {
-    say: 'That’s Site text! Click me in the corner any time to see this again.',
     move: 'boop'
   }
 ]

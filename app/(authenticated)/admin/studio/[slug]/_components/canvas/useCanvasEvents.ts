@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { BLOCK_ATTR, UI_ATTR, dropIndex } from './canvasDom'
+import { BLOCK_ATTR, SITE_ATTR, UI_ATTR, dropIndex, selectableOf } from './canvasDom'
 import { DRAG_TYPE, send } from '../protocol'
 
 interface Handlers {
-  /** A block was clicked (its id). */
+  /** A block, or the site header or footer, was clicked (its selection id). */
   onSelect: (id: string | null) => void
   /** The block under the pointer changed. */
   onHover: (id: string | null) => void
@@ -39,15 +39,18 @@ export function useCanvasEvents(handlers: Handlers) {
         e.preventDefault()
         e.stopPropagation()
         onSelect(block.getAttribute(BLOCK_ATTR))
+      } else if (target.closest(`[${SITE_ATTR}]`)) {
+        // the site header and footer are selected too, and still open their dropdowns, but never leave the editor
+        if (target.closest('a')) e.preventDefault()
+        onSelect(selectableOf(target))
       } else if (target.closest('a')) {
-        // the site header and footer still open their menus, but never leave the editor
         e.preventDefault()
       }
     }
     const onPointer = (e: MouseEvent) => {
       const target = e.target as Element
       if (target.closest(`[${UI_ATTR}]`)) return
-      onHover(target.closest(`[${BLOCK_ATTR}]`)?.getAttribute(BLOCK_ATTR) ?? null)
+      onHover(selectableOf(target))
     }
     const onLeave = () => onHover(null)
     const onKey = (e: KeyboardEvent) => {
