@@ -17,12 +17,10 @@ const OFFLINE_SHOWS: Record<string, string> = { concerts: 'the “coming soon”
 export interface TakeDown {
   /** Visitors see `offlineShows` until the page is published again. */
   offline: boolean
-  /** The old built-in page shows again, with its Page Content wording. */
-  oldPage: boolean
   /** What visitors see while it's offline. */
   offlineShows: string
 }
 
 export function takeDownOptions(slug: string, builtIn: boolean): TakeDown {
-  return { offline: !builtIn || COMES_AND_GOES.includes(slug), oldPage: builtIn, offlineShows: OFFLINE_SHOWS[slug] ?? '“page not found”' }
+  return { offline: !builtIn || COMES_AND_GOES.includes(slug), offlineShows: OFFLINE_SHOWS[slug] ?? '“page not found”' }
 }

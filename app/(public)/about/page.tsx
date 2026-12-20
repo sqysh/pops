@@ -1,9 +1,5 @@
-import { getPage } from '@/lib/actions/page/getPage'
-import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
-import { StudioPage } from '@/components/studio/StudioPage'
-import { AboutClient } from '@/app/(public)/about/AboutClient'
 import { pageMetadata } from '@/lib/config/seo'
-import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioRoute } from '@/components/studio/StudioRoute'
 
 export const metadata = pageMetadata({
   title: 'About Us',
@@ -12,10 +8,6 @@ export const metadata = pageMetadata({
   path: '/about'
 })
 
-export default async function AboutPage() {
-  const studio = await getStudioDocument('about')
-  if (studio) return <StudioPage doc={studio.doc} slug="about" preview={studio.preview} live={await getLiveData(studio.doc)} />
-
-  const data = await getPage('about')
-  return <AboutClient data={data?.content} />
+export default function AboutPage() {
+  return <StudioRoute slug="about" />
 }

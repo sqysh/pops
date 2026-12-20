@@ -2,9 +2,9 @@ export const dynamic = 'force-dynamic'
 
 import { MetadataRoute } from 'next'
 import prisma from '@/prisma/client'
-import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
+import { BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
-import { bubblesBashLive } from '@/lib/utils/bubbles-bash.utils'
+import { pageLive } from '@/lib/utils/page-live.utils'
 import { SITE_URL } from '@/lib/config/seo'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -101,12 +101,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // pages that come from the database; a database hiccup must not take the sitemap down with it
-  const [news, team, bashSetting, bashPage, pageDates] = await Promise.all([
+  const [news, team, bashPage, pageDates] = await Promise.all([
     prisma.news.findMany({ where: { isPublished: true }, select: { id: true, updatedAt: true } }).catch(() => []),
     prisma.teamMember
       .findMany({ where: { isPublished: true }, select: { id: true, role: true, updatedAt: true } })
       .catch(() => []),
-    prisma.siteSetting.findUnique({ where: { key: BUBBLES_BASH_SETTING_KEY } }).catch(() => null),
     prisma.page
       .findUnique({ where: { slug: BUBBLES_BASH_SLUG }, select: { mode: true, published: true, title: true, trashedAt: true } })
       .catch(() => null),
@@ -130,7 +129,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPages.map((page) => ({ ...page, ...datedBySlug(page.url) })),
     { url: `${baseUrl}/news`, ...datedBySlug(`${baseUrl}/news`), changeFrequency: 'weekly' as const, priority: 0.7 },
-    ...(bubblesBashLive(bashSetting, bashPage)
+    ...(pageLive(bashPage)
       ? [
           {
             url: `${baseUrl}/bubbles-bash`,

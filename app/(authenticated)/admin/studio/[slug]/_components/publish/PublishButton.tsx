@@ -13,7 +13,6 @@ interface Props {
   /** The live page's address, while it is live. */
   liveHref: string | null
   onTakeOffline: (() => void) | null
-  onSwitchBack: (() => void) | null
 }
 
 const ITEM = 'flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-neutral-100'
@@ -23,10 +22,10 @@ const ITEM = 'flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-neutra
  * "Update" once it is and has changed, and a quiet "Published" when what's
  * live is what's here. The arrow beside it holds the ways to take it down.
  */
-export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTakeOffline, onSwitchBack }: Props) {
+export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTakeOffline }: Props) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
-  const hasMenu = !!(liveHref || onTakeOffline || onSwitchBack)
+  const hasMenu = !!(liveHref || onTakeOffline)
 
   useEffect(() => {
     if (!open) return
@@ -81,11 +80,6 @@ export function PublishButton({ label, busy, disabled, onPublish, liveHref, onTa
           {onTakeOffline && (
             <button type="button" role="menuitem" onClick={choose(onTakeOffline)} className={`${ITEM} text-red-700`}>
               Take offline
-            </button>
-          )}
-          {onSwitchBack && (
-            <button type="button" role="menuitem" onClick={choose(onSwitchBack)} className={`${ITEM} text-red-700`}>
-              Switch back to the old page
             </button>
           )}
         </div>

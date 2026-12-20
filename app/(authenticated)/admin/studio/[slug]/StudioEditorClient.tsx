@@ -35,7 +35,6 @@ interface Props {
   /** What visitors see now, while the page is live in Studio. */
   published: PageDocument | null
   /** Whether the page is Studio's (live or offline) rather than the site's old built-in page. */
-  inStudio: boolean
   /** One of the site's own pages, rather than one made in Studio. */
   builtIn: boolean
   takeDown: TakeDown
@@ -45,7 +44,7 @@ interface Props {
 const isTyping = (target: EventTarget | null) => !!(target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"], dialog')
 
 /** Studio's page editor, laid out like Elementor: the panel on the left, the page in the middle, the Navigator on the right. */
-export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, inStudio, builtIn, takeDown }: Props) {
+export function StudioEditorClient({ slug, title, path, doc: initialDoc, revision, sitePaths, dropped, published, builtIn, takeDown }: Props) {
   const { doc, docRef, commit, undo, redo, canUndo, canRedo } = useHistory(initialDoc)
   const { save, publish } = useAutosave({ slug, doc, docRef, revision })
 
@@ -58,7 +57,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
   const frame = useRef<HTMLIFrameElement>(null)
   const canvas = () => frame.current?.contentWindow
 
-  const publishing = usePublishing({ slug, path, doc, published, inStudio, builtIn, takeDown, publish, notify: setToast })
+  const publishing = usePublishing({ slug, path, doc, published, builtIn, takeDown, publish, notify: setToast })
   const versions = useVersionPreview({ slug, commit, notify: setToast })
   const { preview, close: closePreview } = versions
 
@@ -270,7 +269,6 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
           confirming={publishing.confirming}
           title={title}
           path={path}
-          hasSwitch={builtIn && takeDown.offline}
           offlineShows={takeDown.offlineShows}
           onConfirm={publishing.confirm}
           onCancel={publishing.cancel}

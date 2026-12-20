@@ -1,6 +1,4 @@
-import { getPage } from '@/lib/actions/page/getPage'
-import { getVenues } from '@/lib/actions/venue/getVenues'
-import { VenuesClient } from './VenuesClient'
+import { notFound } from 'next/navigation'
 import { pageMetadata } from '@/lib/config/seo'
 import { JsonLd } from '@/lib/layout/JsonLd'
 import { venuesJsonLd } from '@/lib/config/structured-data'
@@ -16,23 +14,14 @@ export const metadata = pageMetadata({
   path: '/venues'
 })
 
-export default async function VenuesLayout() {
+export default async function VenuesPage() {
   const studio = await getStudioDocument('venues')
-  if (studio) {
-    const live = await getLiveData(studio.doc)
-    return (
-      <>
-        {live.venues && <JsonLd data={venuesJsonLd(live.venues)} />}
-        <StudioPage doc={studio.doc} slug="venues" preview={studio.preview} live={live} />
-      </>
-    )
-  }
-
-  const [venues, page] = await Promise.all([getVenues(), getPage('venues')])
+  if (!studio) notFound()
+  const live = await getLiveData(studio.doc)
   return (
     <>
-      <JsonLd data={venuesJsonLd(venues)} />
-      <VenuesClient venues={venues} content={page?.content} />
+      {live.venues && <JsonLd data={venuesJsonLd(live.venues)} />}
+      <StudioPage doc={studio.doc} slug="venues" preview={studio.preview} live={live} />
     </>
   )
 }

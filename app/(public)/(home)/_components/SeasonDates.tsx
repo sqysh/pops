@@ -10,16 +10,6 @@ import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/home'
 import { LinkSpinner } from '@/components/common/LinkBody'
 
-// Wording for each concert lives in the page content (season_concert_<n>_name/_date).
-// A concert keeps its number for the whole season, so taking one off the page
-// once it has been played leaves the wording saved for the others untouched.
-const CONCERTS = [
-  { n: 3, image: '/images/season-6.jpg' },
-  { n: 4, image: '/images/season-3.jpg' },
-  { n: 5, image: '/images/season-1.jpg' },
-  { n: 6, image: '/images/season-5.jpg' }
-]
-
 // two across on phones and four on wide screens; a shorter lineup (CueBox drops concerts once they're over) fills its row instead of leaving gaps
 const COLUMNS: Record<number, string> = { 1: 'grid-cols-1 max-w-sm mx-auto', 2: 'grid-cols-2', 3: 'grid-cols-3' }
 
@@ -31,7 +21,7 @@ export interface LineupConcert {
   href: string | null
 }
 
-/** Wording in place of the home page's, from Studio's Concerts block (season lineup). */
+/** The wording around the lineup, from Studio's Concerts block (season lineup). */
 export interface LineupText {
   eyebrow: string
   titleImage: string
@@ -42,27 +32,16 @@ export interface LineupText {
 }
 
 interface Props {
-  concertsPageLive?: boolean
-  content?: unknown
-  /** CueBox's concerts, from Studio; the home page's own four otherwise. */
-  concerts?: LineupConcert[]
-  text?: LineupText
+  /** CueBox's concerts still to come. */
+  concerts: LineupConcert[]
+  text: LineupText
 }
 
 /** The home page's season: the fire backdrop, the season's title artwork and gold lines, then a card per concert. */
-export function SeasonDates({ concertsPageLive, content, concerts: given, text }: Props) {
-  const { t, list } = pageCopy(content, pageContent)
-
-  const concerts: LineupConcert[] =
-    given ??
-    CONCERTS.map(({ n, image }) => {
-      const name = t(`season_concert_${n}_name`)
-      return { name, date: t(`season_concert_${n}_date`), image, href: concertsPageLive ? `/concerts?ref=${name}` : null }
-    })
-  const taglines = text?.taglines ?? list('season_taglines')
-  const captioned = !!given
-  const shape = captioned ? 'flex flex-col' : 'aspect-3/4'
-  const titleImage = text ? text.titleImage : '/images/like-no-other.png'
+export function SeasonDates({ concerts, text }: Props) {
+  // only the cards' screen-reader label keeps the home page's default wording
+  const { t } = pageCopy(undefined, pageContent)
+  const { taglines, titleImage } = text
 
   const scrollY = useMotionValue(0)
   const bgY = useTransform(scrollY, [0, 953], ['0%', '20%'])
@@ -124,24 +103,19 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
             transition={enter()}
             className="font-changa text-sm uppercase tracking-[0.4em] text-blaze-text mb-6"
           >
-            {text?.eyebrow ?? t('season_eyebrow')}
+            {text.eyebrow}
           </motion.h2>
 
           {titleImage && (
-          <motion.div
-            initial={{ y: 12 }}
-            whileInView={{ y: 0 }}
-            viewport={REVEAL_VIEWPORT}
-            transition={enter(0.05)}
-            className="mb-8"
-          >
-            <Picture
-              src={titleImage}
-              alt={text?.titleAlt ?? t('season_title_image_alt')}
-              className="w-full h-full max-w-lg mx-auto"
-              quality={75}
-            />
-          </motion.div>
+            <motion.div
+              initial={{ y: 12 }}
+              whileInView={{ y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={enter(0.05)}
+              className="mb-8"
+            >
+              <Picture src={titleImage} alt={text.titleAlt} className="w-full h-full max-w-lg mx-auto" quality={75} />
+            </motion.div>
           )}
 
           <div className="flex flex-col items-center gap-1 mb-8">
@@ -175,7 +149,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
             transition={enter(0.1)}
             className="font-lato text-sm text-white/80 max-w-lg mx-auto leading-relaxed"
           >
-            {text?.intro ?? t('season_intro')}
+            {text.intro}
           </motion.p>
         </div>
       </div>
@@ -192,7 +166,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
             className="flex items-center gap-3 mb-8"
           >
             <div className="w-6 h-px bg-blaze" aria-hidden="true" />
-            <h3 className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text">{text?.heading ?? t('season_lineup_heading')}</h3>
+            <h3 className="font-changa text-sm uppercase tracking-[0.3em] text-blaze-text">{text.heading}</h3>
           </motion.div>
 
           <motion.div
@@ -204,7 +178,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
           >
             {concerts.map((concert, i) => {
               // CueBox's square artwork prints the concert's title near its bottom edge, so it shows whole with the date and name under it
-              const card = captioned ? (
+              const card = (
                 <>
                   <div className="relative aspect-square overflow-hidden">
                     <Picture
@@ -221,22 +195,6 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
                     <h4 className="font-changa text-white text-lg leading-tight">{concert.name}</h4>
                   </div>
                 </>
-              ) : (
-                <>
-                  <Picture
-                    src={concert.image}
-                    alt={concert.name}
-                    fill
-                    quality={50}
-                    className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
-                    sizes="(max-width: 990px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="font-changa text-blaze-text text-sm uppercase tracking-[0.2em] mb-1">{concert.date}</p>
-                    <h4 className="font-changa text-white text-lg leading-tight">{concert.name}</h4>
-                  </div>
-                </>
               )
 
               return concert.href ? (
@@ -244,7 +202,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
                   key={i}
                   href={concert.href}
                   aria-label={t('season_concert_link_label', { name: concert.name })}
-                  className={`relative overflow-hidden bg-black group ${shape} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze`}
+                  className={`relative overflow-hidden bg-black group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze`}
                 >
                   {card}
                   <LinkSpinner
@@ -253,7 +211,7 @@ export function SeasonDates({ concertsPageLive, content, concerts: given, text }
                   />
                 </Link>
               ) : (
-                <div key={i} className={`relative overflow-hidden bg-black group ${shape}`}>
+                <div key={i} className="relative overflow-hidden bg-black group flex flex-col">
                   {card}
                 </div>
               )

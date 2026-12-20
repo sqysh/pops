@@ -1,10 +1,5 @@
-import { getPage } from '@/lib/actions/page/getPage'
-import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
-import { getLiveData } from '@/lib/actions/page/getLiveData'
-import { StudioPage } from '@/components/studio/StudioPage'
-import { getTeamMemberByRole } from '@/lib/actions/team/getTeamMemberByRole'
-import { StaffClient } from './StaffClient'
 import { pageMetadata } from '@/lib/config/seo'
+import { StudioRoute } from '@/components/studio/StudioRoute'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,10 +9,6 @@ export const metadata = pageMetadata({
   path: '/staff'
 })
 
-export default async function StaffPage() {
-  const studio = await getStudioDocument('staff')
-  if (studio) return <StudioPage doc={studio.doc} slug="staff" preview={studio.preview} live={await getLiveData(studio.doc)} />
-
-  const [staff, page] = await Promise.all([getTeamMemberByRole('STAFF'), getPage('staff')])
-  return <StaffClient staff={staff} content={page?.content} />
+export default function StaffPage() {
+  return <StudioRoute slug="staff" />
 }

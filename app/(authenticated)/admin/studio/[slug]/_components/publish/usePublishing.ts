@@ -7,7 +7,7 @@ import type { TakeDown } from '@/lib/studio/publishing'
 import type { ToastMessage } from '../Notices'
 import type { PublishLabel } from './PublishButton'
 
-export type Confirming = 'replace' | 'offline' | 'oldPage' | null
+export type Confirming = 'offline' | null
 
 interface Options {
   slug: string
@@ -15,8 +15,7 @@ interface Options {
   doc: PageDocument
   /** What visitors see now, while the page is live in Studio. */
   published: PageDocument | null
-  /** Whether the page is Studio's, live or offline, rather than the site's old built-in page. */
-  inStudio: boolean
+  /** One of the site's own pages (not made in Studio), which is already in its menus. */
   builtIn: boolean
   takeDown: TakeDown
   /** From useAutosave: null once saving has stopped over a conflict, which the editor already shows. */
@@ -24,14 +23,9 @@ interface Options {
   notify: (toast: ToastMessage) => void
 }
 
-/**
- * The page's live state and the steps that change it: publishing (after
- * checking it's finished, and asking first when it replaces one of the site's
- * own pages), taking it offline, and switching back to the old page.
- */
-export function usePublishing({ slug, path, doc, published: initialPublished, inStudio: initialInStudio, builtIn, takeDown, publish, notify }: Options) {
+/** The page's live state and the steps that change it: publishing (after checking it's finished) and taking it offline. */
+export function usePublishing({ slug, path, doc, published: initialPublished, builtIn, takeDown, publish, notify }: Options) {
   const [published, setPublished] = useState(initialPublished)
-  const [inStudio, setInStudio] = useState(initialInStudio)
   const [checking, setChecking] = useState(false)
   const [confirming, setConfirming] = useState<Confirming>(null)
   const [busy, setBusy] = useState(false)
@@ -57,7 +51,6 @@ export function usePublishing({ slug, path, doc, published: initialPublished, in
     if (result?.success) {
       setChecking(false)
       setPublished(sent.doc)
-      setInStudio(true)
       setPublishes((n) => n + 1)
       notify({ message: live ? 'Updated. Visitors see the changes now.' : 'Published. Visitors can see the page now.', href: path })
       if (!live && !builtIn) setOfferMenu(true)
@@ -71,21 +64,19 @@ export function usePublishing({ slug, path, doc, published: initialPublished, in
   const requestPublish = () => {
     if (blockingProblems(doc).length) return setChecking(true)
     setChecking(false)
-    if (builtIn && !inStudio) return setConfirming('replace')
     void go()
   }
 
-  const takeDownNow = async (how: 'offline' | 'oldPage') => {
+  const takeOffline = async () => {
     setConfirming(null)
     setBusy(true)
-    const result = await takeStudioPageDown(slug, how).catch(() => null)
+    const result = await takeStudioPageDown(slug).catch(() => null)
     setBusy(false)
     if (!result?.success) {
       return notify({ message: (result?.success === false && result.error) || 'The page couldn’t be changed. Check your connection and try again.' })
     }
     setPublished(null)
-    if (how === 'oldPage') setInStudio(false)
-    notify({ message: how === 'offline' ? `Taken offline. Visitors now see ${takeDown.offlineShows} at ${path}.` : 'Switched back. Visitors see the old page again.' })
+    notify({ message: `Taken offline. Visitors now see ${takeDown.offlineShows} at ${path}.` })
   }
 
   return {
@@ -100,11 +91,10 @@ export function usePublishing({ slug, path, doc, published: initialPublished, in
     requestPublish,
     offerMenu,
     closeMenuOffer,
-    confirm: () => (confirming === 'replace' ? go() : confirming && takeDownNow(confirming)),
+    confirm: () => confirming && takeOffline(),
     menu: {
       liveHref: live ? path : null,
-      onTakeOffline: takeDown.offline && live ? () => setConfirming('offline') : null,
-      onSwitchBack: takeDown.oldPage && inStudio ? () => setConfirming('oldPage') : null
+      onTakeOffline: takeDown.offline && live ? () => setConfirming('offline') : null
     }
   }
 }

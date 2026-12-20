@@ -50,7 +50,6 @@ export default async function StudioEditorPage(props: { params: Promise<{ slug: 
       sitePaths={sitePaths}
       dropped={dropped}
       published={published}
-      inStudio={inStudio}
       builtIn={builtIn}
       takeDown={takeDownOptions(slug, builtIn)}
     />

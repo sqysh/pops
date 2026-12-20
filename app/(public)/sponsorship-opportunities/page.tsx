@@ -1,9 +1,5 @@
-import { getPage } from '@/lib/actions/page/getPage'
-import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
-import { StudioPage } from '@/components/studio/StudioPage'
-import { SponsorshipOpportunitiesClient } from './SponsorshipOpportunitiesClient'
 import { pageMetadata } from '@/lib/config/seo'
-import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioRoute } from '@/components/studio/StudioRoute'
 
 export const metadata = pageMetadata({
   title: 'Sponsorship Opportunities',
@@ -12,10 +8,6 @@ export const metadata = pageMetadata({
   path: '/sponsorship-opportunities'
 })
 
-export default async function SponsorshipOpportunitiesPage() {
-  const studio = await getStudioDocument('sponsorship-opportunities')
-  if (studio) return <StudioPage doc={studio.doc} slug="sponsorship-opportunities" preview={studio.preview} live={await getLiveData(studio.doc)} />
-
-  const data = await getPage('sponsorship-opportunities')
-  return <SponsorshipOpportunitiesClient data={data} />
+export default function SponsorshipOpportunitiesPage() {
+  return <StudioRoute slug="sponsorship-opportunities" />
 }

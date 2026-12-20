@@ -85,33 +85,28 @@ export async function publishStudioPage(slug: string, doc: unknown, revision: nu
 }
 
 /**
- * Takes a live page down without losing its draft: offline for a page made in
- * Studio (or one that comes and goes, like Bubbles Bash), or back to the old
- * built-in page for one of the site's own pages. See takeDownOptions.
+ * Takes a live page offline without losing its draft: a page made in Studio,
+ * or one of the site's own that comes and goes (Bubbles Bash, Concerts, the
+ * camp application). The site needs its other pages, so they stay up. See takeDownOptions.
  */
-export async function takeStudioPageDown(slug: string, how: 'offline' | 'oldPage'): Promise<TakeDownResult> {
+export async function takeStudioPageDown(slug: string): Promise<TakeDownResult> {
   const gate = await requireStudio()
   if (gate.ok === false) return denied(gate)
-  if (typeof slug !== 'string' || (how !== 'offline' && how !== 'oldPage')) return { success: false, error: 'That page no longer exists.' }
+  if (typeof slug !== 'string') return { success: false, error: 'That page no longer exists.' }
 
-  const builtIn = isBuiltIn(slug)
-  if (!takeDownOptions(slug, builtIn)[how]) {
-    return { success: false, error: builtIn ? 'The website needs this page, so it can’t go offline.' : 'This page was made in Studio, so there’s no old page to go back to.' }
-  }
+  if (!takeDownOptions(slug, isBuiltIn(slug)).offline) return { success: false, error: 'The website needs this page, so it can’t go offline.' }
 
   const result = await prisma.page
     .updateMany({
-      where: { slug, mode: 'BLOCKS', ...(how === 'offline' ? { published: { not: Prisma.DbNull } } : {}) },
+      where: { slug, mode: 'BLOCKS', published: { not: Prisma.DbNull } },
       // DbNull empties the column; a plain null would store the JSON value null
-      data: { published: Prisma.DbNull, publishedAt: null, publishedBy: null, ...(how === 'oldPage' ? { mode: 'LEGACY' as const } : {}) }
+      data: { published: Prisma.DbNull, publishedAt: null, publishedBy: null }
     })
     .catch(() => null)
   if (!result) return { success: false, error: 'The page couldn’t be changed. Check your connection and try again.' }
-  if (result.count === 0) return { success: false, error: how === 'offline' ? 'This page is already offline.' : 'This page already shows the old version.' }
+  if (result.count === 0) return { success: false, error: 'This page is already offline.' }
 
   revalidatePath('/', 'layout')
-  await createLog('info', how === 'offline' ? `Studio page taken offline: ${slug}` : `Studio page switched back to the old page: ${slug}`, { slug, by: gate.name }).catch(
-    () => null
-  )
+  await createLog('info', `Studio page taken offline: ${slug}`, { slug, by: gate.name }).catch(() => null)
   return { success: true }
 }

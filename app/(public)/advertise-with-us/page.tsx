@@ -1,9 +1,5 @@
-import { getPage } from '@/lib/actions/page/getPage'
-import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
-import { StudioPage } from '@/components/studio/StudioPage'
-import { AdvertiseWithUsClient } from '@/app/(public)/advertise-with-us/AdvertiseWithUsClient'
 import { pageMetadata } from '@/lib/config/seo'
-import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioRoute } from '@/components/studio/StudioRoute'
 
 export const metadata = pageMetadata({
   title: 'Advertise With Us',
@@ -11,10 +7,6 @@ export const metadata = pageMetadata({
   path: '/advertise-with-us'
 })
 
-export default async function AdvertiseWithUsPage() {
-  const studio = await getStudioDocument('advertise-with-us')
-  if (studio) return <StudioPage doc={studio.doc} slug="advertise-with-us" preview={studio.preview} live={await getLiveData(studio.doc)} />
-
-  const data = await getPage('advertise-with-us')
-  return <AdvertiseWithUsClient data={data?.content} />
+export default function AdvertiseWithUsPage() {
+  return <StudioRoute slug="advertise-with-us" />
 }

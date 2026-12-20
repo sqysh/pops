@@ -9,7 +9,7 @@ import { resend } from '../../resend'
 import { isBotSubmission } from '@/lib/utils/spam-guard'
 import { recentFromIp } from '@/lib/utils/rate-limit'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
-import { switchedPageLive } from '@/lib/utils/page-switch.utils'
+import { pageLive } from '@/lib/utils/page-live.utils'
 import { ActionResult } from '@/app/action.types'
 import { CampApplicationFormInput, campApplicationSchema } from '../../schemas/camp-application.schema'
 
@@ -38,12 +38,11 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
     return { success: true, data: null }
   }
 
-  // applications are taken only while the page is live (published in Studio, or before that, switched on in Settings)
-  const [setting, page] = await Promise.all([
-    prisma.siteSetting.findUnique({ where: { key: 'campApplicationsEnabled' } }).catch(() => null),
-    prisma.page.findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null)
-  ])
-  if (!switchedPageLive(setting, page)) {
+  // applications are taken only while the page is published in Studio
+  const page = await prisma.page
+    .findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } })
+    .catch(() => null)
+  if (!pageLive(page)) {
     return { success: false, error: 'Camp applications are closed right now.', data: null }
   }
 

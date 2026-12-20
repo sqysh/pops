@@ -9,7 +9,6 @@ import { hasContent, withoutEmptyItems } from '../lib/studio/fields.ts'
 import { richFromParagraphs } from '../lib/studio/rich-text.ts'
 import { eventListing } from '../lib/studio/event-listing.ts'
 import { takeDownOptions } from '../lib/studio/publishing.ts'
-import { MIGRATIONS } from './studio-migrate/index.js'
 import { defaultFooterMenu, defaultHeaderMenu, footerMenuSchema, headerBreakpoint, headerMenuSchema, headerMenuWidth, isActiveHref, linkLabel, menuProblems, shownHeader } from '../lib/studio/menus.ts'
 import { canMoveHeaderLink, moveFooterLink, moveHeaderLink } from '../lib/studio/menu-operations.ts'
 
@@ -153,16 +152,16 @@ rule(JSON.stringify(flip(live)) !== JSON.stringify(live) && sameDocument(live, f
 rule(!sameDocument(live, doc([{ ...live.blocks[0], hidden: true }])), 'hiding a block counts as a change (the editor offers “Update”)')
 rule(!sameDocument(live, null), 'a page that was never published always has something to publish')
 const created = takeDownOptions('summer-gala', false)
-rule(created.offline && !created.oldPage, 'a page made in Studio can go offline, and has no old page to go back to')
+rule(created.offline, 'a page made in Studio can go offline')
 const donate = takeDownOptions('donate', true)
-rule(!donate.offline && donate.oldPage, 'Donate can’t go offline, only back to its old page')
+rule(!donate.offline, 'Donate can’t go offline: the site needs it')
 const bash = takeDownOptions('bubbles-bash', true)
-rule(bash.offline && bash.oldPage, 'Bubbles Bash can go offline (its switch in Settings did that) or back to its old page')
+rule(bash.offline, 'Bubbles Bash can go offline (its switch in Settings did that)')
 const concertsPage = takeDownOptions('concerts', true)
-rule(concertsPage.offline && concertsPage.oldPage && /coming soon/.test(concertsPage.offlineShows), 'Concerts can go offline, showing its “coming soon” screen as its switch in Settings did, or back to its old page')
+rule(concertsPage.offline && /coming soon/.test(concertsPage.offlineShows), 'Concerts can go offline, showing its “coming soon” screen as its switch in Settings did')
 rule(bash.offlineShows.includes('page not found'), 'Bubbles Bash offline is “page not found”, as before')
 const camp = takeDownOptions('camp-application', true)
-rule(camp.offline && camp.oldPage && camp.offlineShows.includes('page not found'), 'Camp Application can go offline (“page not found”, like Bubbles Bash), replacing its switch in Settings')
+rule(camp.offline && camp.offlineShows.includes('page not found'), 'Camp Application can go offline (“page not found”, like Bubbles Bash), replacing its switch in Settings')
 
 heading('Event listing (search engines’ event results)')
 const details = newBlock('eventDetails')
@@ -179,13 +178,6 @@ rule(eventListing(doc([{ ...details, hidden: true }]), 'Gala') === null && event
 const onSite = newBlock('eventHero')
 Object.assign(onSite.content, { primary: { label: 'Details', href: '#details' } })
 rule(eventListing(doc([onSite, details]), 'Gala')?.ticketUrl === '', 'a header button that stays on the page isn’t taken for a ticket link')
-
-heading('Page migrations (from the default wording, as for a page nobody has edited)')
-for (const [slug, migrate] of Object.entries(MIGRATIONS)) {
-  const { path, doc: draft } = await migrate([], { updatedAt: new Date('2026-12-01T12:00:00Z') })
-  const parsed = parseDocument(draft)
-  rule(parsed.ok && !blockingProblems(parsed.doc).length && path === (slug === 'home' ? '/' : `/${slug}`), `${slug} becomes a draft that saves and could be published as it is`)
-}
 
 heading('Menus')
 const menuNavWords = { nav_home: 'Home', nav_concerts: 'Concerts', nav_sundays_at_neel: 'Sundays@Neel', nav_education: 'Education', nav_venues: 'Venues', nav_about: 'About', nav_support: 'Support', nav_more: 'More' }

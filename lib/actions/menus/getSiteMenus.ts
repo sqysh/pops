@@ -6,7 +6,7 @@ import { pageContent as bubblesBashContent } from '@/lib/constants/page-content/
 import { pageContent as footerContent } from '@/lib/constants/page-content/footer'
 import { pageContent as navigationContent } from '@/lib/constants/page-content/navigation'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
-import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
+import { BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
 import {
   defaultFooterMenu,
   defaultHeaderMenu,
@@ -18,8 +18,7 @@ import {
   type FooterMenu,
   type HeaderMenu
 } from '@/lib/studio/menus'
-import { bubblesBashLive, bubblesBashStudioName } from '@/lib/utils/bubbles-bash.utils'
-import { switchedPageLive } from '@/lib/utils/page-switch.utils'
+import { bubblesBashStudioName } from '@/lib/utils/bubbles-bash.utils'
 
 export interface SavedMenu {
   revision: number
@@ -62,25 +61,17 @@ export const getSiteMenus = cache(async () => {
  * live (their links hide), and the names that links left blank take.
  */
 export const getMenuContext = cache(async () => {
-  const [settings, pages, bash, concerts, camp] = await Promise.all([
-    prisma.siteSetting.findMany({ where: { key: { in: ['concertsPageLive', 'campApplicationsEnabled', BUBBLES_BASH_SETTING_KEY] } } }).catch(() => []),
+  const [pages, bash] = await Promise.all([
     prisma.page.findMany({ where: { path: { not: null } }, select: { slug: true, path: true, title: true, mode: true, publishedAt: true, trashedAt: true } }).catch(() => []),
     prisma.page
       .findUnique({ where: { slug: BUBBLES_BASH_SLUG }, select: { mode: true, published: true, title: true, trashedAt: true, content: true } })
-      .catch(() => null),
-    prisma.page.findUnique({ where: { slug: 'concerts' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null),
-    prisma.page.findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } }).catch(() => null)
+      .catch(() => null)
   ])
   const builtIn = new Set(PAGE_CONTENT.map((p) => p.slug))
   const madeInStudio = pages.filter((p) => !builtIn.has(p.slug))
 
-  const hidden = [
-    ...(switchedPageLive(settings.find((s) => s.key === 'concertsPageLive'), concerts) ? [] : ['/concerts']),
-    ...(switchedPageLive(settings.find((s) => s.key === 'campApplicationsEnabled'), camp) ? [] : ['/camp-application']),
-    ...(bubblesBashLive(settings.find((s) => s.key === BUBBLES_BASH_SETTING_KEY), bash) ? [] : ['/bubbles-bash']),
-    // a page made in Studio shows once published, and not from the Trash
-    ...madeInStudio.filter((p) => p.mode !== 'BLOCKS' || !p.publishedAt || p.trashedAt).map((p) => p.path!)
-  ]
+  // a page shows once it's published from Studio, and not while it's offline or in the Trash
+  const hidden = pages.filter((p) => p.mode !== 'BLOCKS' || !p.publishedAt || p.trashedAt).map((p) => p.path!)
 
   const bashName = bubblesBashStudioName(bash) ?? (pageCopy(contentOf(bash), bubblesBashContent).t('bash_title') || 'Bubbles Bash')
   const names: Record<string, string> = Object.fromEntries([...madeInStudio.map((p) => [p.path!, p.title] as const), ['/bubbles-bash', bashName] as const])

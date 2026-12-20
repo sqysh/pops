@@ -1,17 +1,11 @@
-import { pageMetadata } from '@/lib/config/seo'
 import { notFound } from 'next/navigation'
-import prisma from '@/prisma/client'
-import { PageField } from '@/types/page.types'
-import { BUBBLES_BASH_SETTING_KEY, BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
-import BubbleBashClient from './BubbleBashClient'
-import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
-import { StudioPage } from '@/components/studio/StudioPage'
+import { pageMetadata } from '@/lib/config/seo'
 import { JsonLd } from '@/lib/layout/JsonLd'
-import { galaJsonLd, studioEventJsonLd } from '@/lib/config/structured-data'
-import { pageCopy } from '@/lib/page-content/copy'
-import { publicUrlProblem } from '@/lib/page-content/url'
-import { pageContent } from '@/lib/constants/page-content/bubbles-bash'
+import { studioEventJsonLd } from '@/lib/config/structured-data'
+import { getStudioDocument } from '@/lib/actions/page/getStudioDocument'
 import { getLiveData } from '@/lib/actions/page/getLiveData'
+import { StudioPage } from '@/components/studio/StudioPage'
+import { BUBBLES_BASH_SLUG } from '@/lib/constants/bubbles-bash.constants'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,49 +16,16 @@ export const metadata = pageMetadata({
   path: '/bubbles-bash'
 })
 
+/** Shown while published in Studio, and as a draft to an admin previewing it; "page not found" while taken offline. */
 export default async function BubbleBashPage() {
-  // a Studio preview shows even while the page is switched off, so it can be prepared in advance
   const studio = await getStudioDocument(BUBBLES_BASH_SLUG)
-  if (studio?.preview) return <StudioPage doc={studio.doc} slug={BUBBLES_BASH_SLUG} preview live={await getLiveData(studio.doc)} />
-
-  const [setting, page] = await Promise.all([
-    prisma.siteSetting.findUnique({ where: { key: BUBBLES_BASH_SETTING_KEY } }).catch(() => null),
-    prisma.page.findUnique({ where: { slug: BUBBLES_BASH_SLUG } }).catch(() => null)
-  ])
-
-  // once the page is in Studio, Publish and Take offline decide whether it shows, not the switch in Settings
-  if (page?.mode === 'BLOCKS') {
-    if (!studio) notFound()
-    const event = studioEventJsonLd(studio.doc, studio.title, '/bubbles-bash')
-    return (
-      <>
-        {event && <JsonLd data={event} />}
-        <StudioPage doc={studio.doc} slug={BUBBLES_BASH_SLUG} preview={false} live={await getLiveData(studio.doc)} />
-      </>
-    )
-  }
-  if (!setting?.value) notFound()
-
-  const content = (page?.content as unknown as PageField[]) ?? []
-
-  // the event is described from the same wording the page shows, so the two cannot disagree
-  const { t, list } = pageCopy(content, pageContent)
-  const ticketUrl = t('bash_ticket_url')
-  const event = galaJsonLd({
-    name: t('bash_title'),
-    description: list('bash_description').join(' '),
-    dateText: t('bash_date'),
-    timeText: t('bash_time'),
-    venueName: t('bash_venue_name'),
-    venueAddress: t('bash_venue_address'),
-    ticketUrl: publicUrlProblem(ticketUrl) ? '' : ticketUrl,
-    path: '/bubbles-bash'
-  })
-
+  if (!studio) notFound()
+  // the event is listed in search engines' event results while it's live
+  const event = studio.preview ? null : studioEventJsonLd(studio.doc, studio.title, '/bubbles-bash')
   return (
     <>
       {event && <JsonLd data={event} />}
-      <BubbleBashClient content={content} />
+      <StudioPage doc={studio.doc} slug={BUBBLES_BASH_SLUG} preview={studio.preview} live={await getLiveData(studio.doc)} />
     </>
   )
 }

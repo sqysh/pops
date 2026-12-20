@@ -9,12 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "generate": "prisma generate",
-    "seed:site-setting": "node --env-file=.env scripts/seed-site-setting.js",
     "seed:page-content": "node --env-file=.env scripts/seed-page-content.js",
     "generate:page-content": "node scripts/generate-page-content-index.js",
     "check:actions": "node scripts/check-action-guards.js",
     "check:studio": "node scripts/check-studio.js",
-    "studio:migrate": "node scripts/studio-migrate.js",
     "fix-enums": "node --env-file=.env scripts/fix-enums.js",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build"

@@ -20,14 +20,6 @@ const dir = new URL('../lib/constants/page-content/', import.meta.url)
 /** Rows saved under an old slug before a page moved. Carried over, wording and all. */
 const RENAMED = { 'bubble-bash': 'bubbles-bash' }
 
-const SETTINGS = [
-  {
-    key: 'bubblesBashLive',
-    name: 'Bubbles Bash Page',
-    description: 'Makes /bubbles-bash visible to the public',
-    value: false
-  }
-]
 
 async function loadDefinitions() {
   const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'index.ts')
@@ -90,23 +82,11 @@ async function seedPages(pages) {
   return totals
 }
 
-async function seedSettings() {
-  for (const setting of SETTINGS) {
-    const existing = await prisma.siteSetting.findUnique({ where: { key: setting.key } })
-    if (existing) {
-      console.log(`${tag}= setting ${setting.key}: exists (${existing.value ? 'on' : 'off'}), left alone`)
-      continue
-    }
-    console.log(`${tag}+ setting ${setting.key}: created, off`)
-    if (!dryRun) await prisma.siteSetting.create({ data: setting })
-  }
-}
 
 async function main() {
   const pages = await loadDefinitions()
   await carryOverRenamedPages()
   const totals = await seedPages(pages)
-  await seedSettings()
   console.log(
     `\n${tag}${pages.length} pages: ${totals.created} new, ${totals.updated} gaining fields, ${totals.unchanged} unchanged; ${totals.fields} fields added. No stored wording was changed.`
   )
