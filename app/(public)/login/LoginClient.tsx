@@ -18,8 +18,8 @@ export default function LoginClient({ content, authErrorContent }: { content: un
   const [loadingGoogle, setLoadingGoogle] = useState(false)
   const searchParams = useSearchParams()
   const urlError = searchParams.get('error')
-  // where to go once signed in: an admin page that sent you here (such as Studio's present), else the dashboard
-  const next = searchParams.get('next')
+  // where to go once signed in: the admin page that sent you here (such as Studio's present; the proxy sends callbackUrl), else the dashboard
+  const next = searchParams.get('next') ?? searchParams.get('callbackUrl')
   const redirectTo = next && /^\/admin\/[\w\-/]*$/.test(next) ? next : '/admin/dashboard'
   const errorInfo = useMemo(
     () => (urlError ? getAuthErrorMessage(urlError, authErrorContent) : null),

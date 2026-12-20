@@ -95,7 +95,7 @@ export default function AdminLayoutClient({ user, children }) {
 
           <nav aria-label="Dashboard sections" className="border border-neutral-300 bg-white">
             <ul role="list" className="flex flex-col">
-              {/* Studio and Menus show only to those who can use them (STUDIO_ROLES) */}
+              {/* Studio shows only to those who can use it (studioRoles) */}
               {SECTIONS.filter((s) => !('studio' in s) || canUseStudio(user.role)).map(({ label, href, Icon }) => {
                 const active = isActive(href)
 

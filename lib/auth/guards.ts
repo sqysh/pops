@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { UserRole } from '@prisma/client'
 import prisma from '@/prisma/client'
 import { auth } from '../auth'
-import { STUDIO_ROLES } from '@/lib/constants/studio-access'
+import { studioRoles } from '@/lib/constants/studio-access'
 
 /**
  * The one place that decides who is signed in and what they may do.
@@ -56,8 +56,8 @@ export const requireStaff = () => requireRole(STAFF)
 export const requireAdmin = () => requireRole(ADMINS)
 /** Super user only. */
 export const requireSuper = () => requireRole(SUPERS)
-/** Whoever may use Studio and Menus (see STUDIO_ROLES). */
-export const requireStudio = () => requireRole(STUDIO_ROLES)
+/** Whoever may use Studio right now (see studioRoles). */
+export const requireStudio = () => requireRole(studioRoles())
 
 /** The shape every action already returns on failure. */
 export const denied = (gate: Extract<Gate, { ok: false }>) => ({ success: false as const, error: gate.error })

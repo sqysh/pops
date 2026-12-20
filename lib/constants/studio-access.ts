@@ -1,10 +1,18 @@
 import { UserRole } from '@prisma/client'
 
 /**
- * Who can use Studio: super users, and the conductor, who is given it as a
- * present (Studio → present). Adding UserRole.ADMIN here opens it to the
- * admins too (the menu entry, the pages and every Studio action follow this list).
+ * When Studio opens to the conductor, as a present: the surprise email is
+ * scheduled for this moment (Sunday 20 December 2026, 9:00 am Eastern), and
+ * Studio appears for them then, not before, so it stays a surprise.
  */
-export const STUDIO_ROLES: readonly UserRole[] = [UserRole.SUPER_USER, UserRole.CONDUCTOR]
+export const CONDUCTOR_STUDIO_FROM = new Date('2026-12-20T09:00:00-05:00')
 
-export const canUseStudio = (role: string | null | undefined) => STUDIO_ROLES.some((r) => r === role)
+/**
+ * Who can use Studio: super users, and the conductor from CONDUCTOR_STUDIO_FROM.
+ * Adding UserRole.ADMIN here opens it to the admins too (the menu entry, the
+ * pages and every Studio action follow this list).
+ */
+export const studioRoles = (now = Date.now()): readonly UserRole[] =>
+  now >= CONDUCTOR_STUDIO_FROM.getTime() ? [UserRole.SUPER_USER, UserRole.CONDUCTOR] : [UserRole.SUPER_USER]
+
+export const canUseStudio = (role: string | null | undefined) => studioRoles().some((r) => r === role)
