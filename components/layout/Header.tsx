@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { motion } from 'framer-motion'
 import { enter, stagger } from '@/lib/constants/motion'
@@ -16,6 +15,7 @@ import LogoSVG from './LogoSVG'
 import { useAppStore } from '@/stores/useAppStore'
 import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
 import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
+import useSitePath from '@/lib/hooks/useSitePath'
 
 const NAV_LINK =
   'relative group font-changa text-sm uppercase tracking-[0.2em] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm'
@@ -131,7 +131,7 @@ interface HeaderProps {
 }
 
 export function Header({ menu, breakpoint, navContent = [] }: HeaderProps) {
-  const path = usePathname()
+  const path = useSitePath()
   const navLinks = getNavigationLinks(path, menu)
   const widths = HEADER_BREAKPOINT[breakpoint] ?? HEADER_BREAKPOINT[1315]
   const [openTextKey, setOpenTextKey] = useState('')

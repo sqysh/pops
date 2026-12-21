@@ -267,13 +267,6 @@ export const pageContent = {
       section: 'Screen Reader Text'
     },
     {
-      id: 'season_concert_link_label',
-      type: 'text',
-      label: 'Lineup concert link label for screen readers ({name} is the concert name)',
-      value: 'View {name}',
-      section: 'Screen Reader Text'
-    },
-    {
       id: 'question_methods_label',
       type: 'text',
       label: 'Contact cards list label for screen readers',

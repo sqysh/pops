@@ -61,7 +61,8 @@ export function Funds({ block }: BlockProps) {
               {card.image.src && (
                 <div className="relative aspect-3/2 overflow-hidden shrink-0">
                   <Picture
-                    priority
+                    // below the page header, so no preload: six preloads held back the header's image
+                    sizes="(min-width: 1200px) 33vw, (min-width: 760px) 50vw, 100vw"
                     src={card.image.src}
                     alt={card.image.alt || card.label}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"

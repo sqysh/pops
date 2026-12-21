@@ -40,7 +40,8 @@ export default function TeamMemberCard({ teamMember, index, href }: Props) {
             />
           ) : teamMember.imageUrl ? (
             <Picture
-              priority
+              // only the first row is near the top; marking every card held back the hero image
+              priority={index < 4}
               fill
               src={teamMember.imageUrl}
               alt={`${teamMember.firstName} ${teamMember.lastName}`}

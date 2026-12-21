@@ -1,6 +1,5 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
 import { MotionConfig } from 'framer-motion'
 import useScrollToTop from '@/lib/hooks/useScrollToTop'
 import { toggleHeaderFooter } from '@/lib/utils/string.functions'
@@ -13,6 +12,7 @@ import { FooterDataParsed } from '@/types/footer.types'
 import { PageField } from '@/types/page.types'
 import { MotionPreference } from '@/components/layout/MotionPreference'
 import { useMotionPaused } from '@/lib/hooks/useMotionPaused'
+import useSitePath from '@/lib/hooks/useSitePath'
 
 export default function RootLayoutShell({
   children,
@@ -33,7 +33,7 @@ export default function RootLayoutShell({
   editing?: boolean
 }) {
   useScrollToTop()
-  const pathname = usePathname()
+  const pathname = useSitePath()
   const { paused } = useMotionPaused()
 
   const showChrome = toggleHeaderFooter(pathname) || !!studioPaths?.includes(pathname)

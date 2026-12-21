@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { FloatingParticles } from '@/components/layout/FloatingParticles'
@@ -43,14 +44,17 @@ export default function CompactPageHero({
     // the negative margin has to match the header's height at each breakpoint,
     // otherwise the hero slides past the top of the page on small screens
     <section className="relative overflow-hidden -mt-14 430:-mt-16 sm:-mt-20">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url('${backgroundImage}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center'
-        }}
+      {/* An <img>, not a CSS background: the picture is the page's largest paint, and a background
+          was only found once the stylesheet had loaded (about 2.5s late on mobile) */}
+      <Image
+        src={backgroundImage}
+        alt=""
         aria-hidden="true"
+        fill
+        preload
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover"
       />
       <FloatingParticles count={80} />
       <div className="absolute inset-0 bg-black/30" />

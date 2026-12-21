@@ -10,6 +10,7 @@ import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/home'
 import { LinkBody, LinkSpinner } from '@/components/common/LinkBody'
 import type { SectionText } from './SponsorsBlock'
+import { APP_TIMEZONE } from '@/lib/utils/date.utils'
 
 type Article = Pick<News, 'id' | 'title' | 'excerpt' | 'imageUrl'> & { createdAt: Date | string; isPublished?: boolean }
 
@@ -74,7 +75,6 @@ export function NewsBlock({ news, content, text }: { news: Article[]; content?: 
               <Link
                 href={`/news/${featured.id}`}
                 className="group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset"
-                aria-label={featured.title}
               >
                 {/* Image */}
                 <div className="overflow-hidden aspect-video lg:aspect-auto lg:flex-1">
@@ -99,7 +99,8 @@ export function NewsBlock({ news, content, text }: { news: Article[]; content?: 
                     {new Date(featured.createdAt).toLocaleDateString('en-US', {
                       month: 'long',
                       day: 'numeric',
-                      year: 'numeric'
+                      year: 'numeric',
+                      timeZone: APP_TIMEZONE
                     })}
                   </p>
                   <h3 className="font-c-infant font-bold text-white text-2xl sm:text-3xl leading-tight mb-3 group-hover:text-blaze-text transition-colors">
@@ -139,7 +140,6 @@ export function NewsBlock({ news, content, text }: { news: Article[]; content?: 
               <Link
                 href={`/news/${article.id}`}
                 className="group relative flex gap-5 p-6 sm:p-8 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset"
-                aria-label={article.title}
               >
                 {/* Thumbnail */}
                 <div className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 overflow-hidden">
@@ -161,7 +161,8 @@ export function NewsBlock({ news, content, text }: { news: Article[]; content?: 
                     {new Date(article.createdAt).toLocaleDateString('en-US', {
                       month: 'short',
                       day: 'numeric',
-                      year: 'numeric'
+                      year: 'numeric',
+                      timeZone: APP_TIMEZONE
                     })}
                   </p>
                   <h3 className="font-c-infant font-bold text-white text-lg leading-tight mb-2 group-hover:text-blaze-text transition-colors line-clamp-2">

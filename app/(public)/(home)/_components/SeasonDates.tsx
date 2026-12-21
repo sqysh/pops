@@ -6,8 +6,6 @@ import Picture from '@/components/common/Picture'
 import { useEffect } from 'react'
 import { FloatingParticles } from '@/components/layout/FloatingParticles'
 import Link from 'next/link'
-import { pageCopy } from '@/lib/page-content/copy'
-import { pageContent } from '@/lib/constants/page-content/home'
 import { LinkSpinner } from '@/components/common/LinkBody'
 
 // two across on phones and four on wide screens; a shorter lineup (CueBox drops concerts once they're over) fills its row instead of leaving gaps
@@ -39,8 +37,6 @@ interface Props {
 
 /** The home page's season: the fire backdrop, the season's title artwork and gold lines, then a card per concert. */
 export function SeasonDates({ concerts, text }: Props) {
-  // only the cards' screen-reader label keeps the home page's default wording
-  const { t } = pageCopy(undefined, pageContent)
   const { taglines, titleImage } = text
 
   const scrollY = useMotionValue(0)
@@ -201,7 +197,6 @@ export function SeasonDates({ concerts, text }: Props) {
                 <Link
                   key={i}
                   href={concert.href}
-                  aria-label={t('season_concert_link_label', { name: concert.name })}
                   className={`relative overflow-hidden bg-black group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze`}
                 >
                   {card}

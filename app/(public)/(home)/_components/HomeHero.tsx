@@ -58,7 +58,7 @@ export function HomeHero({ content, text }: { content?: unknown; text?: HomeHero
         alt=""
         aria-hidden="true"
         fill
-        priority
+        preload
         fetchPriority="high"
         sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
         quality={60}

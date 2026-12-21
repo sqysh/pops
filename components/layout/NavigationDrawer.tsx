@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Heart, X } from 'lucide-react'
 
 import { LinkSpinner } from '@/components/common/LinkBody'
@@ -12,6 +11,7 @@ import Picture from '@/components/common/Picture'
 import { useAppStore } from '@/stores/useAppStore'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/navigation'
+import useSitePath from '@/lib/hooks/useSitePath'
 
 /**
  * Every link in the menu has to be on screen at once, so a row's height follows the
@@ -27,7 +27,7 @@ interface NavigationDrawerProps {
 }
 
 const NavigationDrawer = ({ menu, navContent = [] }: NavigationDrawerProps) => {
-  const path = usePathname()
+  const path = useSitePath()
   const navigationDrawerOpen = useAppStore((s) => s.navigationDrawerOpen)
   const closeDrawer = useAppStore((s) => s.closeNavigationDrawer)
 

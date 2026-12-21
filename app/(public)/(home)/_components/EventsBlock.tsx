@@ -8,6 +8,7 @@ import type { Event } from '@prisma/client'
 import type { SectionText } from './SponsorsBlock'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/home'
+import { APP_TIMEZONE } from '@/lib/utils/date.utils'
 
 interface EventsBlockProps {
   events: (Pick<Event, 'id' | 'title' | 'location' | 'description'> & { date: Date | string; status?: Event['status'] })[]
@@ -78,10 +79,10 @@ export function EventsBlock({ events, content, text }: EventsBlockProps) {
                 <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
                   <div className="flex flex-col items-center justify-center w-16 h-16 border border-white/10 group-hover:border-blaze transition-colors shrink-0">
                     <span className="font-heebo text-[10px] tracking-[0.2em] uppercase text-blaze-text leading-none mb-1">
-                      {new Date(event.date).toLocaleDateString('en-US', { month: 'short' })}
+                      {new Date(event.date).toLocaleDateString('en-US', { month: 'short', timeZone: APP_TIMEZONE })}
                     </span>
                     <span className="font-c-infant font-bold text-white text-2xl leading-none">
-                      {new Date(event.date).getDate()}
+                      {new Date(event.date).toLocaleDateString('en-US', { day: 'numeric', timeZone: APP_TIMEZONE })}
                     </span>
                   </div>
                   <div className="sm:hidden">
@@ -103,12 +104,15 @@ export function EventsBlock({ events, content, text }: EventsBlockProps) {
                         weekday: 'long',
                         month: 'long',
                         day: 'numeric',
-                        year: 'numeric'
+                        year: 'numeric',
+                        timeZone: APP_TIMEZONE
                       })}
                       {' · '}
                       {new Date(event.date).toLocaleTimeString('en-US', {
                         hour: 'numeric',
-                        minute: '2-digit'
+                        minute: '2-digit',
+                        // the server runs in UTC, so without a zone its time differed from the browser's (React error #418)
+                        timeZone: APP_TIMEZONE
                       })}
                     </div>
                     {event.location && (
