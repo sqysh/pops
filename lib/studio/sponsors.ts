@@ -12,12 +12,28 @@ export function joinNames(names: readonly string[]) {
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 }
 
-export function levelStatus(level: { limit: string; sponsors: readonly string[] }, creditPrefix: string) {
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const word = (n: number) => WORDS[n] ?? String(n)
+
+/**
+ * A level's sponsors, whether it's full, its credit line, and what to say about
+ * its spots: the wording typed for it until someone sponsors, then a count
+ * that keeps itself up to date ("Three of four still available", "Fully sponsored").
+ */
+export function levelStatus(level: { limit: string; sponsors: readonly string[]; availability?: string }, creditPrefix: string) {
   const sponsors = level.sponsors.map((s) => s.trim()).filter(Boolean)
   const spots = level.limit === 'none' ? Infinity : Number(level.limit)
+  const soldOut = sponsors.length >= spots
+  const left = spots - sponsors.length
+  const availability = !sponsors.length || spots === Infinity
+    ? (level.availability ?? '')
+    : soldOut
+      ? 'Fully sponsored'
+      : `${word(left).replace(/^./, (c) => c.toUpperCase())} of ${word(spots)} still available`
   return {
     sponsors,
-    soldOut: sponsors.length >= spots,
+    soldOut,
+    availability,
     /** "Generously sponsored by Amy and Bob", or blank before anyone has sponsored. */
     credit: sponsors.length ? [creditPrefix, joinNames(sponsors)].filter(Boolean).join(' ') : ''
   }

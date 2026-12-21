@@ -51,8 +51,8 @@ export const tiers = defineBlock({
         { key: 'name', kind: 'text', label: 'Name', max: 40, placeholder: 'Level name' },
         { key: 'price', kind: 'text', label: 'Price', max: 16, placeholder: '$0' },
         { key: 'limit', kind: 'select', label: 'How many can sponsor this level', options: LIMITS, hint: 'With a limit, the box stops taking sponsors once that many names are listed below.', when: (v) => v.style !== 'cards' },
-        { key: 'availability', kind: 'text', label: 'Wording about spots', max: 60, optional: true, placeholder: 'Like “Two sponsorship opportunities” (optional)', when: (v) => v.style !== 'cards' },
-        { key: 'sponsors', kind: 'lines', label: 'Sponsored by', max: 10, itemMax: 80, optional: true, placeholder: 'A sponsor’s name', hint: 'One name per line. Shows “Generously sponsored by …” on the box.', when: (v) => v.style !== 'cards' },
+        { key: 'availability', kind: 'text', label: 'Wording about spots', max: 60, optional: true, placeholder: 'Like “Two sponsorship opportunities” (optional)', hint: 'Shown until someone sponsors. Then, with a limit, the box counts down by itself: “Three of four still available”, then “Fully sponsored”.', when: (v) => v.style !== 'cards' },
+        { key: 'sponsors', kind: 'lines', label: 'Sponsored by', max: 10, itemMax: 80, optional: true, placeholder: 'A sponsor’s name', hint: 'Just the names, one per line (how many are left is counted for you). Shows “Generously sponsored by …” on the box.', when: (v) => v.style !== 'cards' },
         { key: 'description', kind: 'textarea', label: 'Description', max: 300, optional: true, placeholder: 'Description (optional)' },
         { key: 'benefits', kind: 'lines', label: 'Benefits', max: 15, itemMax: 200, optional: true, placeholder: 'Add a benefit', hint: 'End a line with a colon to make it a small heading, like “Print:”.', when: (v) => v.style !== 'compact' }
       ]

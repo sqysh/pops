@@ -71,13 +71,13 @@ export function Tiers({ block, doc }: BlockProps) {
 
       <ul className={detailed ? 'grid gap-6 lg:grid-cols-3 mb-20' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-4'}>
         {c.levels.map((level) => {
-          const { credit, soldOut } = levelStatus(level, c.creditPrefix)
+          const { credit, soldOut, availability } = levelStatus(level, c.creditPrefix)
           const open = !!url && !soldOut
           return (
             <li key={level.id} className={`${CARD} ${open ? CLICKABLE_CARD : ''}`}>
               <h4 className={`font-changa ${detailed ? 'text-2xl' : 'text-xl'} font-bold text-white`}>{name(level, open)}</h4>
               <p className={`mt-2 ${detailed ? 'text-4xl' : 'text-3xl'} font-bold text-gold-light`}>{level.price}</p>
-              {level.availability && <p className="mt-3 text-sm uppercase tracking-widest text-gray-300">{level.availability}</p>}
+              {availability && <p className="mt-3 text-sm uppercase tracking-widest text-gray-300">{availability}</p>}
               {credit && <p className="mt-4 self-center border border-gold/60 bg-gold/10 px-4 py-1.5 text-sm font-semibold text-gold-light">{credit}</p>}
               {level.description && <p className="mt-5 text-gray-300 leading-relaxed">{level.description}</p>}
               {detailed && level.benefits.some((b) => b.trim()) && (
