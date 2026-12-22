@@ -8,7 +8,7 @@ import type { BlockProps } from '../types'
 
 type Content = BlockContent<typeof news>
 
-/** Published articles from the admin's News page. The grid is the news page itself: its heading, then every article (or a few) as cards. */
+/** Published articles from Studio's Posts. The grid is the news page itself: its heading, then every article (or a few) as cards. */
 export function News({ block, live }: BlockProps) {
   const c = block.content as Content
   const all = live?.news ?? []
@@ -27,6 +27,7 @@ export function News({ block, live }: BlockProps) {
     <div className="min-h-screen bg-black text-white">
       <NewsList
         news={shown}
+        layout={block.variant.layout === 'list' || block.variant.layout === 'magazine' ? block.variant.layout : 'grid'}
         text={{
           back: c.back.label && c.back.href ? c.back.label : '',
           backHref: c.back.href || '/',

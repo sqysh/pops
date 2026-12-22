@@ -123,7 +123,6 @@ const NOT_DRAWN: Partial<Record<string, Record<string, readonly string[]>>> = {
   eventDetails: { layout: ['split'] },
   funds: { layout: ['rows'] },
   // drawn as the news, media, team and home pages are
-  news: { layout: ['list'] },
   packages: { layout: ['rows'] },
   pageHeader: { align: ['center'] },
   people: { layout: ['list'], source: ['typed'] },

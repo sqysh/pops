@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { UserRole } from '@prisma/client'
 import prisma from '@/prisma/client'
 import { auth } from '../auth'
-import { studioRoles } from '@/lib/constants/studio-access'
+import { postsRoles, studioRoles } from '@/lib/constants/studio-access'
 
 /**
  * The one place that decides who is signed in and what they may do.
@@ -58,6 +58,8 @@ export const requireAdmin = () => requireRole(ADMINS)
 export const requireSuper = () => requireRole(SUPERS)
 /** Whoever may use Studio right now (see studioRoles). */
 export const requireStudio = () => requireRole(studioRoles())
+/** Whoever may write news posts: Studio's users and the admins (see postsRoles). */
+export const requirePosts = () => requireRole(postsRoles())
 
 /** The shape every action already returns on failure. */
 export const denied = (gate: Extract<Gate, { ok: false }>) => ({ success: false as const, error: gate.error })
@@ -79,3 +81,4 @@ export const requireStaffPage = () => requirePage(requireStaff, '/login')
 export const requireAdminPage = () => requirePage(requireAdmin, '/admin/dashboard')
 export const requireSuperPage = () => requirePage(requireSuper, '/admin/dashboard')
 export const requireStudioPage = () => requirePage(requireStudio, '/admin/dashboard')
+export const requirePostsPage = () => requirePage(requirePosts, '/admin/dashboard')

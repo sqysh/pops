@@ -16,6 +16,33 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.32.0',
+    date: '2026-12-22',
+    summary: 'News is written in Studio’s Posts, and the News block has List and Magazine layouts.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Posts, beside Pages in Studio, lists every news article, published or draft, with Add New Post. The post editor has the title, a summary, the article itself with subheadings, bulleted lists, bold, italic and links, the date, a featured photo with its description, and a link to where an article was first published. Publish, Update and Switch to draft work as they do for pages. Every article kept its address.'
+      },
+      {
+        type: 'new',
+        text: 'Admins write news in Posts too: it is the one part of Studio open to them, under Posts in the admin menu.'
+      },
+      {
+        type: 'new',
+        text: 'The News block has two new layouts: List, one article a row with a small photo, and Magazine, the newest article large above the rest. Featured and Grid are still there.'
+      },
+      {
+        type: 'improved',
+        text: 'A news card without a summary shows the start of its article.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s News page. Old bookmarks open Posts.'
+      }
+    ]
+  },
+  {
     version: '3.31.0',
     date: '2026-12-22',
     summary: 'Sponsors and the photo gallery are edited in Studio, on the pages they show on.',

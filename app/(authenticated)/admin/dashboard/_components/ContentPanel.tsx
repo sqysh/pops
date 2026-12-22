@@ -4,13 +4,13 @@ import Link from 'next/link'
 import { LinkSpinner } from '@/components/common/LinkBody'
 import { Panel } from './Panel'
 
-/** What is live and what is unpublished in News. Testimonials and events are typed into pages in Studio. */
+/** What is live and what is unpublished in News, written in Studio’s Posts. */
 export function ContentPanel({ newsLiveCount, newsCount }: { newsLiveCount: number; newsCount: number }) {
   return (
     <Panel title="Website content">
       <ul role="list" className="flex flex-col">
         {[
-          { label: 'News', live: newsLiveCount, total: newsCount, href: '/admin/news' }
+          { label: 'News', live: newsLiveCount, total: newsCount, href: '/admin/studio/posts' }
         ].map(({ label, live, total, href }) => {
           const drafts = total - live
 

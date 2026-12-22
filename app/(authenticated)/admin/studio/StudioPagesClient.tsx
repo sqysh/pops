@@ -5,6 +5,7 @@ import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import type { ThemeKey } from '@/lib/studio/registry'
 import { NewPageDrawer } from './_components/NewPageDrawer'
+import { StudioTabs } from './_components/StudioTabs'
 import { PageRow, PAGE_COL } from './_components/PageRow'
 import { SqyshTour } from '@/components/studio/tour/SqyshTour'
 import { PAGES_NEWS, PAGES_TOUR } from '@/components/studio/tour/steps'
@@ -43,7 +44,8 @@ const COLUMNS = [
 
 const STATUS_ORDER = { published: 0, draft: 1, old: 2, trash: 3 }
 
-const NOTE = 'Every page of the website is edited here. Changes stay in a draft, which only you can see, until you publish the page.'
+const NOTE =
+  'Every page of the website is edited here. Changes stay in a draft, which only you can see, until you publish the page.'
 
 interface Props {
   pages: StudioPageRow[]
@@ -90,58 +92,63 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
         siteHost={siteHost}
       />
 
-      <TableShell
-        label="STUDIO · PAGES"
-        count={pages.length - trashed}
-        pills={[
-          { label: 'Published', value: count('published') },
-          { label: 'Drafts', value: count('draft') }
-        ]}
-        action={{ label: '+ Add New Page', onClick: () => setCreating(true) }}
-        note={notice ?? NOTE}
-        toolbar={
-          <>
-            <TableSearch value={search} onChange={setSearch} placeholder="Search pages..." />
-            <div className="ml-auto">
-              <TableFilterPills
-                options={[
-                  { label: `All (${pages.length - trashed})`, value: 'ALL' },
-                  { label: `Published (${count('published')})`, value: 'published' },
-                  { label: `Drafts (${count('draft')})`, value: 'draft' },
-                  ...(count('old') > 0 ? [{ label: `Not in Studio yet (${count('old')})`, value: 'old' }] : []),
-                  ...(trashed > 0 ? [{ label: `Trash (${trashed})`, value: 'trash' }] : [])
-                ]}
-                active={filter}
-                onChange={(value) => {
-                  setStatusFilter(value)
-                  setNotice(null)
+      <div className="flex h-full flex-col gap-3">
+        <StudioTabs active="pages" />
+        <div className="min-h-0 flex-1">
+          <TableShell
+            label="STUDIO · PAGES"
+            count={pages.length - trashed}
+            pills={[
+              { label: 'Published', value: count('published') },
+              { label: 'Drafts', value: count('draft') }
+            ]}
+            action={{ label: '+ Add New Page', onClick: () => setCreating(true) }}
+            note={notice ?? NOTE}
+            toolbar={
+              <>
+                <TableSearch value={search} onChange={setSearch} placeholder="Search pages..." />
+                <div className="ml-auto">
+                  <TableFilterPills
+                    options={[
+                      { label: `All (${pages.length - trashed})`, value: 'ALL' },
+                      { label: `Published (${count('published')})`, value: 'published' },
+                      { label: `Drafts (${count('draft')})`, value: 'draft' },
+                      ...(count('old') > 0 ? [{ label: `Not in Studio yet (${count('old')})`, value: 'old' }] : []),
+                      ...(trashed > 0 ? [{ label: `Trash (${trashed})`, value: 'trash' }] : [])
+                    ]}
+                    active={filter}
+                    onChange={(value) => {
+                      setStatusFilter(value)
+                      setNotice(null)
+                    }}
+                  />
+                </div>
+              </>
+            }
+            columns={COLUMNS}
+            colClass={PAGE_COL}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            toggleSort={toggleSort}
+            filteredCount={shown.length}
+            totalCount={pages.length - trashed}
+            empty={
+              <TableEmptyState
+                noun="pages"
+                isFiltered={isFiltered || filter !== 'ALL'}
+                onClear={() => {
+                  clearFilters()
+                  setStatusFilter('ALL')
                 }}
               />
-            </div>
-          </>
-        }
-        columns={COLUMNS}
-        colClass={PAGE_COL}
-        sortKey={sortKey}
-        sortDir={sortDir}
-        toggleSort={toggleSort}
-        filteredCount={shown.length}
-        totalCount={pages.length - trashed}
-        empty={
-          <TableEmptyState
-            noun="pages"
-            isFiltered={isFiltered || filter !== 'ALL'}
-            onClear={() => {
-              clearFilters()
-              setStatusFilter('ALL')
-            }}
-          />
-        }
-      >
-        {shown.map((page) => (
-          <PageRow key={page.slug} page={page} onNotice={setNotice} />
-        ))}
-      </TableShell>
+            }
+          >
+            {shown.map((page) => (
+              <PageRow key={page.slug} page={page} onNotice={setNotice} />
+            ))}
+          </TableShell>
+        </div>
+      </div>
     </>
   )
 }

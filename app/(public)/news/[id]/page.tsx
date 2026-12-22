@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { pageMetadata, summarize } from '@/lib/config/seo'
 import { JsonLd } from '@/lib/layout/JsonLd'
 import { newsArticleJsonLd } from '@/lib/config/structured-data'
+import { richTextSchema } from '@/lib/studio/rich-text'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -34,11 +35,12 @@ export default async function NewsDetailsPage({ params }: Props) {
   ])
 
   if (!article || !article.isPublished) notFound()
+  const rich = richTextSchema.element.array().safeParse(article.content)
 
   return (
     <>
       <JsonLd data={newsArticleJsonLd({ ...article, excerpt: summarize(article.excerpt || article.body) })} />
-      <NewsDetailsClient article={article} content={page?.content} />
+      <NewsDetailsClient article={article} rich={rich.success && rich.data.length ? rich.data : null} content={page?.content} />
     </>
   )
 }

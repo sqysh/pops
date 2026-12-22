@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
       // sponsors are typed into the Sponsor logos block on the home page, and the photos into the Media page's photo grid
       { source: '/admin/sponsors', destination: '/admin/studio/home', permanent: false },
       { source: '/admin/gallery', destination: '/admin/studio/media', permanent: false },
+      // news is written in Studio's Posts
+      { source: '/admin/news', destination: '/admin/studio/posts', permanent: false },
+      { source: '/admin/news/:path*', destination: '/admin/studio/posts', permanent: false },
       // the footer used to link here, but there has never been a /support page; giving is on /donate
       { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.

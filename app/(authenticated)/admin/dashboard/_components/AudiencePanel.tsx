@@ -17,7 +17,7 @@ export function AudiencePanel({
       <dl className="grid grid-cols-2 divide-x divide-neutral-200">
         {[
           { label: 'Camp applications', value: campApplicationsCount, href: '/admin/camp-applications' },
-          { label: 'News articles', value: newsLiveCount, href: '/admin/news' }
+          { label: 'News articles', value: newsLiveCount, href: '/admin/studio/posts' }
         ].map(({ label, value, href }) => (
           <Link
             key={label}

@@ -20,7 +20,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LinkBody } from '@/components/common/LinkBody'
 import { UserRole } from '@prisma/client'
-import { canUseStudio } from '@/lib/constants/studio-access'
+import { canUseStudio, canWritePosts } from '@/lib/constants/studio-access'
 import { formatDate } from '@/lib/utils/date.functions'
 
 /** Static now that the rail carries no counts. Icons let it collapse to a strip. */
@@ -30,9 +30,10 @@ const SECTIONS = [
   { label: 'Subscriptions', href: '/admin/subscriptions', Icon: Repeat },
   { label: 'Inquiries', href: '/admin/questions', Icon: MessageSquare },
   { label: 'Team', href: '/admin/team', Icon: Users },
-  { label: 'News', href: '/admin/news', Icon: Newspaper },
   { label: 'Users', href: '/admin/users', Icon: UserCog },
   { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },
+  // admins write news in Studio's Posts, the only part of Studio open to them
+  { label: 'Posts', href: '/admin/studio/posts', Icon: Newspaper, posts: true },
   { label: 'Camp Applications', href: '/admin/camp-applications', Icon: ClipboardList },
   { label: 'Changelog', href: '/admin/changelog', Icon: History }
 ]
@@ -48,8 +49,8 @@ export default function AdminLayoutClient({ user, children }) {
     .sort((a, b) => b.length - a.length)[0]
   const isActive = (href: string) => href === activeHref
 
-  // the Studio editor and its canvas take the whole window, like Elementor; Menus keeps the admin around it
-  if (pathname.startsWith('/admin/studio/')) return children
+  // the Studio editor and its canvas take the whole window, like Elementor; Posts keeps the admin around it
+  if (pathname.startsWith('/admin/studio/') && !pathname.startsWith('/admin/studio/posts')) return children
 
   const date = formatDate(new Date())
   const firstName = user?.name?.split(' ')[0] ?? 'there'
@@ -85,8 +86,10 @@ export default function AdminLayoutClient({ user, children }) {
 
           <nav aria-label="Dashboard sections" className="border border-neutral-300 bg-white">
             <ul role="list" className="flex flex-col">
-              {/* Studio shows only to those who can use it (studioRoles) */}
-              {SECTIONS.filter((s) => !('studio' in s) || canUseStudio(user.role)).map(({ label, href, Icon }) => {
+              {/* Studio shows only to those who can use it (studioRoles); Posts, to admins who can't */}
+              {SECTIONS.filter((s) =>
+                'studio' in s ? canUseStudio(user.role) : 'posts' in s ? canWritePosts(user.role) && !canUseStudio(user.role) : true
+              ).map(({ label, href, Icon }) => {
                 const active = isActive(href)
 
                 return (

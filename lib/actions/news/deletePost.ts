@@ -4,12 +4,12 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
-import { revalidateTag } from 'next/cache'
-import { denied, requireSuper } from '@/lib/auth/guards'
+import { denied, requireStudio } from '@/lib/auth/guards'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
 
-export async function deleteNews(id: string) {
-  const gate = await requireSuper()
+/** Deletes a news post for good, from Studio's post editor. Only Studio's users may; admins can unpublish instead. */
+export async function deletePost(id: string) {
+  const gate = await requireStudio()
   if (gate.ok === false) return denied(gate)
 
   if (!id) return { success: false, error: 'Article ID is required' }
@@ -39,7 +39,6 @@ export async function deleteNews(id: string) {
     request: context
   }).catch(() => null)
 
-  revalidateTag('super-news', '')
   refreshPublicPages()
   return { success: true }
 }

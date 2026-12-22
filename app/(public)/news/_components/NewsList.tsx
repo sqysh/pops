@@ -1,12 +1,10 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Calendar, ArrowRight } from 'lucide-react'
-import type { News } from '@prisma/client'
-import Picture from '@/components/common/Picture'
-import { REVEAL_VIEWPORT, enter, stagger } from '@/lib/constants/motion'
 import Link from 'next/link'
-import { LinkBody } from '@/components/common/LinkBody'
+import type { News } from '@prisma/client'
+import { NewsCard } from './NewsCard'
+import { NewsLead } from './NewsLead'
+import { NewsRow } from './NewsRow'
 
 export interface NewsListText {
   back: string
@@ -18,13 +16,17 @@ export interface NewsListText {
   empty: string
 }
 
+export type NewsItem = Pick<News, 'id' | 'title' | 'excerpt' | 'imageUrl'> & { createdAt: Date | string }
+
 interface Props {
-  news: (Pick<News, 'id' | 'title' | 'excerpt' | 'imageUrl'> & { createdAt: Date | string })[]
+  news: NewsItem[]
   text: NewsListText
+  /** Cards in a grid; one article a row; or the newest large above a grid of the rest. */
+  layout?: 'grid' | 'list' | 'magazine'
 }
 
-/** The news page's list: a back link, the heading between red rules, and every published article as a card. */
-export function NewsList({ news, text }: Props) {
+/** The news page's list: a back link, the heading between red rules, and the published articles in the chosen layout. */
+export function NewsList({ news, text, layout = 'grid' }: Props) {
   return (
     <div className="max-w-6xl mx-auto px-4 py-20">
       {/* Back Button */}
@@ -51,66 +53,24 @@ export function NewsList({ news, text }: Props) {
       {news.length === 0 ? (
         <p className="pt-12 text-center text-sm font-mono tracking-[0.2em] uppercase text-white/60">{text.empty}</p>
       ) : (
-        <div className="grid grid-cols-1 760:grid-cols-2 990:grid-cols-3 gap-8 pt-12">
-          {news.map((article, index) => (
-            <motion.article
-              key={article.id}
-              initial={{ y: 12 }}
-              whileInView={{ y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={enter(stagger(index))}
-            >
-              <Link
-                href={`/news/${article.id}`}
-                className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                {/* Image */}
-                {article.imageUrl && (
-                  <div className="relative aspect-video overflow-hidden mb-4 bg-white/5">
-                    <Picture
-                      src={article.imageUrl}
-                      alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      width={600}
-                      height={400}
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                  </div>
-                )}
-
-                {/* Content */}
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <Calendar className="w-3 h-3 text-blaze-text" aria-hidden="true" />
-                    <time className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/60">
-                      {new Date(article.createdAt).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                      })}
-                    </time>
-                  </div>
-
-                  <h2 className="font-changa text-xl 430:text-2xl text-white group-hover:text-blaze-text transition-colors mb-2 leading-tight">
-                    {article.title}
-                  </h2>
-
-                  {article.excerpt && (
-                    <p className="text-white/60 text-sm leading-relaxed mb-4 line-clamp-3">{article.excerpt}</p>
-                  )}
-
-                  <div className="flex items-center gap-2 text-blaze-text text-sm font-mono tracking-[0.15em] uppercase group-hover:gap-3 transition-all">
-                    <LinkBody
-                      iconAfter
-                      icon={<ArrowRight className="w-3 h-3" aria-hidden="true" />}
-                      spinnerClass="w-3 h-3"
-                      label={text.readMore}
-                    />
-                  </div>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
+        <div className="pt-12">
+          {layout === 'list' ? (
+            <ul role="list" className="flex flex-col">
+              {news.map((article, index) => (
+                <NewsRow key={article.id} article={article} index={index} />
+              ))}
+            </ul>
+          ) : (
+            <>
+              {/* the magazine's newest article runs large above the rest */}
+              {layout === 'magazine' && <NewsLead article={news[0]} readMore={text.readMore} />}
+              <div className="grid grid-cols-1 760:grid-cols-2 990:grid-cols-3 gap-8">
+                {(layout === 'magazine' ? news.slice(1) : news).map((article, index) => (
+                  <NewsCard key={article.id} article={article} index={index} readMore={text.readMore} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>

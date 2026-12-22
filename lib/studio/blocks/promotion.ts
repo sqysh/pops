@@ -6,17 +6,17 @@ import { eyebrow, intro, heading, optionalHeading } from './shared.ts'
 export const news = defineBlock({
   type: 'news',
   name: 'Latest news',
-  blurb: 'Your newest articles from News, laid out for you.',
+  blurb: 'Your newest posts, as cards, a list or a magazine page.',
   live: 'News',
-  variants: [{ key: 'layout', label: 'Layout', options: [['featured', 'Featured'], ['grid', 'Grid'], ['list', 'List']] }],
+  variants: [{ key: 'layout', label: 'Layout', options: [['featured', 'Featured'], ['grid', 'Grid'], ['list', 'List'], ['magazine', 'Magazine']] }],
   fields: [
     liveNote('News'),
     { key: 'count', kind: 'select', label: 'How many articles', options: [['3', '3'], ['4', '4'], ['6', '6'], ['all', 'All of them']] },
     eyebrow,
     optionalHeading(),
-    { key: 'all', kind: 'link', label: 'Link to all news', optional: true, when: (v) => v.layout !== 'grid' },
-    // the grid is a whole news page, as /news is
-    { key: 'back', kind: 'link', label: 'Back link above the heading', optional: true, when: (v) => v.layout === 'grid' },
+    { key: 'all', kind: 'link', label: 'Link to all news', optional: true, when: (v) => v.layout === 'featured' },
+    // the grid, list and magazine are a whole news page, as /news is
+    { key: 'back', kind: 'link', label: 'Back link above the heading', optional: true, when: (v) => v.layout !== 'featured' },
     { key: 'readMore', kind: 'text', label: 'Words on each card', max: 24, optional: true, placeholder: 'Read more' },
     { key: 'empty', kind: 'text', label: 'When there’s no news', max: 80, optional: true, placeholder: 'No news yet. Check back soon.' }
   ]

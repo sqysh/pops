@@ -1,5 +1,6 @@
 import 'server-only'
 import prisma from '@/prisma/client'
+import { summarize } from '@/lib/config/seo'
 import type { PageDocument } from '@/lib/studio/document'
 import type { LiveData, TeamGroup } from '@/lib/studio/live'
 import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
@@ -37,7 +38,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
       : [],
     uses('news')
       ? prisma.news
-          .findMany({ where: { isPublished: true }, orderBy: { createdAt: 'desc' }, select: { id: true, title: true, excerpt: true, imageUrl: true, createdAt: true } })
+          .findMany({ where: { isPublished: true }, orderBy: { createdAt: 'desc' }, select: { id: true, title: true, excerpt: true, body: true, imageUrl: true, createdAt: true } })
           .catch(() => [])
       : null,
     uses('concerts')
@@ -55,7 +56,18 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ...(groups.length
       ? { team: Object.fromEntries(groups.map((g) => [g, members.filter((m) => m.role === g).map(({ role: _role, ...m }) => m)])) }
       : {}),
-    ...(articles ? { news: articles.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })) } : {}),
+    // a post without a summary shows the start of its article; the body itself stays on the server
+    ...(articles
+      ? {
+          news: articles.map((a) => ({
+            id: a.id,
+            title: a.title,
+            excerpt: a.excerpt || summarize(a.body, 220),
+            imageUrl: a.imageUrl,
+            createdAt: a.createdAt.toISOString()
+          }))
+        }
+      : {}),
     ...(concerts
       ? {
           concerts: {

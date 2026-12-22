@@ -27,9 +27,11 @@ interface Props {
   onChange: (v: RichText) => void
   label: string
   placeholder?: string
+  /** Grows with the text, for a whole article; otherwise it scrolls past a few paragraphs, to fit a block's panel. */
+  long?: boolean
 }
 
-export function RichTextField({ id, value, onChange, label, placeholder }: Props) {
+export function RichTextField({ id, value, onChange, label, placeholder, long }: Props) {
   // the last value this box wrote or was given, so outside changes (undo, another block) can be told from typing
   const last = useRef<RichText>(value)
   const [linking, setLinking] = useState<string | null>(null)
@@ -48,7 +50,8 @@ export function RichTextField({ id, value, onChange, label, placeholder }: Props
         'aria-label': label,
         ...(placeholder && { 'aria-placeholder': placeholder }),
         class:
-          'max-h-80 min-h-28 overflow-y-auto px-2.5 py-2 text-sm leading-relaxed text-neutral-900 focus:outline-none [&_a]:text-sky-700 [&_a]:underline [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-base [&_p+p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5'
+          (long ? 'min-h-96 ' : 'max-h-80 min-h-28 overflow-y-auto ') +
+          'px-2.5 py-2 text-sm leading-relaxed text-neutral-900 focus:outline-none [&_a]:text-sky-700 [&_a]:underline [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-base [&_p+p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5'
       }
     },
     onUpdate: ({ editor }) => {

@@ -107,8 +107,12 @@ model News {
   title         String
   excerpt       String   @default("")
   body          String   @default("")
+  /// the body as Studio's rich text (paragraphs, subheadings, lists, bold, italic, links); body keeps its plain text
+  content       Json?
   imageUrl      String   @default("")
   imageFilename String   @default("")
+  /// the featured photo's description, for people who can't see it
+  imageAlt      String   @default("")
   externalLink  String?  @default("")
   isPublished   Boolean  @default(false)
   createdAt     DateTime @default(now())

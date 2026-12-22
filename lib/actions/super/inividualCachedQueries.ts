@@ -22,15 +22,6 @@ const cachedGetSuperTeamMembers = unstable_cache(
   { revalidate: 60, tags: ['super-team-members'] }
 )
 
-const cachedGetSuperNews = unstable_cache(
-  () =>
-    prisma.news
-      .findMany({ orderBy: { createdAt: 'desc' }, select: { id: true, title: true, isPublished: true } })
-      .catch(() => []),
-  ['super-news'],
-  { revalidate: 60, tags: ['super-news'] }
-)
-
 const cachedGetSuperQuestions = unstable_cache(
   () =>
     prisma.question
@@ -63,12 +54,6 @@ export async function getSuperTeamMembers() {
   const gate = await requireSuper()
   if (gate.ok === false) throw new Error(gate.error)
   return cachedGetSuperTeamMembers()
-}
-
-export async function getSuperNews() {
-  const gate = await requireSuper()
-  if (gate.ok === false) throw new Error(gate.error)
-  return cachedGetSuperNews()
 }
 
 export async function getSuperQuestions() {

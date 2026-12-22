@@ -8,13 +8,17 @@ import type { News } from '@prisma/client'
 import Picture from '@/components/common/Picture'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/news'
+import { RichText } from '@/components/studio/RichText'
+import { richFromParagraphs, type RichText as RichDoc } from '@/lib/studio/rich-text'
 
 interface Props {
   article: News
+  /** The body as written in Studio's Posts, or null for a post written before, drawn a paragraph a line. */
+  rich: RichDoc | null
   content: unknown
 }
 
-export default function NewsDetailsClient({ article, content }: Props) {
+export default function NewsDetailsClient({ article, rich, content }: Props) {
   const { t } = pageCopy(content, pageContent)
   const formattedDate = new Date(article.createdAt).toLocaleDateString('en-US', {
     weekday: 'long',
@@ -23,7 +27,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
     year: 'numeric'
   })
 
-  const paragraphs = article.body ? article.body.split('\n').filter(Boolean) : []
+  const body = rich ?? richFromParagraphs(article.body.split('\n'))
 
   return (
     <main id="main-content" className="bg-black min-h-screen text-white">
@@ -32,7 +36,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
         {article.imageUrl ? (
           <>
             <div className="w-full h-[50vh] sm:h-[60vh] overflow-hidden">
-              <Picture priority src={article.imageUrl} alt={article.title} className="w-full h-full object-cover" />
+              <Picture priority src={article.imageUrl} alt={article.imageAlt || article.title} className="w-full h-full object-cover" />
             </div>
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
           </>
@@ -111,13 +115,15 @@ export default function NewsDetailsClient({ article, content }: Props) {
           )}
 
           {/* Body */}
-          {paragraphs.length > 0 ? (
+          {body.length > 0 ? (
             <div className="space-y-6">
-              {paragraphs.map((p, i) => (
-                <p key={i} className="font-heebo font-light text-white/70 text-base sm:text-lg leading-relaxed">
-                  {p}
-                </p>
-              ))}
+              <RichText
+                doc={body}
+                paragraph="font-heebo font-light text-white/70 text-base sm:text-lg leading-relaxed"
+                heading="font-changa text-2xl text-white pt-4"
+                list="list-disc pl-6 space-y-2 font-heebo font-light text-white/70 text-base sm:text-lg leading-relaxed"
+                headingLevel={2}
+              />
             </div>
           ) : (
             <p className="font-heebo text-white/50 text-sm italic">{t('news_detail_empty_body')}</p>
