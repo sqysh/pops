@@ -3,10 +3,10 @@
 import { useRef, useState } from 'react'
 import { ImagePlus, Loader2, Video } from 'lucide-react'
 import type { ImageValue, ScalarField, VideoValue } from '@/lib/studio/fields'
-import uploadFileToFirebase from '@/lib/utils/firebase.upload'
+import uploadFile from '@/lib/utils/blob.upload'
 import { Hint, INPUT, Label, SMALL_BUTTON } from './ui'
 
-/* Photo and video fields: upload to the site's Firebase storage, with a description for people who can't see it. */
+/* Photo and video fields: upload to the site's Vercel Blob storage, with a description for people who can't see it. */
 
 function useUpload(kind: 'image' | 'video') {
   const [progress, setProgress] = useState<number | null>(null)
@@ -24,7 +24,7 @@ function useUpload(kind: 'image' | 'video') {
     setError(null)
     setProgress(0)
     try {
-      return await uploadFileToFirebase(file, setProgress, kind)
+      return await uploadFile(file, setProgress, kind)
     } catch {
       setError('The upload didn’t finish. Check your connection and try again.')
       return null

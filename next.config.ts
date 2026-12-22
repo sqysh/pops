@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'fq5idzmokjjcxgrn.public.blob.vercel-storage.com'
+      },
+      {
+        protocol: 'https',
         hostname: 'img.youtube.com'
       },
       {
