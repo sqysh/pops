@@ -14,7 +14,9 @@ const SIGN_IN = new Set(['login', 'auth-error'])
 const editorName = (by: string | null) => (by === 'studio-migrate' ? 'Moved from Page Content' : by && `by ${by}`)
 
 export default async function StudioPagesPage() {
-  await requireStudioPage()
+  const gate = await requireStudioPage()
+  // gate.name falls back to the email when the account has no name; Sqysh greets only a real first name
+  const firstName = gate.name.includes('@') ? null : gate.name.split(' ')[0] || null
 
   const rows =
     (await prisma.page
@@ -60,10 +62,16 @@ export default async function StudioPagesPage() {
       status,
       changes,
       builtIn: builtIn.has(slug),
-      editedAt: (status === 'trash' ? row?.trashedAt : status === 'old' ? row?.updatedAt : row?.draftUpdatedAt)?.toISOString() ?? null,
+      editedAt:
+        (status === 'trash' ? row?.trashedAt : status === 'old' ? row?.updatedAt : row?.draftUpdatedAt)?.toISOString() ?? null,
       publishAt: status === 'trash' ? null : (row?.publishAt?.toISOString() ?? null),
       offlineAt: status === 'trash' ? null : (row?.offlineAt?.toISOString() ?? null),
-      editedBy: status === 'trash' ? `Trashed by ${row?.trashedBy ?? 'someone'}` : status === 'old' ? null : editorName(row?.draftUpdatedBy ?? null)
+      editedBy:
+        status === 'trash'
+          ? `Trashed by ${row?.trashedBy ?? 'someone'}`
+          : status === 'old'
+            ? null
+            : editorName(row?.draftUpdatedBy ?? null)
     }
   })
 
@@ -80,5 +88,14 @@ export default async function StudioPagesPage() {
   const taken = [...new Set([...builtIn, ...rows.flatMap(names)].filter(Boolean))]
   const trashed = [...new Set<string>(rows.flatMap((r): string[] => (r.trashedAt ? names(r) : [])).filter(Boolean))]
 
-  return <StudioPagesClient pages={pages} copySources={copySources} taken={taken} trashed={trashed} siteHost={new URL(SITE_URL).host} />
+  return (
+    <StudioPagesClient
+      pages={pages}
+      copySources={copySources}
+      taken={taken}
+      trashed={trashed}
+      siteHost={new URL(SITE_URL).host}
+      firstName={firstName}
+    />
+  )
 }

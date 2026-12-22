@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import type { ThemeKey } from '@/lib/studio/registry'
@@ -8,7 +8,7 @@ import { NewPageDrawer } from './_components/NewPageDrawer'
 import { StudioTabs } from './_components/StudioTabs'
 import { PageRow, PAGE_COL } from './_components/PageRow'
 import { SqyshTour } from '@/components/studio/tour/SqyshTour'
-import { PAGES_NEWS, PAGES_TOUR } from '@/components/studio/tour/steps'
+import { pagesNews, PAGES_TOUR } from '@/components/studio/tour/steps'
 
 export interface StudioPageRow {
   slug: string
@@ -53,10 +53,14 @@ interface Props {
   taken: string[]
   trashed: string[]
   siteHost: string
+  /** The signed-in person's first name, for Sqysh's greeting; null when the account has none */
+  firstName: string | null
 }
 
 /** Studio's Pages screen: every page on the site, like WordPress's Pages list. */
-export function StudioPagesClient({ pages, copySources, taken, trashed: trashedNames, siteHost }: Props) {
+export function StudioPagesClient({ pages, copySources, taken, trashed: trashedNames, siteHost, firstName }: Props) {
+  // made once, so the tour doesn't restart on every render
+  const news = useMemo(() => pagesNews(firstName), [firstName])
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [creating, setCreating] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
@@ -82,7 +86,7 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
 
   return (
     <>
-      <SqyshTour tour="pages" steps={PAGES_TOUR} news={PAGES_NEWS} />
+      <SqyshTour tour="pages" steps={PAGES_TOUR} news={news} />
       <NewPageDrawer
         open={creating}
         onClose={() => setCreating(false)}

@@ -32,12 +32,15 @@ export const PAGES_TOUR: TourStep[] = [
   }
 ]
 
-/** What Sqysh tells someone who has already had the tour, once, after a release. Give it a new key each time. */
-export const PAGES_NEWS = {
+/**
+ * What Sqysh tells someone who has already had the tour, once, after a release, greeting them by their first name
+ * (none, for an account without one). Give it a new key each time.
+ */
+export const pagesNews = (firstName: string | null) => ({
   tour: 'news-3.32.0',
   steps: [
     {
-      say: 'Hi Robyn! A few things moved and a few things are new. Here’s the short version.',
+      say: `Hi${firstName ? ` ${firstName}` : ''}! A few things moved and a few things are new. Here’s the short version.`,
       move: 'boop'
     },
     {
@@ -62,7 +65,7 @@ export const PAGES_NEWS = {
       move: 'boop'
     }
   ] satisfies TourStep[]
-}
+})
 
 export const EDITOR_TOUR: TourStep[] = [
   {

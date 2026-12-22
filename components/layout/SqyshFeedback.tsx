@@ -153,10 +153,10 @@ export function SqyshFeedback() {
               exit={{ opacity: 0, y: 12, scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
               style={{ transformOrigin: 'bottom left', ...(keyboard.inset ? { maxHeight: keyboard.height - 16 } : {}) }}
-              className="pointer-events-auto relative flex max-h-[calc(100dvh-8rem)] w-80 focus:outline-none max-w-[calc(100vw-1.5rem)] flex-col border border-white/15 bg-black shadow-2xl"
+              className="sqysh-ice pointer-events-auto relative flex max-h-[calc(100dvh-8rem)] w-80 focus:outline-none max-w-[calc(100vw-1.5rem)] flex-col border"
             >
               {/* the speech bubble's tail, pointing down at Sqysh */}
-              <span aria-hidden="true" className="absolute -bottom-1.5 left-8 h-3 w-3 rotate-45 border-b border-r border-white/15 bg-black" />
+              <span aria-hidden="true" className="absolute -bottom-1.5 left-8 h-3 w-3 rotate-45 border-b border-r border-[#3f6894] bg-black" />
 
               <div className="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2">

@@ -31,27 +31,33 @@ export type FaceAttrs = {
   mouth: Attrs
 }
 
-export const faceAttrs = (f: Face, box: Box, restBox: Body['restBox']): FaceAttrs => {
+// How a costume's face holds his eyes: how far they glance and slide when he
+// turns (shares of his own), and their size. The yeti's are drawn into his
+// picture's face, so they keep near where the drawing put them
+export type EyeFit = { look: number; turn: number; size: number }
+export const EYES_FREE: EyeFit = { look: 1, turn: 1, size: 1 }
+
+export const faceAttrs = (f: Face, box: Box, restBox: Body['restBox'], fit = EYES_FREE): FaceAttrs => {
   const { minX, maxX, minY, maxY } = box
   const fxS = (maxX - minX) / restBox.w,
     fyS = (maxY - minY) / restBox.h
   const cx = (minX + maxX) / 2
   const fx = (x: number) => cx + (x - 120) * fxS
   const fy = (y: number) => minY + (y - restBox.minY) * fyS
-  const sxR = Math.sqrt(fxS),
-    syR = Math.sqrt(fyS)
+  const sxR = Math.sqrt(fxS) * fit.size,
+    syR = Math.sqrt(fyS) * fit.size
   const open = Math.max(0.04, f.eyeOpen.x)
 
   // Side turn: the near eye slides to the leading edge of the face, the far
   // eye tucks in behind it as a sliver, the mouth moves to the front
-  const ta = Math.abs(f.turn.x),
+  const ta = Math.abs(f.turn.x) * fit.turn,
     tdir = Math.sign(f.turn.x) || 1
   const eye = (side: 'L' | 'R', ex0: number) => {
     const near = tdir > 0 === (side === 'R')
     const ex = lerp(ex0, 120 + tdir * (near ? 64 : 26), ta)
     const wMul = near ? 1 - 0.2 * ta : 1 - 0.75 * ta
-    const ecx = fx(ex) + f.lookX.x,
-      ecy = fy(105) + f.lookY.x
+    const ecx = fx(ex) + f.lookX.x * fit.look,
+      ecy = fy(105) + f.lookY.x * fit.look
     const hl = clamp((open - 0.25) / 0.5, 0, 1)
     // A short, thin arc — a cartoon brow, rotated by the brow angle
     const ang = rad(side === 'L' ? -f.browA.x : f.browA.x)

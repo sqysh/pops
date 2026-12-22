@@ -117,15 +117,15 @@ export function SqyshTour({ tour, steps: tourSteps, news }: Props) {
               exit={{ opacity: 0, y: 12, scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
               style={{ transformOrigin: 'bottom right' }}
-              className="pointer-events-auto relative w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-neutral-200 bg-white text-neutral-900 shadow-2xl"
+              className="sqysh-ice sqysh-ice-tail-right pointer-events-auto relative w-80 max-w-[calc(100vw-2rem)] rounded-lg border"
             >
               {/* the bubble's tail, pointing down at Sqysh */}
-              <span aria-hidden="true" className="absolute -bottom-1.5 right-10 h-3 w-3 rotate-45 border-b border-r border-neutral-200 bg-white" />
-              <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-2.5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-blaze">
+              <span aria-hidden="true" className="absolute -bottom-1.5 right-10 h-3 w-3 rotate-45 border-b border-r border-[#3f6894] bg-white" />
+              <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-blaze-text">
                   Sqysh{playingNews ? ' · What’s new' : ''} · {step + 1} of {steps.length}
                 </p>
-                <button type="button" onClick={close} aria-label="Close the tour" className="-m-1.5 p-1.5 text-neutral-500 hover:text-neutral-900">
+                <button type="button" onClick={close} aria-label="Close the tour" className="-m-1.5 p-1.5 text-white/60 hover:text-white">
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
@@ -140,12 +140,12 @@ export function SqyshTour({ tour, steps: tourSteps, news }: Props) {
                 </p>
                 <div className="flex items-center gap-2">
                   {!last && (
-                    <button type="button" onClick={close} className="mr-auto text-xs text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline">
+                    <button type="button" onClick={close} className="mr-auto text-xs text-white/60 underline-offset-2 hover:text-white hover:underline">
                       Skip the tour
                     </button>
                   )}
                   {step > 0 && (
-                    <button type="button" onClick={() => setStep(step - 1)} className={`${BUTTON} ml-auto text-neutral-700 hover:bg-neutral-100`}>
+                    <button type="button" onClick={() => setStep(step - 1)} className={`${BUTTON} ml-auto text-white/80 hover:bg-white/10`}>
                       Back
                     </button>
                   )}

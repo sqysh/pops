@@ -5,6 +5,7 @@ import { createRig, REST_FRAME, type SqyshRig } from '@/lib/sqysh/rig'
 import type { RigEls } from '@/lib/sqysh/render'
 import { TENT_IDS, type TentId } from '@/lib/sqysh/tentacle'
 import { MOVES, type MoveName } from '@/lib/sqysh/moves'
+import { YETI_ART, YETI_EYES, YETI_FANGS, YETI_LID_SKIN, YETI_SMILE } from '@/lib/sqysh/yeti'
 
 // ─── SqyshMascot ──────────────────────────────────────────────────────────────
 // The squishy Sqysh, the same rig as sqysh.com. Spring physics live in lib/sqysh/rig.ts and his moves in
@@ -14,11 +15,15 @@ import { MOVES, type MoveName } from '@/lib/sqysh/moves'
 // - talking: his mouth flaps until it goes false
 // - ref: { play(move) } for one-off moves a parent triggers
 // - size changes: he inflates/deflates into the new size
+// - He's dressed as the yeti from sqysh.com (lib/sqysh/yeti.ts): a drawing of him, tentacles and all, that squashes
+//   and stretches with his body, with his live eyes, smile and fangs over it. His own body and tentacles stay in the
+//   SVG, hidden, because the rig still moves them
 // Only runs physics while on screen and the tab is visible.
 
 export type SqyshHandle = { play: (move: MoveName) => void }
 
-/** A site's own colours for him: his skin's gradient runs from `light` to `deep` and back, and `glow` is the halo behind him */
+/** A site's own colours for him: his skin's gradient runs from `light` to `deep` and back, and `glow` is the halo behind him.
+ * As the yeti only the halo shows, so it takes the yeti's frost instead */
 export type SqyshPalette = { light: string; deep: string; glow: string }
 
 export const SqyshMascot = ({
@@ -46,6 +51,9 @@ export const SqyshMascot = ({
   const liftId = `sq-lift-${uid}`
   const clipId = `sq-skirt-${uid}`
   const skin = `url(#${skinId})`
+  const mouthId = `sq-mouth-${uid}`
+  // the yeti's frost, for the halo behind him
+  const glow = '#5aaeea'
 
   const svgRef = useRef<SVGSVGElement | null>(null)
   const rigRef = useRef<SqyshRig | null>(null)
@@ -71,9 +79,18 @@ export const SqyshMascot = ({
       glow: part('glow'),
       skirtOver: part('skirtOver'),
       skirtRect: part('skirtRect'),
-      liftFilter: `url(#${liftId})`
+      liftFilter: `url(#${liftId})`,
+      yetiArt: part('yetiArt'),
+      yetiLidL: part('yetiLidL'),
+      yetiLidR: part('yetiLidR'),
+      yetiScowl: part('yetiScowl'),
+      yetiMouth: part('yetiMouth'),
+      yetiSmile: part('yetiSmile'),
+      yetiFangs: part('yetiFangs')
     }
     const rig = createRig({ reduced: matchMedia('(prefers-reduced-motion: reduce)').matches })
+    // his eyes stay on the yeti drawing's face
+    rig.setEyeFit(YETI_EYES)
     rig.attach(els, (p) => {
       const m = els.char.getScreenCTM()
       return m ? new DOMPoint(p.x, p.y).matrixTransform(m) : null
@@ -208,17 +225,8 @@ export const SqyshMascot = ({
             />
           </linearGradient>
           <radialGradient id={glowId}>
-            {palette ? (
-              <>
-                <stop offset="0" stopOpacity="0.55" stopColor={palette.glow} />
-                <stop offset="1" stopOpacity="0" stopColor={palette.glow} />
-              </>
-            ) : (
-              <>
-                <stop offset="0" stopOpacity="0.55" className="[stop-color:#22d3ee] dark:[stop-color:#a78bfa]" />
-                <stop offset="1" stopOpacity="0" className="[stop-color:#22d3ee] dark:[stop-color:#a78bfa]" />
-              </>
-            )}
+            <stop offset="0" stopOpacity="0.55" stopColor={glow} />
+            <stop offset="1" stopOpacity="0" stopColor={glow} />
           </radialGradient>
           {/* The skirt band, redrawn over a tentacle crossing in front */}
           <clipPath id={clipId}>
@@ -246,19 +254,66 @@ export const SqyshMascot = ({
         {/* First paint is the rig's rest pose; the rig takes over on mount */}
         <g data-part="char" transform={REST_FRAME.char}>
           <ellipse data-part="glow" fill={`url(#${glowId})`} {...REST_FRAME.glow} />
+          {/* The yeti is a picture, tentacles and all, so his own hide (visibility: the rig moves and shows these) */}
           {TENT_IDS.map((id) => (
-            <path key={id} data-part={`t-${id}`} d={REST_FRAME.tents[id]} fill={skin} />
+            <path key={id} data-part={`t-${id}`} d={REST_FRAME.tents[id]} fill={skin} visibility="hidden" />
           ))}
-          <path data-part="body" d={REST_FRAME.body} fill={skin} />
-          <path data-part="skirtOver" d={REST_FRAME.body} fill={skin} clipPath={`url(#${clipId})`} display="none" />
+          <path data-part="body" d={REST_FRAME.body} fill={skin} visibility="hidden" />
+          <path
+            data-part="skirtOver"
+            d={REST_FRAME.body}
+            fill={skin}
+            clipPath={`url(#${clipId})`}
+            display="none"
+            visibility="hidden"
+          />
+          <image data-part="yetiArt" {...YETI_ART} preserveAspectRatio="none" {...REST_FRAME.yetiArt} />
           <g data-part="face" transform={REST_FRAME.face}>
             <ellipse data-part="eyeL" fill="#0F1115" {...REST_FRAME.eyeL} />
             <ellipse data-part="eyeR" fill="#0F1115" {...REST_FRAME.eyeR} />
             <ellipse data-part="hlL" fill="#FFFFFF" {...REST_FRAME.hlL} />
             <ellipse data-part="hlR" fill="#FFFFFF" {...REST_FRAME.hlR} />
-            <path data-part="browL" fill="none" stroke="#0F1115" strokeWidth={5} strokeLinecap="round" {...REST_FRAME.browL} />
-            <path data-part="browR" fill="none" stroke="#0F1115" strokeWidth={5} strokeLinecap="round" {...REST_FRAME.browR} />
-            <ellipse data-part="mouth" fill="#0F1115" {...REST_FRAME.mouth} />
+            {/* his scowl: lids slanting down over his eyes */}
+            <path data-part="yetiLidL" fill={YETI_LID_SKIN[0]} {...REST_FRAME.yetiLidL} />
+            <path data-part="yetiLidR" fill={YETI_LID_SKIN[1]} {...REST_FRAME.yetiLidR} />
+            <path
+              data-part="yetiScowl"
+              fill="none"
+              stroke="#1c2a44"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              {...REST_FRAME.yetiScowl}
+            />
+            {/* his brows are drawn into the picture */}
+            <g visibility="hidden">
+              <path data-part="browL" fill="none" stroke="#0F1115" strokeWidth={5} strokeLinecap="round" {...REST_FRAME.browL} />
+              <path data-part="browR" fill="none" stroke="#0F1115" strokeWidth={5} strokeLinecap="round" {...REST_FRAME.browR} />
+            </g>
+            <path
+              data-part="yetiSmile"
+              d={YETI_SMILE}
+              fill="none"
+              stroke="#1c2a44"
+              strokeWidth={2.1}
+              strokeLinecap="round"
+              {...REST_FRAME.yetiSmile}
+            />
+            {/* his mouth is higher up, where the drawing's is */}
+            <g visibility="hidden">
+              <ellipse id={mouthId} data-part="mouth" fill="#0F1115" {...REST_FRAME.mouth} />
+            </g>
+            <g data-part="yetiMouth" {...REST_FRAME.yetiMouth}>
+              <use href={`#${mouthId}`} />
+            </g>
+            <path
+              data-part="yetiFangs"
+              d={YETI_FANGS}
+              fill="#fff"
+              stroke="#9db4ca"
+              strokeWidth={0.6}
+              strokeLinejoin="round"
+              {...REST_FRAME.yetiFangs}
+            />
           </g>
         </g>
       </svg>
