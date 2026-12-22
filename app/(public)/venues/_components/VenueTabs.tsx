@@ -1,9 +1,8 @@
 'use client'
 
 import { useRef, useSyncExternalStore } from 'react'
-import type { LiveVenue } from '@/lib/studio/live'
 import { VenuePanel } from './VenuePanel'
-import { shortName, venueSlug } from './venue-maps'
+import { shortName, venueSlug, type Venue } from './venue-maps'
 
 // the open venue lives in the address (/venues#neel), so a concert page or a shared link can open one directly
 const watchHash = (onChange: () => void) => {
@@ -23,7 +22,7 @@ const readHash = () => {
  * The venues one at a time: a tab for each across the top, and the open
  * venue's photo, details and seat map below. Arrow keys move between tabs.
  */
-export function VenueTabs({ venues, label }: { venues: LiveVenue[]; label: string }) {
+export function VenueTabs({ venues, label }: { venues: Venue[]; label: string }) {
   const hash = useSyncExternalStore(watchHash, readHash, () => '')
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const active = Math.max(

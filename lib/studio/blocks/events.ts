@@ -74,11 +74,39 @@ export const packages = defineBlock({
 export const venues = defineBlock({
   type: 'venues',
   name: 'Venues',
-  blurb: 'Your venues with photos, parking, access details and seat maps.',
-  live: 'Venues',
+  blurb: 'Your venues with photos, parking, access details and seat maps, typed in one venue at a time.',
   // the stored keys stay as they were, so pages saved before the tabs keep working
   variants: [{ key: 'layout', label: 'Layout', options: [['cards', 'Venue tabs'], ['rows', 'One after another']] }],
-  fields: [liveNote('Venues'), optionalHeading(), intro]
+  fields: [
+    optionalHeading(),
+    intro,
+    {
+      key: 'items',
+      kind: 'list',
+      label: 'Venues',
+      itemLabel: 'Venue',
+      min: 0,
+      max: 12,
+      note: 'They show in this order. A venue shows once it has a name.',
+      itemFields: [
+        { key: 'name', kind: 'text', label: 'Name', max: 80, placeholder: 'Riverview Performing Arts Center' },
+        {
+          key: 'seatMap',
+          kind: 'select',
+          label: 'Seat map',
+          options: [['none', 'No seat map'], ['riverview', 'Riverview'], ['scf-neel', 'Neel'], ['sarasota-opera-house', 'Sarasota Opera House'], ['parrish', 'Parrish']],
+          hint: 'The seat maps match CueBox seat for seat. A new venue’s map has to be built before it can be chosen here.'
+        },
+        { key: 'capacity', kind: 'text', label: 'Seats', max: 10, optional: true, placeholder: '850', hint: 'Only needed without a seat map; with one, its seats are counted.' },
+        { key: 'city', kind: 'text', label: 'City', max: 40, optional: true, placeholder: 'Sarasota' },
+        { key: 'address', kind: 'text', label: 'Address', max: 120, optional: true, placeholder: '1 Ram Way, Sarasota, FL 34231', hint: 'Shown as written, under Address.' },
+        { key: 'image', kind: 'image', label: 'Photo', optional: true },
+        { key: 'accessibility', kind: 'textarea', label: 'Accessibility', max: 1000, optional: true },
+        { key: 'setting', kind: 'textarea', label: 'Immersive environment', max: 1000, optional: true, hint: 'What it’s like to hear a concert there.' },
+        { key: 'parking', kind: 'textarea', label: 'Parking', max: 600, optional: true }
+      ]
+    }
+  ]
 })
 
 export const eventHero = defineBlock({

@@ -34,7 +34,7 @@ export const PAGES_TOUR: TourStep[] = [
 
 /** What Sqysh tells someone who has already had the tour, once, after a release. Give it a new key each time. */
 export const PAGES_NEWS = {
-  tour: 'news-3.29.0',
+  tour: 'news-3.30.0',
   steps: [
     {
       say: 'Hi Robyn! A few things moved and a few things are new. Here’s the short version.',
@@ -51,7 +51,10 @@ export const PAGES_NEWS = {
       say: 'And each event page can look like its own party: open one and click the palette at the top to pick its color, then try the Event hero’s new backgrounds, like Ceiling lights, Spotlights and Stage curtain.'
     },
     {
-      say: 'One more: the Venues page now shows one venue at a time, with seat maps that match CueBox seat for seat. That’s everything! It’s all in the Changelog too.',
+      say: 'Venues moved too: open the Venues page here and click the venue list to change a venue’s photo, parking, address or details. The page shows one venue at a time now, with seat maps that match CueBox seat for seat.'
+    },
+    {
+      say: 'That’s everything! It’s all in the Changelog too.',
       move: 'boop'
     }
   ] satisfies TourStep[]

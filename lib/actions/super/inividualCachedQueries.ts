@@ -10,12 +10,6 @@ const cachedGetSuperCustomRequests = unstable_cache(
   { revalidate: 60, tags: ['super-custom-requests'] }
 )
 
-const cachedGetSuperVenues = unstable_cache(
-  () => prisma.venue.findMany({ orderBy: { name: 'asc' }, select: { id: true, name: true } }).catch(() => []),
-  ['super-venues'],
-  { revalidate: 60, tags: ['super-venues'] }
-)
-
 const cachedGetSuperTeamMembers = unstable_cache(
   () =>
     prisma.teamMember
@@ -75,12 +69,6 @@ export async function getSuperCustomRequests() {
   const gate = await requireSuper()
   if (gate.ok === false) throw new Error(gate.error)
   return cachedGetSuperCustomRequests()
-}
-
-export async function getSuperVenues() {
-  const gate = await requireSuper()
-  if (gate.ok === false) throw new Error(gate.error)
-  return cachedGetSuperVenues()
 }
 
 export async function getSuperTeamMembers() {

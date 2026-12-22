@@ -25,7 +25,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ? GROUPS
     : GROUPS.filter((g) => blocks.some((b) => b.type === 'people' && b.variant.source !== 'typed' && b.content.group === g))
 
-  const [members, photos, articles, concerts, packages, venues, sponsors, menu] = await Promise.all([
+  const [members, photos, articles, concerts, packages, sponsors, menu] = await Promise.all([
     groups.length
       ? prisma.teamMember
           .findMany({
@@ -50,14 +50,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
         ])
       : null,
     uses('packages') ? getSubscriptions().catch(() => null) : null,
-    uses('venues')
-      ? prisma.venue
-          .findMany({
-            orderBy: { createdAt: 'desc' },
-            select: { id: true, name: true, capacity: true, accessibility: true, immersiveEnvironment: true, parking: true, imageUrl: true, imageFilename: true, address: true, city: true }
-          })
-          .catch(() => [])
-      : null,
     uses('logos')
       ? prisma.sponsor
           .findMany({ where: { isActive: true }, orderBy: [{ amount: 'desc' }, { createdAt: 'desc' }], select: { id: true, name: true, filePath: true, externalLink: true, level: true } })
@@ -91,7 +83,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
             .map(({ id, name, tagline, description, pricingTiers, publicUrl }) => ({ id, name, tagline, description, pricingTiers, publicUrl }))
         }
       : {}),
-    ...(venues ? { venues } : {}),
     ...(sponsors ? { sponsors } : {}),
     hidden: menu?.hidden ?? []
   }

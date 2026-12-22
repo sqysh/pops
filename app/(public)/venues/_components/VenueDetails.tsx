@@ -1,7 +1,7 @@
 'use client'
 
 import { MapPin, Car, Zap, Users } from 'lucide-react'
-import { IVenue } from '@/types/entities/venue'
+import type { Venue } from './venue-maps'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/venues'
 
@@ -11,7 +11,7 @@ export function VenueDetails({
   content,
   stacked
 }: {
-  venue: Pick<IVenue, 'accessibility' | 'immersiveEnvironment' | 'parking' | 'address'>
+  venue: Pick<Venue, 'accessibility' | 'setting' | 'parking' | 'address'>
   content?: unknown
   stacked?: boolean
 }) {
@@ -27,7 +27,7 @@ export function VenueDetails({
       key: 'immersive',
       icon: <Zap className="w-3.5 h-3.5" />,
       label: t('venues_detail_immersive'),
-      value: venue.immersiveEnvironment
+      value: venue.setting
     },
     { key: 'parking', icon: <Car className="w-3.5 h-3.5" />, label: t('venues_detail_parking'), value: venue.parking },
     { key: 'address', icon: <MapPin className="w-3.5 h-3.5" />, label: t('venues_detail_address'), value: venue.address }

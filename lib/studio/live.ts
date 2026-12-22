@@ -51,19 +51,6 @@ export interface LivePackage {
   publicUrl: string
 }
 
-export interface LiveVenue {
-  id: string
-  name: string
-  capacity: string
-  accessibility: string
-  immersiveEnvironment: string
-  parking: string
-  imageUrl: string
-  imageFilename: string
-  address: string
-  city: string
-}
-
 export interface LiveSponsor {
   id: string
   name: string
@@ -81,8 +68,6 @@ export interface LiveData {
   concerts?: LiveConcerts
   /** Packages from Subscriptions that are on sale and visible. */
   packages?: LivePackage[]
-  /** The admin's venues, newest first, as the venues page lists them. */
-  venues?: LiveVenue[]
   /** Active sponsors, largest gift first. */
   sponsors?: LiveSponsor[]
   /** Addresses of the site's pages that aren't live, so links to them can hide. */

@@ -16,6 +16,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.30.0',
+    date: '2026-12-22',
+    summary: 'Venues are edited in Studio, right on the Venues page.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Each venue’s name, photo, city, address, accessibility, immersive environment and parking are typed into the Venues block on the Venues page in Studio. Venues can be added, put in a different order or removed there too, and each one picks its seat map. Seat counts still come from the seat maps, so they match CueBox.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s Venues page. Old bookmarks to it open the Venues page in Studio.'
+      }
+    ]
+  },
+  {
     version: '3.29.0',
     date: '2026-12-22',
     summary: 'Event pages can each have their own color and backgrounds, testimonials are typed into pages, and the Venues page shows one venue at a time.',

@@ -10,12 +10,18 @@ import { riverviewFirstFloor } from './seat-map/maps/riverview-first-floor'
 
 export type SeatMapId = 'riverview' | 'scf-neel' | 'sarasota-opera-house' | 'parrish'
 
-/** Which seat maps a venue has, by its name in the admin's Venues page. */
-export const VENUE_SEATMAP: Record<string, SeatMapId> = {
-  'Riverview Performing Arts Center': 'riverview',
-  'Neel Performing Arts Center': 'scf-neel',
-  'Sarasota Opera House': 'sarasota-opera-house',
-  'Parrish Community Performing Arts Center': 'parrish'
+/** A venue as typed into Studio's Venues block. */
+export interface Venue {
+  id: string
+  name: string
+  seatMap?: SeatMapId
+  capacity: string
+  city: string
+  address: string
+  image: { src: string; alt: string }
+  accessibility: string
+  setting: string
+  parking: string
 }
 
 /** Each venue's maps, ground floor first, with the wording id of each one's name. */

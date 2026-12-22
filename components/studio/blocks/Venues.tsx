@@ -2,6 +2,7 @@
 
 import { VenueCard } from '@/app/(public)/venues/_components/VenueCard'
 import { VenueTabs } from '@/app/(public)/venues/_components/VenueTabs'
+import type { SeatMapId, Venue } from '@/app/(public)/venues/_components/venue-maps'
 import { SectionLabel } from '@/app/(public)/_components/SectionLabel'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/venues'
@@ -12,13 +13,16 @@ import type { BlockProps } from '../types'
 type Content = BlockContent<typeof venues>
 
 /**
- * The venues from the admin's Venues page. Venue tabs show one venue at a time,
+ * The venues typed into the block, in order, once each has a name. Venue tabs show one venue at a time,
  * its photo and details beside its seat map; one after another stacks every
  * venue with a large photo above its details and maps.
  */
-export function Venues({ block, live }: BlockProps) {
+export function Venues({ block }: BlockProps) {
   const c = block.content as Content
   const { t } = pageCopy(undefined, pageContent)
+  const venues: Venue[] = c.items
+    .filter((v) => v.name.trim())
+    .map(({ seatMap, ...v }) => ({ ...v, seatMap: seatMap === 'none' ? undefined : (seatMap as SeatMapId) }))
 
   return (
     <div className="min-h-dvh bg-black text-white">
@@ -31,12 +35,12 @@ export function Venues({ block, live }: BlockProps) {
         )}
         {block.variant.layout === 'rows' ? (
           <ul role="list" aria-label={c.heading || t('venues_sr_list')} className="flex flex-col gap-10 760:gap-16 990:gap-24">
-            {(live?.venues ?? []).map((venue, index) => (
+            {venues.map((venue, index) => (
               <VenueCard key={venue.id} venue={venue} index={index} />
             ))}
           </ul>
         ) : (
-          <VenueTabs venues={live?.venues ?? []} label={c.heading || t('venues_sr_list')} />
+          <VenueTabs venues={venues} label={c.heading || t('venues_sr_list')} />
         )}
       </div>
     </div>
