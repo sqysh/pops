@@ -1,4 +1,4 @@
-import { defineBlock, isLive, isTyped, liveNote, sourceGroup } from '../define.ts'
+import { defineBlock, liveNote } from '../define.ts'
 import { eyebrow, intro, heading, optionalHeading } from './shared.ts'
 
 /* News and promotion: news, calls to action, logos. */
@@ -59,23 +59,20 @@ export const cta = defineBlock({
 export const logos = defineBlock({
   type: 'logos',
   name: 'Sponsor logos',
-  blurb: 'Sponsor or partner logos, shown in one color. Typed in or from Sponsors.',
-  live: 'Sponsors',
-  variants: [
-    { key: 'layout', label: 'Layout', options: [['strip', 'Row'], ['grid', 'Grid'], ['scroll', 'Scrolling']] },
-    sourceGroup('Sponsors in admin')
-  ],
+  blurb: 'Your sponsors’ logos, each linking to their website, typed in one sponsor at a time.',
+  variants: [{ key: 'layout', label: 'Layout', options: [['strip', 'Row'], ['grid', 'Grid'], ['scroll', 'Scrolling']] }],
   fields: [
-    liveNote('Sponsors', isLive),
     eyebrow,
     optionalHeading(),
     intro,
     {
-      key: 'logos', kind: 'list', label: 'Logos', itemLabel: 'Logo', min: 1, max: 40, library: 'logos', when: isTyped,
-      note: 'Logos are shown in one color to match the site. Transparent PNG or SVG files look best.',
+      key: 'logos', kind: 'list', label: 'Sponsors', itemLabel: 'Sponsor', min: 0, max: 40, library: 'logos',
+      note: 'They show in this order, Media sponsors in their own smaller row. Transparent PNG or SVG logos look best.',
       itemFields: [
         { key: 'image', kind: 'image', label: 'Logo', library: 'logos', altLabel: 'Sponsor name' },
-        { key: 'href', kind: 'url', label: 'Sponsor’s website', optional: true }
+        { key: 'href', kind: 'url', label: 'Sponsor’s website', optional: true },
+        { key: 'level', kind: 'select', label: 'Level', options: [['season', 'Season Sponsor'], ['concert', 'Concert Sponsor'], ['guest', 'Guest Artist Sponsor'], ['principal', 'Principal Sponsor'], ['media', 'Media Sponsor']] },
+        { key: 'amount', kind: 'text', label: 'Gift', max: 20, optional: true, private: true, placeholder: '$10,000', hint: 'For your records. Never shown on the website.' }
       ]
     }
   ]

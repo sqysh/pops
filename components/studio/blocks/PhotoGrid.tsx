@@ -7,13 +7,10 @@ import type { BlockProps } from '../types'
 
 type Content = BlockContent<typeof photoGrid>
 
-/** Photos from the admin's Media gallery (or typed in), as the media page shows them: square tiles that open an enlarged view. */
-export function PhotoGrid({ block, live }: BlockProps) {
+/** The photos added to the block, as the media page shows them: square tiles that open an enlarged view. */
+export function PhotoGrid({ block }: BlockProps) {
   const c = block.content as Content
-  const photos =
-    block.variant.source === 'typed'
-      ? c.photos.filter((p) => p.image.src).map((p) => ({ id: p.id, imageUrl: p.image.src, imageFilename: p.caption || p.image.alt || null }))
-      : (live?.gallery ?? [])
+  const photos = c.photos.filter((p) => p.image.src).map((p) => ({ id: p.id, imageUrl: p.image.src, imageFilename: p.caption || p.image.alt || null }))
 
   return (
     <div className="relative">

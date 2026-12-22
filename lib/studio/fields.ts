@@ -40,6 +40,8 @@ interface Base<K extends string> {
   optional?: boolean
   /** Shown (and required) only for some layouts, e.g. a photo field when the layout has a photo. */
   when?: (variant: Variant) => boolean
+  /** Kept for the client's records only: taken out before a page reaches visitors (withoutPrivate). */
+  private?: boolean
 }
 
 export type ScalarField =
@@ -206,6 +208,17 @@ export function hasContent(fields: readonly FieldSpec[], content: Record<string,
  * never written isn't drawn as an empty box on the page. The editor keeps them,
  * so they can still be found and filled in.
  */
+/** The content without its private fields, at the top level and in list items: what may be sent to a visitor's browser. */
+export function withoutPrivate(fields: readonly FieldSpec[], content: Record<string, unknown>): Record<string, unknown> {
+  const kept = { ...content }
+  for (const f of fields) {
+    if ('private' in f && f.private) delete kept[f.key]
+    else if (f.kind === 'list' && Array.isArray(kept[f.key]))
+      kept[f.key] = (kept[f.key] as Record<string, unknown>[]).map((item) => withoutPrivate(f.itemFields, item))
+  }
+  return kept
+}
+
 export function withoutEmptyItems(fields: readonly FieldSpec[], content: Record<string, unknown>): Record<string, unknown> {
   let kept = content
   for (const f of fields) {

@@ -17,7 +17,9 @@ const summary = (item: ListItem, i: number, noun: string) => {
     .find((v) => typeof v === 'string' && v.trim()) as string | undefined
   // a list of links is told apart by each button's words
   const link = (item.link as { label?: string } | undefined)?.label?.trim()
-  return text ?? (link || `${noun} ${i + 1}`)
+  // and a list of logos or photos by each one's description, like the sponsor's name
+  const image = (item.image as { alt?: string } | undefined)?.alt?.trim()
+  return text ?? (link || image || `${noun} ${i + 1}`)
 }
 
 export function ListEditor({

@@ -18,8 +18,6 @@ interface Props {
   newApplicationsCount: number
   campApplicationsCount: number
   mailchimpCount: number
-  sponsorsActiveCount: number
-  photosCount: number
   newsCount: number
   newsLiveCount: number
 }
@@ -31,8 +29,6 @@ export function AdminDashboardClient({
   newApplicationsCount,
   campApplicationsCount,
   mailchimpCount,
-  sponsorsActiveCount,
-  photosCount,
   newsCount,
   newsLiveCount
 }: Props) {
@@ -80,7 +76,7 @@ export function AdminDashboardClient({
 
       <MailingListPanel mailchimpCount={mailchimpCount} />
 
-      <AudiencePanel campApplicationsCount={campApplicationsCount} sponsorsActiveCount={sponsorsActiveCount} newsLiveCount={newsLiveCount} photosCount={photosCount} />
+      <AudiencePanel campApplicationsCount={campApplicationsCount} newsLiveCount={newsLiveCount} />
 
       <ContentPanel newsLiveCount={newsLiveCount} newsCount={newsCount} />
     </div>

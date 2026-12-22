@@ -119,7 +119,7 @@ export const THEMES_DRAWN: Partial<Record<string, readonly ThemeKey[]>> = {
 /** Layout options a renderer doesn't draw yet. The editor shows them as not available. */
 const NOT_DRAWN: Partial<Record<string, Record<string, readonly string[]>>> = {
   hero: { layout: ['bleed', 'split', 'type'] },
-  logos: { layout: ['strip', 'grid'], source: ['typed'] },
+  logos: { layout: ['strip', 'grid'] },
   eventDetails: { layout: ['split'] },
   funds: { layout: ['rows'] },
   // drawn as the news, media, team and home pages are
@@ -127,7 +127,7 @@ const NOT_DRAWN: Partial<Record<string, Record<string, readonly string[]>>> = {
   packages: { layout: ['rows'] },
   pageHeader: { align: ['center'] },
   people: { layout: ['list'], source: ['typed'] },
-  photoGrid: { layout: ['mosaic', 'three', 'two'], source: ['typed'] },
+  photoGrid: { layout: ['mosaic', 'three', 'two'] },
   stats: { style: ['row', 'photo'] },
   textImage: { frame: ['framed'] },
   testimonials: { layout: ['wall'] },

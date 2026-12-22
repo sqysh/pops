@@ -22,12 +22,8 @@ export const SponsorsBlock = ({ content, sponsors, text }: { content?: unknown; 
   const { t } = pageCopy(content, pageContent)
   const headingId = text?.id ?? 'sponsors-heading'
 
-  const parseAmount = (amount) => {
-    if (!amount || amount === '') return 0
-    return parseInt(amount.toString().replace(/[$,]/g, '')) || 0
-  }
-
-  const sortedSponsors = sponsors ? [...sponsors].sort((a, b) => parseAmount(b.amount) - parseAmount(a.amount)) : []
+  // in the order typed into Studio's block
+  const sortedSponsors = sponsors ?? []
 
   // Two lanes moving opposite ways: the main sponsors on larger tiles, media sponsors on smaller ones.
   // Each lane repeats its logos COPIES times and slides by one copy, so even a wide screen never sees

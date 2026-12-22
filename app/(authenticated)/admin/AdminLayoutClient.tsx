@@ -2,9 +2,7 @@
 
 import {
   ClipboardList,
-  Handshake,
   History,
-  Image,
   Layout,
   MessageSquare,
   Newspaper,
@@ -32,12 +30,10 @@ const SECTIONS = [
   { label: 'Subscriptions', href: '/admin/subscriptions', Icon: Repeat },
   { label: 'Inquiries', href: '/admin/questions', Icon: MessageSquare },
   { label: 'Team', href: '/admin/team', Icon: Users },
-  { label: 'Sponsors', href: '/admin/sponsors', Icon: Handshake },
   { label: 'News', href: '/admin/news', Icon: Newspaper },
   { label: 'Users', href: '/admin/users', Icon: UserCog },
   { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },
   { label: 'Camp Applications', href: '/admin/camp-applications', Icon: ClipboardList },
-  { label: 'Gallery', href: '/admin/gallery', Icon: Image },
   { label: 'Changelog', href: '/admin/changelog', Icon: History }
 ]
 

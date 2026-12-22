@@ -21,12 +21,6 @@ export interface LiveMember {
   videoUrl: string | null
 }
 
-export interface LivePhoto {
-  id: string
-  imageUrl: string
-  imageFilename: string | null
-}
-
 export interface LiveArticle {
   id: string
   title: string
@@ -51,25 +45,14 @@ export interface LivePackage {
   publicUrl: string
 }
 
-export interface LiveSponsor {
-  id: string
-  name: string
-  filePath: string
-  externalLink: string
-  level: string
-}
-
 export interface LiveData {
   /** Published team members of each team a block shows, in their set order. */
   team?: Partial<Record<TeamGroup, LiveMember[]>>
-  gallery?: LivePhoto[]
   /** Published news, newest first. */
   news?: LiveArticle[]
   concerts?: LiveConcerts
   /** Packages from Subscriptions that are on sale and visible. */
   packages?: LivePackage[]
-  /** Active sponsors, largest gift first. */
-  sponsors?: LiveSponsor[]
   /** Addresses of the site's pages that aren't live, so links to them can hide. */
   hidden?: string[]
 }

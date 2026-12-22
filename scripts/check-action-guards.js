@@ -16,7 +16,6 @@ const PUBLIC = {
   subscribeToMailchimp: 'public newsletter form',
   logAuthError: 'the login page reports sign-in problems before anyone is signed in',
   getSubscriptions: 'public subscription packages, read-only',
-  getFirstHeroImage: 'public home page image, read-only',
   getRequestContext: 'describes the caller own request, no data access',
   buildLogMessage: 'pure string formatting'
 }

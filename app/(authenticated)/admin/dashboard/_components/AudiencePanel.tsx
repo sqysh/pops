@@ -4,26 +4,20 @@ import Link from 'next/link'
 import { LinkSpinner } from '@/components/common/LinkBody'
 import { Panel } from './Panel'
 
-/** Counts that link to their admin screens: applications, sponsors, news, photos. */
+/** Counts that link to their admin screens: applications and news. Sponsors and photos are typed into pages in Studio. */
 export function AudiencePanel({
   campApplicationsCount,
-  sponsorsActiveCount,
-  newsLiveCount,
-  photosCount
+  newsLiveCount
 }: {
   campApplicationsCount: number
-  sponsorsActiveCount: number
   newsLiveCount: number
-  photosCount: number
 }) {
   return (
     <Panel title="Audience">
-      <dl className="grid grid-cols-2 760:grid-cols-4 divide-x divide-y 760:divide-y-0 divide-neutral-200">
+      <dl className="grid grid-cols-2 divide-x divide-neutral-200">
         {[
           { label: 'Camp applications', value: campApplicationsCount, href: '/admin/camp-applications' },
-          { label: 'Active sponsors', value: sponsorsActiveCount, href: '/admin/sponsors' },
-          { label: 'News articles', value: newsLiveCount, href: '/admin/news' },
-          { label: 'Photos', value: photosCount, href: '/admin/gallery' }
+          { label: 'News articles', value: newsLiveCount, href: '/admin/news' }
         ].map(({ label, value, href }) => (
           <Link
             key={label}

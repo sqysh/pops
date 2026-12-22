@@ -16,6 +16,25 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.31.0',
+    date: '2026-12-22',
+    summary: 'Sponsors and the photo gallery are edited in Studio, on the pages they show on.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Sponsors are typed into the Sponsor logos block on the Home page in Studio: each one’s logo, name, website and level, plus their gift, which is kept for your records and never shown on the website. Media sponsors show in their own smaller row. Sponsors can be added, put in a different order or removed there.'
+      },
+      {
+        type: 'new',
+        text: 'The photo gallery is the Photo grid block on the Media page in Studio. Add, replace, describe or reorder photos there.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s Sponsors and Gallery pages, and their counts on the dashboard. Old bookmarks open the Home and Media pages in Studio.'
+      }
+    ]
+  },
+  {
     version: '3.30.0',
     date: '2026-12-22',
     summary: 'Venues are edited in Studio, right on the Venues page.',

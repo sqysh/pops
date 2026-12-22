@@ -1,4 +1,4 @@
-import { defineBlock, isLive, isTyped, liveNote, sourceGroup } from '../define.ts'
+import { defineBlock } from '../define.ts'
 import { eyebrow, intro, optionalHeading } from './shared.ts'
 
 /* Photos and video. */
@@ -26,17 +26,13 @@ export const photoGrid = defineBlock({
   type: 'photoGrid',
   name: 'Photo grid',
   blurb: 'A gallery of photos with optional captions. Visitors can click to enlarge.',
-  live: 'Media gallery',
-  variants: [
-    { key: 'layout', label: 'Layout', options: [['mosaic', 'Mosaic'], ['four', '4 across'], ['three', '3 across'], ['two', '2 across']] },
-    sourceGroup('Media gallery')
-  ],
+  variants: [{ key: 'layout', label: 'Layout', options: [['mosaic', 'Mosaic'], ['four', '4 across'], ['three', '3 across'], ['two', '2 across']] }],
   fields: [
-    liveNote('Media gallery', isLive),
     optionalHeading(),
     intro,
     {
-      key: 'photos', kind: 'list', label: 'Photos', itemLabel: 'Photo', min: 2, max: 24, library: 'photos', when: isTyped,
+      key: 'photos', kind: 'list', label: 'Photos', itemLabel: 'Photo', min: 0, max: 60, library: 'photos',
+      note: 'They show in this order. Add, replace or drag photos here.',
       itemFields: [
         { key: 'image', kind: 'image', label: 'Photo' },
         { key: 'caption', kind: 'text', label: 'Caption', max: 90, optional: true, placeholder: 'Caption (optional)' }

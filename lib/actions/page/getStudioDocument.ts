@@ -3,6 +3,8 @@ import { draftMode } from 'next/headers'
 import { Prisma } from '@prisma/client'
 import prisma from '@/prisma/client'
 import { readDocument, type PageDocument } from '@/lib/studio/document'
+import { withoutPrivate } from '@/lib/studio/fields'
+import { BLOCKS } from '@/lib/studio/registry'
 import { createLog } from '@/lib/utils/logHelper'
 
 /**
@@ -26,7 +28,10 @@ export async function getStudioDocument(
 
   const { doc, dropped } = readDocument(stored)
   if (dropped.length) await createLog('error', 'Studio blocks left out of a page', { slug, dropped }).catch(() => null)
-  return doc ? { doc, preview: preview && !!page.draft, path: page.path, title: page.title } : null
+  if (!doc) return null
+  // private fields, like a sponsor's gift, are the client's records: they never reach the browser
+  const blocks = doc.blocks.map((b) => (BLOCKS[b.type] ? { ...b, content: withoutPrivate(BLOCKS[b.type].fields, b.content) } : b))
+  return { doc: { ...doc, blocks }, preview: preview && !!page.draft, path: page.path, title: page.title }
 }
 
 /**

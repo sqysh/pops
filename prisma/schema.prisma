@@ -145,15 +145,6 @@ model TeamMember {
   isPublished   Boolean  @default(true)
 }
 
-model PhotoGalleryImage {
-  id            String   @id @default(cuid())
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  imageFilename String   @db.VarChar(255)
-  imageUrl      String
-  isHomeHero    Boolean  @default(false)
-}
-
 model Question {
   id              String   @id @default(cuid())
   name            String   @db.VarChar(255)
@@ -243,19 +234,6 @@ model SiteMenuVersion {
   createdAt DateTime @default(now())
 
   @@index([menuKey, createdAt])
-}
-
-model Sponsor {
-  id           String   @id @default(cuid())
-  filePath     String
-  filename     String
-  externalLink String   @default("")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  amount       Int      @default(0)
-  level        String
-  name         String
-  isActive     Boolean  @default(true)
 }
 
 model CampApplication {

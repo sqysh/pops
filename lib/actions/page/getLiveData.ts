@@ -25,7 +25,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ? GROUPS
     : GROUPS.filter((g) => blocks.some((b) => b.type === 'people' && b.variant.source !== 'typed' && b.content.group === g))
 
-  const [members, photos, articles, concerts, packages, sponsors, menu] = await Promise.all([
+  const [members, articles, concerts, packages, menu] = await Promise.all([
     groups.length
       ? prisma.teamMember
           .findMany({
@@ -35,9 +35,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
           })
           .catch(() => [])
       : [],
-    uses('photoGrid')
-      ? prisma.photoGalleryImage.findMany({ orderBy: { createdAt: 'desc' }, select: { id: true, imageUrl: true, imageFilename: true } }).catch(() => [])
-      : null,
     uses('news')
       ? prisma.news
           .findMany({ where: { isPublished: true }, orderBy: { createdAt: 'desc' }, select: { id: true, title: true, excerpt: true, imageUrl: true, createdAt: true } })
@@ -50,11 +47,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
         ])
       : null,
     uses('packages') ? getSubscriptions().catch(() => null) : null,
-    uses('logos')
-      ? prisma.sponsor
-          .findMany({ where: { isActive: true }, orderBy: [{ amount: 'desc' }, { createdAt: 'desc' }], select: { id: true, name: true, filePath: true, externalLink: true, level: true } })
-          .catch(() => [])
-      : null,
     // links to pages that aren't live hide (the lineup's, a promo's button): the same rule the menus follow
     getMenuContext().catch(() => null)
   ])
@@ -63,7 +55,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ...(groups.length
       ? { team: Object.fromEntries(groups.map((g) => [g, members.filter((m) => m.role === g).map(({ role: _role, ...m }) => m)])) }
       : {}),
-    ...(photos ? { gallery: photos } : {}),
     ...(articles ? { news: articles.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })) } : {}),
     ...(concerts
       ? {
@@ -83,7 +74,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
             .map(({ id, name, tagline, description, pricingTiers, publicUrl }) => ({ id, name, tagline, description, pricingTiers, publicUrl }))
         }
       : {}),
-    ...(sponsors ? { sponsors } : {}),
     hidden: menu?.hidden ?? []
   }
 }
