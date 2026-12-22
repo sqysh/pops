@@ -36,23 +36,12 @@ export interface LiveConcerts {
   failed: boolean
 }
 
-export interface LivePackage {
-  id: string
-  name: string
-  tagline: string | null
-  description: string | null
-  pricingTiers: { label: string; price: string }[]
-  publicUrl: string
-}
-
 export interface LiveData {
   /** Published team members of each team a block shows, in their set order. */
   team?: Partial<Record<TeamGroup, LiveMember[]>>
   /** Published news, newest first. */
   news?: LiveArticle[]
   concerts?: LiveConcerts
-  /** Packages from Subscriptions that are on sale and visible. */
-  packages?: LivePackage[]
   /** Addresses of the site's pages that aren't live, so links to them can hide. */
   hidden?: string[]
 }

@@ -75,7 +75,7 @@ export function Concerts({ block, doc, live }: BlockProps) {
       .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())[0]
     return first ? [{ concert: event, inst: first }] : []
   })
-  const joined = packagesFollow(block, doc, live)
+  const joined = packagesFollow(block, doc)
 
   return (
     <div className="px-4 760:px-6 990:px-12">

@@ -5,7 +5,6 @@ import type { PageDocument } from '@/lib/studio/document'
 import type { LiveData, TeamGroup } from '@/lib/studio/live'
 import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
 import { listCueBoxEventInstances } from '@/lib/actions/cuebox/listCueBoxEventInstances'
-import { getSubscriptions } from '@/lib/actions/subscription'
 import { seasonRange } from '@/lib/utils/cuebox.utils'
 import { getMenuContext } from '@/lib/actions/menus/getSiteMenus'
 
@@ -26,7 +25,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ? GROUPS
     : GROUPS.filter((g) => blocks.some((b) => b.type === 'people' && b.variant.source !== 'typed' && b.content.group === g))
 
-  const [members, articles, concerts, packages, menu] = await Promise.all([
+  const [members, articles, concerts, menu] = await Promise.all([
     groups.length
       ? prisma.teamMember
           .findMany({
@@ -47,7 +46,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
           listCueBoxEventInstances({ ...seasonRange(), cacheSeconds: CUEBOX_CACHE_SECONDS }).catch(() => null)
         ])
       : null,
-    uses('packages') ? getSubscriptions().catch(() => null) : null,
     // links to pages that aren't live hide (the lineup's, a promo's button): the same rule the menus follow
     getMenuContext().catch(() => null)
   ])
@@ -76,14 +74,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
             // CueBox being down is not the same as having no concerts: the block says which
             failed: !concerts[0]?.success
           }
-        }
-      : {}),
-    // same rule as the admin states: on sale and visible
-    ...(packages
-      ? {
-          packages: (packages.data ?? [])
-            .filter((p) => p.isVisible && p.status === 'ON_SALE')
-            .map(({ id, name, tagline, description, pricingTiers, publicUrl }) => ({ id, name, tagline, description, pricingTiers, publicUrl }))
         }
       : {}),
     hidden: menu?.hidden ?? []

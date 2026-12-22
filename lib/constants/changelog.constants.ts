@@ -16,6 +16,25 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.34.0',
+    date: '2026-12-22',
+    summary: 'Ticket packages are typed into the Sundays@Neel page in Studio.',
+    changes: [
+      {
+        type: 'new',
+        text: 'The Ticket packages block holds its packages: each one’s name, whether it’s on sale (a package not on sale is hidden), a short line under the name, what’s included, its prices by kind of seat, and its CueBox buy link. Packages can be added, put in a different order or removed there. CueBox doesn’t share its packages with other websites yet, so they’re typed in.'
+      },
+      {
+        type: 'improved',
+        text: 'A package’s list of what’s included keeps its line breaks.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s Subscriptions page. Old bookmarks open the Sundays@Neel page in Studio.'
+      }
+    ]
+  },
+  {
     version: '3.33.0',
     date: '2026-12-22',
     summary: 'The board, musicians and staff are edited in Studio’s People.',

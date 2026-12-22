@@ -50,14 +50,28 @@ export const concerts = defineBlock({
 export const packages = defineBlock({
   type: 'packages',
   name: 'Ticket packages',
-  blurb: 'Season and series packages from Subscriptions, with prices and a buy button.',
-  live: 'Subscriptions',
+  blurb: 'Season and series packages with their prices and a buy button, typed in one package at a time.',
   variants: [{ key: 'layout', label: 'Layout', options: [['cards', 'Cards'], ['rows', 'Rows']] }],
   fields: [
-    liveNote('Subscriptions'),
-    { key: 'which', kind: 'select', label: 'Which packages', options: [['sundays', 'Sundays@Neel'], ['all', 'Everything on sale']] },
     optionalHeading(),
     intro,
+    {
+      key: 'items',
+      kind: 'list',
+      label: 'Packages',
+      itemLabel: 'Package',
+      min: 0,
+      max: 12,
+      note: 'They show in this order. A package shows once it has a name and is on sale.',
+      itemFields: [
+        { key: 'name', kind: 'text', label: 'Name', max: 80, placeholder: 'Three Show Series Subscription' },
+        { key: 'onSale', kind: 'select', label: 'On sale', options: [['yes', 'On sale: shown'], ['no', 'Not on sale: hidden']] },
+        { key: 'tagline', kind: 'text', label: 'Short line under the name', max: 120, optional: true, placeholder: 'Get all three shows for $25 each' },
+        { key: 'description', kind: 'textarea', label: 'What’s included', max: 800, optional: true, hint: 'Line breaks show as typed.' },
+        { key: 'prices', kind: 'priceRows', label: 'Prices', max: 6, optional: true, hint: 'A row for each kind of seat, like General Seats, $130.' },
+        { key: 'link', kind: 'url', label: 'Buy link (CueBox)', placeholder: 'https://thepopsorchestra.app.getcuebox.com/…' }
+      ]
+    },
     { key: 'buttonLabel', kind: 'text', label: 'Buy button text', max: 24, placeholder: 'Buy this package' },
     {
       key: 'help',

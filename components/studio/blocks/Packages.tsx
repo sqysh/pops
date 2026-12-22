@@ -12,13 +12,13 @@ type Content = BlockContent<typeof packages>
 const LINK =
   'text-sunburst underline underline-offset-2 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunburst rounded-sm'
 
-/** Packages from Subscriptions that are on sale and visible, as the Sundays@Neel page shows them. Nothing shows while there are none. */
-export function Packages({ block, doc, live }: BlockProps) {
+/** The packages typed into the block that are on sale, as the Sundays@Neel page shows them. Nothing shows while there are none. */
+export function Packages({ block, doc }: BlockProps) {
   const c = block.content as Content
-  const shown = blockPackages(block, live)
+  const shown = blockPackages(block)
   if (!shown.length) return null
 
-  const joined = followsConcerts(block, doc, live)
+  const joined = followsConcerts(block, doc)
   const list = (
     <PackageList
       packages={shown}
@@ -27,7 +27,6 @@ export function Packages({ block, doc, live }: BlockProps) {
       intro={c.intro}
       button={c.buttonLabel}
       help={c.help ? <ContactLinks text={c.help} className={LINK} /> : undefined}
-      shortNames={c.which !== 'all'}
     />
   )
 

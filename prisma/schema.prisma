@@ -34,16 +34,6 @@ enum CampStatus {
   DENIED
 }
 
-enum SubscriptionType {
-  SUBSCRIPTION
-  FLEX
-}
-
-enum SubscriptionStatus {
-  NOT_ON_SALE
-  ON_SALE
-}
-
 // LEGACY pages render from their own code and `Page.content`; BLOCKS pages render `Page.published`.
 enum PageMode {
   LEGACY
@@ -327,26 +317,3 @@ model SiteSetting {
   updatedAt   DateTime @updatedAt
 }
 
-model Subscription {
-  id            String             @id @default(cuid())
-  name          String
-  type          SubscriptionType   @default(SUBSCRIPTION)
-  status        SubscriptionStatus @default(NOT_ON_SALE)
-  isVisible     Boolean            @default(false)
-  publicUrl     String
-  cueboxEditUrl String
-
-  // Optional short tagline shown under the package name.
-  tagline String?
-
-  // Free-form blurb: "This 4 Show Season Package Includes…", the show list,
-  // and the closing season description. Plain text / markdown, one paste.
-  description String? @db.Text
-
-  // Pricing tiers as an ordered JSON array:
-  // [{ "label": "General Seats", "price": "$130" }, { "label": "Premium Seats", "price": "$180" }]
-  pricingTiers Json?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}

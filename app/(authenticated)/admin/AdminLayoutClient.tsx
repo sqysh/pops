@@ -9,7 +9,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PanelsTopLeft,
-  Repeat,
   Theater,
   UserCog,
   Users
@@ -27,7 +26,6 @@ import { formatDate } from '@/lib/utils/date.functions'
 const SECTIONS = [
   { label: 'Dashboard', href: '/admin/dashboard', Icon: Layout },
   { label: 'Concerts', href: '/admin/concerts', Icon: Theater },
-  { label: 'Subscriptions', href: '/admin/subscriptions', Icon: Repeat },
   { label: 'Inquiries', href: '/admin/questions', Icon: MessageSquare },
   { label: 'Users', href: '/admin/users', Icon: UserCog },
   { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },

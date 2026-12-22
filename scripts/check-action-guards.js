@@ -15,7 +15,6 @@ const PUBLIC = {
   sendSiteFeedback: 'the public Sqysh widget, emailed to Sqysh; bot checks and a per-IP limit',
   subscribeToMailchimp: 'public newsletter form',
   logAuthError: 'the login page reports sign-in problems before anyone is signed in',
-  getSubscriptions: 'public subscription packages, read-only',
   getRequestContext: 'describes the caller own request, no data access',
   buildLogMessage: 'pure string formatting'
 }

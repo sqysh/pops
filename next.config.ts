@@ -71,6 +71,9 @@ const nextConfig: NextConfig = {
       // the board, musicians and staff are edited in Studio's People
       { source: '/admin/team', destination: '/admin/studio/people', permanent: false },
       { source: '/admin/team/:path*', destination: '/admin/studio/people', permanent: false },
+      // the ticket packages are typed into the Packages block on the Sundays@Neel page
+      { source: '/admin/subscriptions', destination: '/admin/studio/sundays-at-neel', permanent: false },
+      { source: '/admin/subscriptions/:path*', destination: '/admin/studio/sundays-at-neel', permanent: false },
       // the footer used to link here, but there has never been a /support page; giving is on /donate
       { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.

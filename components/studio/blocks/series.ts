@@ -1,13 +1,23 @@
 import type { Block, PageDocument } from '@/lib/studio/document'
-import type { LiveData, LivePackage } from '@/lib/studio/live'
-import { SUNDAYS_AT_NEEL_PREFIX } from '@/lib/constants/subscription.constants'
+import type { BlockContent } from '@/lib/studio/define'
+import type { packages as packagesBlock } from '@/lib/studio/blocks'
+import type { Package } from '@/app/(public)/sundays-at-neel/_components/PackageList'
 
 /* The Sundays@Neel page's concerts and packages, drawn as two blocks that can share one section. */
 
-/** The packages a Packages block shows. */
-export function blockPackages(block: Block, live: LiveData | undefined): LivePackage[] {
-  const all = live?.packages ?? []
-  return block.content.which === 'all' ? all : all.filter((p) => p.name.startsWith(SUNDAYS_AT_NEEL_PREFIX))
+/** The packages a Packages block shows: those typed in with a name, that are on sale. */
+export function blockPackages(block: Block): Package[] {
+  const items = (block.content as BlockContent<typeof packagesBlock>).items ?? []
+  return items
+    .filter((p) => p.name.trim() && p.onSale === 'yes')
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      tagline: p.tagline,
+      description: p.description,
+      pricingTiers: p.prices.filter((r) => r.label || r.amount).map((r) => ({ label: r.label, price: r.amount })),
+      publicUrl: p.link
+    }))
 }
 
 const neighbour = (doc: PageDocument, block: Block, step: 1 | -1) => {
@@ -21,17 +31,15 @@ const neighbour = (doc: PageDocument, block: Block, step: 1 | -1) => {
  * Sundays@Neel page: a rule between the two instead of the space below the
  * concerts. Only while there are packages to show; otherwise the list keeps its space.
  */
-function joined(concerts: Block | undefined, packages: Block | undefined, live: LiveData | undefined) {
+function joined(concerts: Block | undefined, packages: Block | undefined) {
   return (
     concerts?.type === 'concerts' &&
     concerts.variant.layout === 'cards' &&
     packages?.type === 'packages' &&
     packages.variant.layout === 'cards' &&
-    blockPackages(packages, live).length > 0
+    blockPackages(packages).length > 0
   )
 }
 
-export const packagesFollow = (block: Block, doc: PageDocument, live: LiveData | undefined) =>
-  joined(block, neighbour(doc, block, 1), live)
-export const followsConcerts = (block: Block, doc: PageDocument, live: LiveData | undefined) =>
-  joined(neighbour(doc, block, -1), block, live)
+export const packagesFollow = (block: Block, doc: PageDocument) => joined(block, neighbour(doc, block, 1))
+export const followsConcerts = (block: Block, doc: PageDocument) => joined(neighbour(doc, block, -1), block)
