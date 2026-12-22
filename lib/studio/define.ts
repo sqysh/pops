@@ -17,6 +17,10 @@ export interface BlockDef<Fs extends readonly FieldSpec[] = readonly FieldSpec[]
   fields: Fs
   /** The admin table the block reads (always, or when its source is set to it). Shown read-only in the editor. */
   live?: string
+  /** Content a new block starts with, to edit rather than type from nothing (its lists' items get their ids then). */
+  starter?: Record<string, unknown>
+  /** A word on the block's tile in the library, like New, so a fresh block gets noticed. */
+  badge?: string
 }
 
 export const defineBlock = <const Fs extends readonly FieldSpec[]>(def: BlockDef<Fs>) => def

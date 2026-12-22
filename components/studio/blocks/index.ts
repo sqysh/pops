@@ -12,6 +12,7 @@ import { Features } from './Features'
 import { Concerts } from './Concerts'
 import { Form } from './Form'
 import { Funds } from './Funds'
+import { Giving } from './Giving'
 import { Hero } from './Hero'
 import { Logos } from './Logos'
 import { News } from './News'
@@ -46,6 +47,7 @@ export const RENDERERS: Partial<Record<string, ComponentType<BlockProps>>> = {
   concerts: Concerts,
   form: Form,
   funds: Funds,
+  giving: Giving,
   hero: Hero,
   logos: Logos,
   news: News,
@@ -97,6 +99,7 @@ export const THEMES_DRAWN: Partial<Record<string, readonly ThemeKey[]>> = {
   eventHero: ['gala'],
   features: ['pops'],
   funds: ['pops'],
+  giving: ['pops'],
   news: ['pops'],
   packages: ['pops'],
   pageHeader: ['pops'],

@@ -44,4 +44,6 @@ export interface LiveData {
   concerts?: LiveConcerts
   /** Addresses of the site's pages that aren't live, so links to them can hide. */
   hidden?: string[]
+  /** Whether Stripe takes real gifts (live) or practice ones (test), for the Give online block; null without Stripe. */
+  giving?: 'live' | 'test' | null
 }

@@ -1,6 +1,7 @@
 import 'server-only'
 import prisma from '@/prisma/client'
 import { summarize } from '@/lib/config/seo'
+import { stripeMode } from '@/lib/stripe'
 import type { PageDocument } from '@/lib/studio/document'
 import type { LiveData, TeamGroup } from '@/lib/studio/live'
 import { listCueBoxEvents } from '@/lib/actions/cuebox/listCueBoxEvents'
@@ -76,6 +77,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
           }
         }
       : {}),
-    hidden: menu?.hidden ?? []
+    hidden: menu?.hidden ?? [],
+    ...(uses('giving') ? { giving: stripeMode() } : {})
   }
 }

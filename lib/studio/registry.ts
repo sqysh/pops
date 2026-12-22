@@ -8,7 +8,7 @@ export type BlockType = keyof typeof blocks
 export const BLOCK_GROUPS = [
   { name: 'Page basics', types: ['pageHeader', 'hero', 'richText', 'twoColumns', 'textImage', 'story', 'features', 'document', 'smallPrint'] },
   { name: 'Concerts and events', types: ['concerts', 'packages', 'venues', 'eventHero', 'eventDetails', 'schedule', 'tickets'] },
-  { name: 'Fundraising', types: ['funds', 'tiers', 'rates', 'stats'] },
+  { name: 'Fundraising', types: ['giving', 'funds', 'tiers', 'rates', 'stats'] },
   { name: 'Photos and video', types: ['video', 'photoGrid'] },
   { name: 'People and information', types: ['people', 'testimonials', 'quote', 'faq', 'contact', 'form'] },
   { name: 'News and promotion', types: ['news', 'cta', 'logos'] },

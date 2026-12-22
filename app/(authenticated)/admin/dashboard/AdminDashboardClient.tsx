@@ -1,12 +1,16 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { AlertTriangle, ClipboardList, MessageSquare } from 'lucide-react'
 import { CueBoxEvent, CueBoxEventInstance } from '@/types/cuebox.types'
 import { buildConcertViews, nextBookable, readClientNow, readServerNow, subscribeToNothing } from './_lib/concert-health'
 import { AudiencePanel } from './_components/AudiencePanel'
 import { ContentPanel } from './_components/ContentPanel'
 import { MailingListPanel } from './_components/MailingListPanel'
+import { MonthlyGivingPanel } from './_components/MonthlyGivingPanel'
+import type { MonthlyGiving } from '@/lib/actions/giving/getMonthlyGiving'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { givingTour } from '@/components/studio/tour/steps'
 import { NextPerformancePanel } from './_components/NextPerformancePanel'
 import { SeasonPanel } from './_components/SeasonPanel'
 import { TodoPanel } from './_components/TodoPanel'
@@ -18,6 +22,9 @@ interface Props {
   newApplicationsCount: number
   campApplicationsCount: number
   mailchimpCount: number
+  giving: MonthlyGiving
+  /** For Sqysh's greeting. */
+  firstName: string | null
   newsCount: number
   newsLiveCount: number
 }
@@ -29,6 +36,8 @@ export function AdminDashboardClient({
   newApplicationsCount,
   campApplicationsCount,
   mailchimpCount,
+  giving,
+  firstName,
   newsCount,
   newsLiveCount
 }: Props) {
@@ -64,8 +73,12 @@ export function AdminDashboardClient({
 
   const daysAway = next && now !== null ? Math.ceil((new Date(next.inst.startsAt).getTime() - now) / 86_400_000) : null
 
+  // made once, so the tour doesn't restart on every render
+  const givingSteps = useMemo(() => givingTour(firstName), [firstName])
+
   return (
     <div className="flex flex-col gap-2">
+      <SqyshTour tour="giving" steps={givingSteps} />
       <TodoPanel todo={todo} />
 
       <div className="grid grid-cols-1 990:grid-cols-2 gap-2">
@@ -73,6 +86,8 @@ export function AdminDashboardClient({
 
         <SeasonPanel liveConcerts={liveConcerts} concertCount={views.length} upcomingCount={upcomingCount} />
       </div>
+
+      <MonthlyGivingPanel giving={giving} mailchimpCount={mailchimpCount} />
 
       <MailingListPanel mailchimpCount={mailchimpCount} />
 

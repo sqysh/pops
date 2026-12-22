@@ -172,6 +172,11 @@ export function newBlock(type: string, variant: Variant = {}): Block {
   if (!def) throw new Error(`Unknown block type "${type}"`)
   const content = contentSchema(def.fields).parse({}) as Record<string, unknown>
   for (const f of def.fields) if (f.kind === 'list' && f.min > 0) content[f.key] = Array.from({ length: f.min }, () => listItem(f.itemFields))
+  for (const [key, value] of Object.entries(def.starter ?? {})) {
+    const f = def.fields.find((field) => field.key === key)
+    content[key] =
+      f?.kind === 'list' && Array.isArray(value) ? value.map((item) => ({ ...listItem(f.itemFields), ...(item as object) })) : structuredClone(value)
+  }
   const decor = decorSchema.parse({})
   if ((HERO_TYPES as readonly string[]).includes(type) && type !== 'pageHeader') decor.scrollCue = { label: 'Scroll down' }
   return blockSchemas.get(type)!.parse({ id: newId(), type, variant, decor, content }) as Block

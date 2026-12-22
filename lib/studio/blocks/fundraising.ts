@@ -103,3 +103,54 @@ export const stats = defineBlock({
     { key: 'boxLink', kind: 'link', label: 'Box under the numbers: button', optional: true, hint: 'A link to a PDF downloads it.', when: (v) => v.style === 'list' }
   ]
 })
+
+const CIRCLES = [
+  ['friends', 'Friends'],
+  ['patrons', 'Patrons'],
+  ['benefactors', 'Benefactors'],
+  ['maestro', 'Maestro’s Circle']
+] as const
+
+const level = (name: string, amount: number, circle: string, impact: string, badge = '') => ({ name, amount: String(amount), circle, impact, badge })
+
+export const giving = defineBlock({
+  type: 'giving',
+  name: 'Giving circles',
+  badge: 'New',
+  blurb: 'Monthly, quarterly or yearly giving levels in four circles, each with a plain Give button. Paid through Stripe.',
+  variants: [{ key: 'start', label: 'Starts on', options: [['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['yearly', 'Yearly']] }],
+  fields: [
+    eyebrow,
+    optionalHeading(),
+    intro,
+    {
+      key: 'levels', kind: 'list', label: 'Giving levels', itemLabel: 'Level', min: 0, max: 16,
+      note: 'Each level is a gift a month. Quarterly is three months’ worth, yearly twelve. They show in this order.',
+      itemFields: [
+        { key: 'name', kind: 'text', label: 'Name', max: 30, placeholder: 'First Chair' },
+        { key: 'amount', kind: 'text', label: 'Dollars a month', max: 6, placeholder: '50' },
+        { key: 'circle', kind: 'select', label: 'Circle', options: CIRCLES },
+        { key: 'impact', kind: 'text', label: 'What the gift does', max: 120, optional: true, placeholder: 'Helps bring live music to our community' },
+        { key: 'badge', kind: 'text', label: 'Highlight', max: 16, optional: true, placeholder: 'Most chosen' }
+      ]
+    },
+    { key: 'perks', kind: 'lines', label: 'Short lines under the levels', max: 4, itemMax: 50, optional: true, placeholder: 'Change or stop anytime' },
+    { key: 'thanks', kind: 'textarea', label: 'Thank-you message after giving', max: 400, optional: true, placeholder: 'Thank you! Your gift keeps the music playing. A receipt is on its way to your email.' }
+  ],
+  starter: {
+    eyebrow: 'Recurring giving',
+    heading: 'Join a Giving Circle',
+    intro: 'Give a little every month, quarter or year and be part of the music all season long. For a one-time gift, use the giving options further down the page.',
+    levels: [
+      level('Music Lover', 10, 'friends', 'Helps keep the music playing all season'),
+      level('Encore', 25, 'friends', 'Helps bring live music to our community'),
+      level('First Chair', 50, 'patrons', 'Supports the musicians you hear on stage', 'Most chosen'),
+      level('Concertmaster', 75, 'patrons', 'Helps young musicians learn and perform'),
+      level('Soloist', 100, 'benefactors', 'Helps bring guest artists to our stage'),
+      level('Standing Ovation', 150, 'benefactors', 'Helps the whole orchestra prepare each concert'),
+      level('Grand Finale', 250, 'maestro', 'Helps make each season possible'),
+      level('Maestro’s Circle', 500, 'maestro', 'Our most generous circle of monthly supporters')
+    ],
+    perks: ['Change or stop anytime', 'Secure payment by Stripe', 'Every gift supports the music']
+  }
+})

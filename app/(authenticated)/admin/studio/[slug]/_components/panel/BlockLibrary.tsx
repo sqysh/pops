@@ -70,8 +70,13 @@ export function BlockLibrary({
                 onDragEnd={onDragEnd}
                 onClick={() => onAdd(type)}
                 title={BLOCKS[type].blurb}
-                className="grid grid-cols-1 min-h-20 cursor-grab content-center gap-1 border border-neutral-200 bg-white px-2 py-3 text-center hover:border-sky-400 hover:shadow-sm active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                className="relative grid grid-cols-1 min-h-20 cursor-grab content-center gap-1 border border-neutral-200 bg-white px-2 py-3 text-center hover:border-sky-400 hover:shadow-sm active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
               >
+                {BLOCKS[type].badge && (
+                  <span className="absolute -right-1.5 -top-1.5 rounded-full bg-blaze px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-white shadow">
+                    {BLOCKS[type].badge}
+                  </span>
+                )}
                 <span className="text-xs font-semibold text-neutral-900">{BLOCKS[type].name}</span>
                 <span className="line-clamp-2 text-[11px] leading-snug text-neutral-500">{BLOCKS[type].blurb}</span>
               </button>

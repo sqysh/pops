@@ -71,6 +71,23 @@ export const pagesNews = (firstName: string | null) => ({
   ] satisfies TourStep[]
 })
 
+/** Sqysh's introduction to recurring giving on the dashboard, once, greeting the signed-in person by first name. */
+export const givingTour = (firstName: string | null): TourStep[] => [
+  {
+    target: q('#monthly-giving'),
+    say: `Hi${firstName ? ` ${firstName}` : ''}! Something new to try: monthly giving. Patrons could give every month, quarter or year, right on the website.`,
+    move: 'boop'
+  },
+  {
+    target: q('#monthly-giving input[type="range"]'),
+    say: 'Slide these to see what it could add up to. Even 1% of the mailing list giving $15 a month comes to almost $30,000 a year.'
+  },
+  {
+    say: 'To see it on the website, open the Donate page in Studio, add the Giving circles block (it says New), and press Preview. It’s practice mode: test cards only, no real money, and visitors can’t see it yet.',
+    move: 'present'
+  }
+]
+
 export const POSTS_TOUR: TourStep[] = [
   {
     say: 'This is Posts, where the website’s news is written. Let me show you around. It only takes a moment.'

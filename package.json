@@ -1,6 +1,6 @@
 {
   "name": "popsorch",
-  "version": "3.35.0",
+  "version": "3.36.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -44,6 +44,7 @@
     "react-dom": "^19.2.3",
     "react-hook-form": "^7.89.0",
     "resend": "^4.6.0",
+    "stripe": "^23.4.0",
     "uifx": "^2.0.7",
     "zod": "^4.6.5",
     "zustand": "^5.0.15"

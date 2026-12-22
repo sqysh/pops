@@ -36,7 +36,7 @@ export function StudioPage({ doc, slug, preview, edit, live }: StudioPageProps) 
   const render = (block: Block) => {
     const Renderer = RENDERERS[block.type]
     const drawn = Renderer ? (
-      <Renderer block={block} doc={doc} live={live} />
+      <Renderer block={block} doc={doc} live={live} staff={preview || !!edit} />
     ) : preview || edit ? (
       <p className="mx-auto my-8 max-w-3xl border border-dashed border-white/30 px-6 py-8 text-center font-mono text-sm text-white/60">
         {BLOCKS[block.type]?.name ?? block.type} isn’t drawn yet. Visitors won’t see this block.

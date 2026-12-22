@@ -16,6 +16,29 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.36.0',
+    date: '2026-12-22',
+    summary: 'Recurring giving, in practice mode: a Giving circles block and a Monthly giving panel on the dashboard.',
+    changes: [
+      {
+        type: 'new',
+        text: 'A Giving circles block in Studio (under Fundraising): “Join a Giving Circle”, giving levels in four circles, Friends, Patrons, Benefactors and the Maestro’s Circle, each a card with its amount in plain words, what the gift does, and a button that says exactly what it gives, like “Give $50 monthly”. A Monthly, Quarterly and Yearly switch reprices them all, and the donor pays through Stripe’s secure checkout; the gift renews until they stop it. Levels, amounts, circles and highlights are all yours to change. One-time gifts stay with CueBox.'
+      },
+      {
+        type: 'new',
+        text: 'The dashboard’s Monthly giving panel shows who gives, at which rank and how often, and what it all adds up to a month and a year, straight from Stripe, and a What if that works out what monthly gifts from the mailing list could bring in.'
+      },
+      {
+        type: 'new',
+        text: 'Stripe is in practice mode for now: gifts use test cards and no money moves, and the Giving circles show only to the orchestra, in Studio and Preview, until Stripe is switched to live.'
+      },
+      {
+        type: 'new',
+        text: 'It’s marked New wherever it shows: a New · Preview badge on the dashboard panel, New on Giving circles in Studio’s block list, a Preview · not live yet badge on the block itself, and Sqysh shows you around it the first time you open the dashboard.'
+      }
+    ]
+  },
+  {
     version: '3.35.0',
     date: '2026-12-22',
     summary: 'The camp application’s questions are yours to change in Studio.',
