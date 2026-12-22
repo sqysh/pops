@@ -22,10 +22,6 @@ interface Props {
   photosCount: number
   newsCount: number
   newsLiveCount: number
-  eventsCount: number
-  eventsLiveCount: number
-  testimonialsCount: number
-  testimonialsLiveCount: number
 }
 
 export function AdminDashboardClient({
@@ -38,11 +34,7 @@ export function AdminDashboardClient({
   sponsorsActiveCount,
   photosCount,
   newsCount,
-  newsLiveCount,
-  eventsCount,
-  eventsLiveCount,
-  testimonialsCount,
-  testimonialsLiveCount
+  newsLiveCount
 }: Props) {
   const now = useSyncExternalStore(subscribeToNothing, readClientNow, readServerNow)
 
@@ -90,7 +82,7 @@ export function AdminDashboardClient({
 
       <AudiencePanel campApplicationsCount={campApplicationsCount} sponsorsActiveCount={sponsorsActiveCount} newsLiveCount={newsLiveCount} photosCount={photosCount} />
 
-      <ContentPanel newsLiveCount={newsLiveCount} newsCount={newsCount} eventsLiveCount={eventsLiveCount} eventsCount={eventsCount} testimonialsLiveCount={testimonialsLiveCount} testimonialsCount={testimonialsCount} />
+      <ContentPanel newsLiveCount={newsLiveCount} newsCount={newsCount} />
     </div>
   )
 }

@@ -25,7 +25,7 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
     ? GROUPS
     : GROUPS.filter((g) => blocks.some((b) => b.type === 'people' && b.variant.source !== 'typed' && b.content.group === g))
 
-  const [members, photos, articles, concerts, packages, venues, sponsors, testimonials, events, menu] = await Promise.all([
+  const [members, photos, articles, concerts, packages, venues, sponsors, menu] = await Promise.all([
     groups.length
       ? prisma.teamMember
           .findMany({
@@ -63,20 +63,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
           .findMany({ where: { isActive: true }, orderBy: [{ amount: 'desc' }, { createdAt: 'desc' }], select: { id: true, name: true, filePath: true, externalLink: true, level: true } })
           .catch(() => [])
       : null,
-    uses('testimonials')
-      ? prisma.testimonial
-          .findMany({ where: { isPublished: true }, orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }], select: { id: true, quote: true, author: true, title: true } })
-          .catch(() => [])
-      : null,
-    uses('events')
-      ? prisma.event
-          .findMany({
-            where: { status: 'PUBLISHED', date: { gte: new Date() } },
-            orderBy: { date: 'asc' },
-            select: { id: true, title: true, date: true, location: true, description: true }
-          })
-          .catch(() => [])
-      : null,
     // links to pages that aren't live hide (the lineup's, a promo's button): the same rule the menus follow
     getMenuContext().catch(() => null)
   ])
@@ -107,8 +93,6 @@ export async function getLiveData(doc: PageDocument | null, everything = false):
       : {}),
     ...(venues ? { venues } : {}),
     ...(sponsors ? { sponsors } : {}),
-    ...(testimonials ? { testimonials } : {}),
-    ...(events ? { events: events.map((e) => ({ ...e, date: e.date.toISOString() })) } : {}),
     hidden: menu?.hidden ?? []
   }
 }

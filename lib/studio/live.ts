@@ -72,21 +72,6 @@ export interface LiveSponsor {
   level: string
 }
 
-export interface LiveTestimonial {
-  id: string
-  quote: string
-  author: string
-  title: string
-}
-
-export interface LiveEvent {
-  id: string
-  title: string
-  date: string
-  location: string
-  description: string
-}
-
 export interface LiveData {
   /** Published team members of each team a block shows, in their set order. */
   team?: Partial<Record<TeamGroup, LiveMember[]>>
@@ -100,10 +85,6 @@ export interface LiveData {
   venues?: LiveVenue[]
   /** Active sponsors, largest gift first. */
   sponsors?: LiveSponsor[]
-  /** Published testimonials, in their set order. */
-  testimonials?: LiveTestimonial[]
-  /** Published events still to come, soonest first. */
-  events?: LiveEvent[]
   /** Addresses of the site's pages that aren't live, so links to them can hide. */
   hidden?: string[]
 }

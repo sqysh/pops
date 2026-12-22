@@ -37,24 +37,6 @@ const cachedGetSuperNews = unstable_cache(
   { revalidate: 60, tags: ['super-news'] }
 )
 
-const cachedGetSuperEvents = unstable_cache(
-  () => prisma.event.findMany({ orderBy: { date: 'desc' }, select: { id: true, title: true } }).catch(() => []),
-  ['super-events'],
-  { revalidate: 60, tags: ['super-events'] }
-)
-
-const cachedGetSuperTestimonials = unstable_cache(
-  () =>
-    prisma.testimonial
-      .findMany({
-        orderBy: { displayOrder: 'asc' },
-        select: { id: true, title: true, isPublished: true, author: true }
-      })
-      .catch(() => []),
-  ['super-testimonials'],
-  { revalidate: 60, tags: ['super-testimonials'] }
-)
-
 const cachedGetSuperSponsors = unstable_cache(
   () =>
     prisma.sponsor
@@ -111,18 +93,6 @@ export async function getSuperNews() {
   const gate = await requireSuper()
   if (gate.ok === false) throw new Error(gate.error)
   return cachedGetSuperNews()
-}
-
-export async function getSuperEvents() {
-  const gate = await requireSuper()
-  if (gate.ok === false) throw new Error(gate.error)
-  return cachedGetSuperEvents()
-}
-
-export async function getSuperTestimonials() {
-  const gate = await requireSuper()
-  if (gate.ok === false) throw new Error(gate.error)
-  return cachedGetSuperTestimonials()
 }
 
 export async function getSuperSponsors() {

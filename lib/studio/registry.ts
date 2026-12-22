@@ -11,7 +11,7 @@ export const BLOCK_GROUPS = [
   { name: 'Fundraising', types: ['funds', 'tiers', 'rates', 'stats'] },
   { name: 'Photos and video', types: ['video', 'photoGrid'] },
   { name: 'People and information', types: ['people', 'testimonials', 'quote', 'faq', 'contact', 'form'] },
-  { name: 'News and promotion', types: ['news', 'events', 'cta', 'logos'] },
+  { name: 'News and promotion', types: ['news', 'cta', 'logos'] },
   { name: 'Decoration', types: ['divider'] }
 ] as const
 

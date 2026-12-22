@@ -18,8 +18,6 @@ export async function getDashboardData() {
     pendingInquiriesCount,
     campApplicationsCount,
     news,
-    testimonials,
-    events,
     sponsorsActiveCount,
     mailchimpMemberCount,
     newApplicationsCount
@@ -30,8 +28,6 @@ export async function getDashboardData() {
     prisma.question.count({ where: { hasResponded: false, isPotentialSpam: false } }).catch(() => 0),
     prisma.campApplication.count().catch(() => 0),
     prisma.news.findMany({ select: { isPublished: true } }).catch(() => []),
-    prisma.testimonial.findMany({ select: { isPublished: true } }).catch(() => []),
-    prisma.event.findMany({ select: { status: true } }).catch(() => []),
     prisma.sponsor.count({ where: { isActive: true } }).catch(() => 0),
     getMailchimpMemberCount(),
     prisma.campApplication.count({ where: { isNew: true } })
@@ -47,10 +43,6 @@ export async function getDashboardData() {
     sponsorsActiveCount,
     photosCount,
     newsCount: news.length,
-    newsLiveCount: news.filter((n) => n.isPublished).length,
-    eventsCount: events.length,
-    eventsLiveCount: events.filter((e) => e.status === 'PUBLISHED').length,
-    testimonialsCount: testimonials.length,
-    testimonialsLiveCount: testimonials.filter((t) => t.isPublished).length
+    newsLiveCount: news.filter((n) => n.isPublished).length
   }
 }

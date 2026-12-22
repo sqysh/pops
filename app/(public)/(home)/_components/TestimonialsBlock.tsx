@@ -57,13 +57,12 @@ export function TestimonialsBlock({ testimonials, content, text }: TestimonialsB
         >
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="w-8 h-px bg-blaze" aria-hidden="true" />
-            <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">{text?.eyebrow ?? t('testimonials_eyebrow')}</span>
+            <span className="font-heebo text-sm tracking-[0.35em] uppercase text-blaze-text">
+              {text?.eyebrow ?? t('testimonials_eyebrow')}
+            </span>
             <div className="w-8 h-px bg-blaze" aria-hidden="true" />
           </div>
-          <h2
-            id={headingId}
-            className="font-c-infant font-bold text-4xl sm:text-5xl uppercase tracking-wide text-white"
-          >
+          <h2 id={headingId} className="font-c-infant font-bold text-4xl sm:text-5xl uppercase tracking-wide text-white">
             {text?.heading ?? t('testimonials_heading')}
           </h2>
         </motion.div>
@@ -127,7 +126,7 @@ export function TestimonialsBlock({ testimonials, content, text }: TestimonialsB
               </button>
 
               {/* Dots */}
-              <div className="flex items-center gap-2" role="tablist" aria-label={t('testimonials_indicators_label')}>
+              <div className="flex items-center" role="tablist" aria-label={t('testimonials_indicators_label')}>
                 {published.map((_, i) => (
                   <button
                     key={i}
@@ -139,10 +138,14 @@ export function TestimonialsBlock({ testimonials, content, text }: TestimonialsB
                       setDirection(i > index ? 1 : -1)
                       setIndex(i)
                     }}
-                    className={`transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-1 focus-visible:ring-offset-black ${
-                      i === index ? 'w-6 h-1.5 bg-blaze' : 'w-1.5 h-1.5 bg-white/20 hover:bg-white/40'
-                    }`}
-                  />
+                    // a 24px target around a small dot, big enough to tap
+                    className="group h-6 min-w-6 px-1 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-1.5 transition-all duration-300 ${i === index ? 'w-6 bg-blaze' : 'w-1.5 bg-white/30 group-hover:bg-white/60'}`}
+                    />
+                  </button>
                 ))}
               </div>
 
@@ -158,7 +161,7 @@ export function TestimonialsBlock({ testimonials, content, text }: TestimonialsB
           )}
 
           {/* Count */}
-          <p className="text-center font-heebo text-sm tracking-[0.2em] uppercase text-white/40 mt-6" aria-hidden="true">
+          <p className="text-center font-heebo text-sm tracking-[0.2em] uppercase text-white/60 mt-6" aria-hidden="true">
             {t('testimonials_count', { current: index + 1, total: published.length })}
           </p>
         </div>

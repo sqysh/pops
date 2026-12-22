@@ -1,7 +1,6 @@
 'use client'
 
 import {
-  Calendar,
   ClipboardList,
   Handshake,
   History,
@@ -13,7 +12,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PanelsTopLeft,
-  Quote,
   Repeat,
   Theater,
   UserCog,
@@ -42,8 +40,6 @@ const SECTIONS = [
   { label: 'Studio', href: '/admin/studio', Icon: PanelsTopLeft, studio: true },
   { label: 'Camp Applications', href: '/admin/camp-applications', Icon: ClipboardList },
   { label: 'Gallery', href: '/admin/gallery', Icon: Image },
-  { label: 'Events', href: '/admin/events', Icon: Calendar },
-  { label: 'Testimonials', href: '/admin/testimonials', Icon: Quote },
   { label: 'Changelog', href: '/admin/changelog', Icon: History }
 ]
 

@@ -81,9 +81,14 @@ export function StudioCanvasClient({ slug, live }: { slug: string; live: LiveDat
       // h-full lets a panel beside another stretch to the row's height, as on the page; elsewhere it has no effect
       <div
         {...{ [BLOCK_ATTR]: block.id }}
-        // a block that draws nothing (a list with nothing in it right now) still needs something to click
+        // a block that draws nothing (a list with nothing in it right now) still needs something to click;
+        // an empty block has the fill-it-in hint there instead, so the two never sit on top of each other
         data-nothing={`${def?.name ?? 'This block'} has nothing to show on the page right now.`}
-        className={`h-full ${empty ? 'relative min-h-40' : ''} has-[>div:empty]:flex has-[>div:empty]:min-h-24 has-[>div:empty]:items-center has-[>div:empty]:justify-center has-[>div:empty]:border has-[>div:empty]:border-dashed has-[>div:empty]:border-white/25 has-[>div:empty]:font-mono has-[>div:empty]:text-xs has-[>div:empty]:text-white/60 has-[>div:empty]:before:content-[attr(data-nothing)]`}
+        className={`h-full ${
+          empty
+            ? 'relative min-h-40'
+            : 'has-[>div:empty]:flex has-[>div:empty]:min-h-24 has-[>div:empty]:items-center has-[>div:empty]:justify-center has-[>div:empty]:border has-[>div:empty]:border-dashed has-[>div:empty]:border-white/25 has-[>div:empty]:font-mono has-[>div:empty]:text-xs has-[>div:empty]:text-white/60 has-[>div:empty]:before:content-[attr(data-nothing)]'
+        }`}
         style={block.hidden ? { opacity: 0.35 } : undefined}
       >
         {drawn}

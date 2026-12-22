@@ -9,7 +9,6 @@ import { EventDetails } from './EventDetails'
 import { EventHero } from './EventHero'
 import { Features } from './Features'
 import { Concerts } from './Concerts'
-import { Events } from './Events'
 import { Form } from './Form'
 import { Funds } from './Funds'
 import { Hero } from './Hero'
@@ -44,7 +43,6 @@ export const RENDERERS: Partial<Record<string, ComponentType<BlockProps>>> = {
   eventHero: EventHero,
   features: Features,
   concerts: Concerts,
-  events: Events,
   form: Form,
   funds: Funds,
   hero: Hero,
@@ -87,7 +85,6 @@ export const THEMES_DRAWN: Partial<Record<string, readonly ThemeKey[]>> = {
   concerts: ['pops'],
   contact: ['pops', 'gala'],
   cta: ['pops'],
-  events: ['pops'],
   form: ['pops'],
   hero: ['pops'],
   logos: ['pops'],
@@ -117,7 +114,6 @@ export const THEMES_DRAWN: Partial<Record<string, readonly ThemeKey[]>> = {
 
 /** Layout options a renderer doesn't draw yet. The editor shows them as not available. */
 const NOT_DRAWN: Partial<Record<string, Record<string, readonly string[]>>> = {
-  events: { layout: ['cards'], source: ['typed'] },
   hero: { layout: ['bleed', 'split', 'type'] },
   logos: { layout: ['strip', 'grid'], source: ['typed'] },
   eventDetails: { layout: ['split'] },

@@ -113,6 +113,13 @@ export function parseDocument(input: unknown): ParseResult {
   return { ok: false, issues: parsed.error.issues.map((i) => `${i.path.join('.') || 'document'}: ${i.message}`) }
 }
 
+/**
+ * Block types Studio has retired on purpose. Saved pages may still hold them;
+ * they are left out without a warning, since nothing was lost by mistake.
+ * Events: event pages are made in Studio now, and its list only showed the admin's Events.
+ */
+const RETIRED_TYPES = new Set(['events'])
+
 /** A stored block that couldn't be read: its type (perhaps one Studio no longer has) and id. */
 export interface DroppedBlock {
   type: string
@@ -133,6 +140,7 @@ export function readDocument(input: unknown): { doc: PageDocument | null; droppe
   const kept: unknown[] = []
   const dropped: DroppedBlock[] = []
   for (const block of Array.isArray(raw.blocks) ? raw.blocks : []) {
+    if (RETIRED_TYPES.has(String((block as { type?: unknown })?.type))) continue
     const one = blockSchema.safeParse(block)
     if (one.success) kept.push(one.data)
     else dropped.push({ type: String((block as { type?: unknown })?.type ?? 'unknown'), id: String((block as { id?: unknown })?.id ?? '') })

@@ -36,14 +36,21 @@ export const people = defineBlock({
 export const testimonials = defineBlock({
   type: 'testimonials',
   name: 'Testimonials',
-  blurb: 'Published testimonials, one at a time or all together.',
-  live: 'Testimonials',
+  blurb: 'What people say about the orchestra, typed in, one quote at a time.',
   variants: [{ key: 'layout', label: 'Layout', options: [['carousel', 'One at a time'], ['wall', 'All together']] }],
   fields: [
-    liveNote('Testimonials'),
-    { key: 'count', kind: 'select', label: 'How many', options: [['all', 'All published'], ['3', '3'], ['6', '6']] },
     eyebrow,
-    optionalHeading()
+    optionalHeading(),
+    {
+      key: 'items', kind: 'list', label: 'Testimonials', itemLabel: 'Testimonial', min: 0, max: 20,
+      note: 'They show in this order. Nothing shows on the page until one has a quote.',
+      itemFields: [
+        { key: 'quote', kind: 'textarea', label: 'Quote', max: 600, placeholder: 'What they said' },
+        // named name and role so the list labels each one by the person
+        { key: 'name', kind: 'text', label: 'Name', max: 60, placeholder: 'Who said it' },
+        { key: 'role', kind: 'text', label: 'About them', max: 80, optional: true, placeholder: 'Season subscriber since 2015' }
+      ]
+    }
   ]
 })
 

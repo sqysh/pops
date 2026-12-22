@@ -1,7 +1,7 @@
 import { defineBlock, isLive, isTyped, liveNote, sourceGroup } from '../define.ts'
 import { eyebrow, intro, heading, optionalHeading } from './shared.ts'
 
-/* News and promotion: news, events, calls to action, logos. */
+/* News and promotion: news, calls to action, logos. */
 
 export const news = defineBlock({
   type: 'news',
@@ -19,35 +19,6 @@ export const news = defineBlock({
     { key: 'back', kind: 'link', label: 'Back link above the heading', optional: true, when: (v) => v.layout === 'grid' },
     { key: 'readMore', kind: 'text', label: 'Words on each card', max: 24, optional: true, placeholder: 'Read more' },
     { key: 'empty', kind: 'text', label: 'When there’s no news', max: 80, optional: true, placeholder: 'No news yet. Check back soon.' }
-  ]
-})
-
-export const events = defineBlock({
-  type: 'events',
-  name: 'Events',
-  blurb: 'Upcoming events with dates, venues and links, typed in or from Events.',
-  live: 'Events',
-  variants: [
-    { key: 'layout', label: 'Layout', options: [['list', 'List'], ['cards', 'Cards']] },
-    sourceGroup('Events in admin')
-  ],
-  fields: [
-    liveNote('Events', isLive),
-    eyebrow,
-    heading(),
-    intro,
-    { key: 'all', kind: 'link', label: 'Link to all events', optional: true },
-    {
-      key: 'items', kind: 'list', label: 'Events', itemLabel: 'Event', min: 1, max: 12, sorted: true, when: isTyped,
-      note: 'Events are listed by date automatically.',
-      itemFields: [
-        { key: 'title', kind: 'text', label: 'Name', max: 80, placeholder: 'Event name' },
-        { key: 'date', kind: 'date', label: 'Date' },
-        { key: 'time', kind: 'time', label: 'Start time', optional: true },
-        { key: 'venue', kind: 'text', label: 'Venue', max: 80, optional: true, placeholder: 'Venue' },
-        { key: 'ticket', kind: 'link', label: 'Button', optional: true }
-      ]
-    }
   ]
 })
 

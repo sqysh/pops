@@ -210,11 +210,6 @@ export const pageContent = {
       section: 'Testimonials'
     },
 
-    // Events
-    { id: 'events_eyebrow', type: 'text', label: 'Events small title above the heading', value: 'Calendar', section: 'Events' },
-    { id: 'events_heading', type: 'text', label: 'Events heading', value: 'Upcoming Events', section: 'Events' },
-    { id: 'events_all_link_text', type: 'text', label: 'All events link text', value: 'All Events', section: 'Events' },
-
     // News
     { id: 'news_eyebrow', type: 'text', label: 'News small title above the heading', value: 'Latest', section: 'News' },
     { id: 'news_heading', type: 'text', label: 'News heading', value: 'News', section: 'News' },
@@ -341,13 +336,6 @@ export const pageContent = {
       type: 'text',
       label: 'Testimonial dot label for screen readers ({number} is filled in)',
       value: 'Go to testimonial {number}',
-      section: 'Screen Reader Text'
-    },
-    {
-      id: 'events_all_link_label',
-      type: 'text',
-      label: 'All events link label for screen readers',
-      value: 'View all upcoming events',
       section: 'Screen Reader Text'
     },
     {
