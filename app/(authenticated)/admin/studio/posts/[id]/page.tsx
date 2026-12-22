@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import prisma from '@/prisma/client'
-import { requirePostsPage } from '@/lib/auth/guards'
+import { requireWriterPage } from '@/lib/auth/guards'
 import { canUseStudio } from '@/lib/constants/studio-access'
 import { richFromParagraphs, richTextSchema } from '@/lib/studio/rich-text'
 import { PostEditorClient, type PostDraft } from './PostEditorClient'
@@ -11,7 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10)
 
 /** Studio's editor for one news post, or a new one at /admin/studio/posts/new. */
 export default async function StudioPostPage({ params }: Props) {
-  const gate = await requirePostsPage()
+  const gate = await requireWriterPage()
   const { id } = await params
 
   let post: PostDraft

@@ -68,6 +68,9 @@ const nextConfig: NextConfig = {
       // news is written in Studio's Posts
       { source: '/admin/news', destination: '/admin/studio/posts', permanent: false },
       { source: '/admin/news/:path*', destination: '/admin/studio/posts', permanent: false },
+      // the board, musicians and staff are edited in Studio's People
+      { source: '/admin/team', destination: '/admin/studio/people', permanent: false },
+      { source: '/admin/team/:path*', destination: '/admin/studio/people', permanent: false },
       // the footer used to link here, but there has never been a /support page; giving is on /donate
       { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.

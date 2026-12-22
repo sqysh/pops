@@ -4,15 +4,18 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { getActor } from '../user/getActor'
 import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
-import { revalidateTag } from 'next/cache'
-import { requireSuper, denied } from '@/lib/auth/guards'
+import { requireStudio, denied } from '@/lib/auth/guards'
+import { canTouchTeamMember } from '@/lib/auth/permissions'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
 
-export async function deleteTeamMember(id: string) {
-  const gate = await requireSuper()
+/** Deletes a person for good, from Studio's People editor. Only Studio's users may; admins can hide someone instead. */
+export async function deletePerson(id: string) {
+  const gate = await requireStudio()
   if (gate.ok === false) return denied(gate)
 
   if (!id) return { success: false, error: 'Team member ID is required' }
+  const verdict = canTouchTeamMember(gate.role, id)
+  if (verdict.allowed === false) return { success: false, error: verdict.reason }
 
   const [actor, context] = await Promise.all([getActor(), getRequestContext()])
 
@@ -30,7 +33,6 @@ export async function deleteTeamMember(id: string) {
     }
   ).catch(() => null)
 
-  revalidateTag('super-team-members', '')
   refreshPublicPages()
   return { success: true }
 }

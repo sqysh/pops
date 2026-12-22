@@ -37,7 +37,7 @@ export const PAGES_TOUR: TourStep[] = [
  * (none, for an account without one). Give it a new key each time.
  */
 export const pagesNews = (firstName: string | null) => ({
-  tour: 'news-3.32.0',
+  tour: 'news-3.33.0',
   steps: [
     {
       say: `Hi${firstName ? ` ${firstName}` : ''}! A few things moved and a few things are new. Here’s the short version.`,
@@ -58,7 +58,7 @@ export const pagesNews = (firstName: string | null) => ({
     },
     {
       target: q('nav[aria-label="Studio"]'),
-      say: 'News moved in too: Posts, right up here beside Pages, is where articles are written now, with subheadings, lists, bold and links. The News block has two new layouts, List and Magazine.'
+      say: 'News and the team moved in too: Posts and People, right up here beside Pages. Write articles in Posts; add, edit and reorder the board, musicians and staff in People. The News block has two new layouts, List and Magazine.'
     },
     {
       say: 'Sponsors and the photo gallery live on their pages now too: the Home page’s Sponsor logos block, where each sponsor keeps its level and gift for your records, and the Media page’s Photo grid. That’s everything! It’s all in the Changelog too.',

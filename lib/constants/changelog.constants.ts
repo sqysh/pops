@@ -16,6 +16,29 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.33.0',
+    date: '2026-12-22',
+    summary: 'The board, musicians and staff are edited in Studio’s People.',
+    changes: [
+      {
+        type: 'new',
+        text: 'People, beside Pages and Posts in Studio, shows the musicians, the board and the staff one group at a time, in the order the website shows them. Drag a name, or use its arrows, to move it, and the new order is saved straight away. Add Person adds someone to the group you’re looking at.'
+      },
+      {
+        type: 'new',
+        text: 'The person editor has their first and last name, position, and bio, which can now have paragraphs, subheadings, bulleted lists, bold, italic and links. On the right: whether they show on their group’s page, their group, their photo with its description, a video to play in place of the photo, and Delete. Every profile kept its address, and bios written before look as they did.'
+      },
+      {
+        type: 'new',
+        text: 'Admins edit People too, along with Posts: they are the two parts of Studio open to them, under Posts and People in the admin menu.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s Team page. Old bookmarks open People.'
+      }
+    ]
+  },
+  {
     version: '3.32.0',
     date: '2026-12-22',
     summary: 'News is written in Studio’s Posts, and the News block has List and Magazine layouts.',

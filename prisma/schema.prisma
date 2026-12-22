@@ -145,6 +145,10 @@ model TeamMember {
   videoFilename String?  @db.VarChar(255)
   videoUrl      String?
   bio           String
+  /// the bio as Studio's rich text (paragraphs, subheadings, lists, bold, italic, links); bio keeps its plain text
+  bioContent    Json?
+  /// the photo's description, for people who can't see it
+  imageAlt      String   @default("")
   displayOrder  Int      @default(0)
   isPublished   Boolean  @default(true)
 }

@@ -2,10 +2,11 @@ import Link from 'next/link'
 
 const TABS = [
   { key: 'pages', label: 'Pages', href: '/admin/studio' },
-  { key: 'posts', label: 'Posts', href: '/admin/studio/posts' }
+  { key: 'posts', label: 'Posts', href: '/admin/studio/posts' },
+  { key: 'people', label: 'People', href: '/admin/studio/people' }
 ] as const
 
-/** Studio's two lists, as WordPress has them: the site's pages, and its news posts. */
+/** Studio's lists, as WordPress has them: the site's pages, its news posts, and its people. */
 export function StudioTabs({ active }: { active: (typeof TABS)[number]['key'] }) {
   return (
     <nav aria-label="Studio" className="flex w-fit gap-1">

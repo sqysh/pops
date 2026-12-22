@@ -39,6 +39,12 @@ export const richTextSchema = z
 export const richFromParagraphs = (paragraphs: readonly string[]): RichText =>
   paragraphs.map((p) => p.trim()).filter(Boolean).map((text) => ({ type: 'p' as const, runs: [{ text }] }))
 
+/** One bulleted list, an item per string; how team bios were written before Studio (items between | marks). */
+export const richListFromParts = (parts: readonly string[]): RichText => {
+  const items = parts.map((p) => p.trim()).filter(Boolean)
+  return items.length ? [{ type: 'ul' as const, items: items.map((text) => [{ text }]) }] : []
+}
+
 export const richPlainText = (doc: RichText) =>
   doc
     .map((b) => (b.type === 'ul' ? b.items.map((runs) => runs.map((r) => r.text).join('')).join('\n') : b.runs.map((r) => r.text).join('')))

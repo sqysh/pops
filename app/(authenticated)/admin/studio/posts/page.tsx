@@ -1,11 +1,11 @@
 import prisma from '@/prisma/client'
-import { requirePostsPage } from '@/lib/auth/guards'
+import { requireWriterPage } from '@/lib/auth/guards'
 import { canUseStudio } from '@/lib/constants/studio-access'
 import { PostsClient, type PostRow } from './PostsClient'
 
 /** Studio's Posts screen: the news articles, like WordPress's Posts list. */
 export default async function StudioPostsPage() {
-  const gate = await requirePostsPage()
+  const gate = await requireWriterPage()
 
   const posts =
     (await prisma.news

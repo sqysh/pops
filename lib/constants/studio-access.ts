@@ -17,7 +17,7 @@ export const studioRoles = (now = Date.now()): readonly UserRole[] =>
 
 export const canUseStudio = (role: string | null | undefined) => studioRoles().some((r) => r === role)
 
-/** Who can write news posts in Studio: everyone who can use Studio, and the admins, who see only Posts. */
-export const postsRoles = (now = Date.now()): readonly UserRole[] => [...studioRoles(now), UserRole.ADMIN]
+/** Who can write in Studio's Posts and People: everyone who can use Studio, and the admins, who see only those two. */
+export const writerRoles = (now = Date.now()): readonly UserRole[] => [...studioRoles(now), UserRole.ADMIN]
 
-export const canWritePosts = (role: string | null | undefined) => postsRoles().some((r) => r === role)
+export const canWrite = (role: string | null | undefined) => writerRoles().some((r) => r === role)

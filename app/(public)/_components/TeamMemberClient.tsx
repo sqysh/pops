@@ -7,6 +7,8 @@ import Picture from '@/components/common/Picture'
 import { LinkBody } from '@/components/common/LinkBody'
 import { pageCopy } from '@/lib/page-content/copy'
 import { TEAM_PAGES, type TeamRole } from './TeamMemberPages'
+import { RichText } from '@/components/studio/RichText'
+import { richListFromParts, richTextSchema } from '@/lib/studio/rich-text'
 
 interface Props {
   member: TeamMember
@@ -39,13 +41,22 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
   const prevHref = hasPrev ? `/${role}/${allMembers[currentIndex - 1].id}` : null
   const nextHref = hasNext ? `/${role}/${allMembers[currentIndex + 1].id}` : null
 
-  const bioItems = member.bio?.split('|').filter(Boolean) ?? []
+  // written in Studio's People, or before it: a bulleted list, an item between each | mark
+  const rich = richTextSchema.element.array().safeParse(member.bioContent)
+  const bio = rich.success && rich.data.length ? rich.data : richListFromParts(member.bio?.split('|') ?? [])
   const fullName = `${member.firstName} ${member.lastName}`
 
   const media = member.videoUrl ? (
     <video src={member.videoUrl} autoPlay muted loop playsInline className="object-cover w-full h-full" />
   ) : member.imageUrl ? (
-    <Picture src={member.imageUrl} priority className="object-cover w-full h-full" alt={fullName} width={600} height={800} />
+    <Picture
+      src={member.imageUrl}
+      priority
+      className="object-cover w-full h-full"
+      alt={member.imageAlt || fullName}
+      width={600}
+      height={800}
+    />
   ) : (
     <div className="w-full h-full bg-white/5 flex items-center justify-center">
       <span className="text-5xl font-changa text-white/40">
@@ -112,15 +123,16 @@ export default function TeamMemberClient({ member, allMembers, currentIndex, rol
             </div>
 
             {/* Bio */}
-            {bioItems.length > 0 ? (
-              <ul className="space-y-2.5 list-none">
-                {bioItems.map((part, i) => (
-                  <li key={i} className="flex gap-3 text-white/60 leading-relaxed font-lato text-sm 430:text-base">
-                    <span className="mt-[0.4em] size-1.5 rounded-full bg-blaze shrink-0" />
-                    <span>{part.trim()}</span>
-                  </li>
-                ))}
-              </ul>
+            {bio.length > 0 ? (
+              <div className="space-y-3 text-white/60 leading-relaxed font-lato text-sm 430:text-base">
+                <RichText
+                  doc={bio}
+                  heading="font-changa text-lg text-white pt-2"
+                  headingLevel={2}
+                  // red dots, as the bios have always had
+                  list="space-y-2.5 list-none [&>li]:relative [&>li]:pl-4.5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:top-[0.55em] [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-blaze [&>li]:before:content-['']"
+                />
+              </div>
             ) : (
               <p className="text-white/50 text-sm font-mono">{t(`${prefix}_member_empty_bio`)}</p>
             )}

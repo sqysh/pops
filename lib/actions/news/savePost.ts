@@ -5,7 +5,7 @@ import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
 import { getActor } from '../user/getActor'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
-import { requirePosts, denied } from '@/lib/auth/guards'
+import { requireWriter, denied } from '@/lib/auth/guards'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
 import { richPlainText, richTextSchema } from '@/lib/studio/rich-text'
 import { safeHref } from '@/lib/studio/links'
@@ -29,7 +29,7 @@ export type PostInput = z.input<typeof postSchema>
 
 /** Creates a news post (no id) or saves one, from Studio's post editor. */
 export async function savePost(id: string | null, input: PostInput) {
-  const gate = await requirePosts()
+  const gate = await requireWriter()
   if (gate.ok === false) return denied(gate)
 
   const parsed = postSchema.safeParse(input)
