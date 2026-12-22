@@ -42,7 +42,8 @@ export function VenueDetails({
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-changa text-[10px] uppercase tracking-[0.25em] text-blaze-text mb-1">{label}</p>
-            <p className="font-lato text-sm text-white/70 leading-relaxed">{value}</p>
+            {/* keeps the line breaks typed in Studio */}
+            <p className="font-lato text-sm text-white/70 leading-relaxed whitespace-pre-line">{value}</p>
           </div>
         </div>
       ))}
