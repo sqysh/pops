@@ -20,6 +20,8 @@ interface Props {
   /** Which screen's tour, so each plays once by itself: the Pages list, the editor, Menus. */
   tour: string
   steps: TourStep[]
+  /** What changed since the last release, played once to someone who has already had the tour. */
+  news?: { tour: string; steps: TourStep[] }
 }
 
 const seenKey = (tour: string) => `pops-studio-tour:${tour}`
@@ -47,25 +49,36 @@ const BUTTON = 'h-8 rounded px-3 text-xs font-semibold focus:outline-none focus-
  * he talks about it; after that he waits in the corner, and clicking him plays
  * the tour again.
  */
-export function SqyshTour({ tour, steps }: Props) {
+export function SqyshTour({ tour, steps: tourSteps, news }: Props) {
   const [step, setStep] = useState<number | null>(null)
+  const [playingNews, setPlayingNews] = useState(false)
+  const steps = playingNews && news ? news.steps : tourSteps
   const mascot = useRef<SqyshHandle>(null)
   const running = step !== null
   const current = running ? steps[step] : null
   const { shown, done, finish: finishTyping } = useTypewriter(current?.say ?? '', running)
 
-  const start = useCallback(() => setStep(0), [])
+  const start = useCallback(() => {
+    setPlayingNews(false)
+    setStep(0)
+  }, [])
   const close = useCallback(() => {
-    markSeen(tour)
+    // someone new to the screen has just had the whole tour, so the news is nothing new to them
+    if (news) markSeen(news.tour)
+    if (!playingNews) markSeen(tour)
     setStep(null)
-  }, [tour])
+  }, [tour, news, playingNews])
 
-  // the first visit: give the screen a moment to settle, then start
+  // the first visit: give the screen a moment to settle, then start; later, once, what's new
   useEffect(() => {
-    if (seen(tour)) return
-    const timer = setTimeout(start, 900)
+    const fresh = !seen(tour)
+    if (!fresh && (!news || seen(news.tour))) return
+    const timer = setTimeout(() => {
+      setPlayingNews(!fresh)
+      setStep(0)
+    }, 900)
     return () => clearTimeout(timer)
-  }, [tour, start])
+  }, [tour, news])
 
   useEffect(() => {
     if (current) mascot.current?.play(current.move ?? (step === 0 ? 'scan' : 'present'))
@@ -110,7 +123,7 @@ export function SqyshTour({ tour, steps }: Props) {
               <span aria-hidden="true" className="absolute -bottom-1.5 right-10 h-3 w-3 rotate-45 border-b border-r border-neutral-200 bg-white" />
               <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-2.5">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-blaze">
-                  Sqysh · {step + 1} of {steps.length}
+                  Sqysh{playingNews ? ' · What’s new' : ''} · {step + 1} of {steps.length}
                 </p>
                 <button type="button" onClick={close} aria-label="Close the tour" className="-m-1.5 p-1.5 text-neutral-500 hover:text-neutral-900">
                   <X className="h-4 w-4" aria-hidden="true" />

@@ -4,7 +4,7 @@ import type { BlockContent } from '@/lib/studio/define'
 import type { eventHero } from '@/lib/studio/blocks'
 import { longDate } from '@/lib/studio/format'
 import { Ambient } from '../decor/Ambient'
-import { StageBackground } from '../decor/StageBackground'
+import { isStage, StageBackground } from '../decor/StageBackground'
 import { GOLD_BUTTON, GOLD_OUTLINE_BUTTON, GOLD_TEXT, NEW_TAB } from '../gala'
 import { isExternal, type BlockProps } from '../types'
 
@@ -16,8 +16,8 @@ export function EventHero({ block }: BlockProps) {
   const date = longDate(c.date)
   const background = block.variant.background
   const video = background === 'video' && c.video.src
-  // glow and spotlights are drawn in the event's color, so they need no photo, video or darkening
-  const drawn = background === 'glow' || background === 'spotlights'
+  // the drawn backgrounds are in the event's color, so they need no photo, video or darkening
+  const drawn = isStage(background)
   const cue = block.decor.scrollCue
   const buttons = [
     { link: c.primary, style: GOLD_BUTTON },
@@ -30,7 +30,7 @@ export function EventHero({ block }: BlockProps) {
       aria-labelledby={`${block.id}-heading`}
       className="relative h-screen w-full overflow-hidden flex items-center justify-center -mt-14 430:-mt-16 sm:-mt-20"
     >
-      {drawn ? (
+      {isStage(background) ? (
         <StageBackground kind={background} />
       ) : video ? (
         <video autoPlay loop muted playsInline aria-hidden="true" poster={c.video.poster || undefined} className="fixed inset-0 object-cover object-center h-full w-full">

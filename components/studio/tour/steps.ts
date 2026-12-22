@@ -32,6 +32,31 @@ export const PAGES_TOUR: TourStep[] = [
   }
 ]
 
+/** What Sqysh tells someone who has already had the tour, once, after a release. Give it a new key each time. */
+export const PAGES_NEWS = {
+  tour: 'news-3.29.0',
+  steps: [
+    {
+      say: 'Hi Robyn! A few things moved and a few things are new. Here’s the short version.',
+      move: 'boop'
+    },
+    {
+      say: 'Testimonials live on your pages now. Open any page, add a Testimonials block, and type the quotes right in. They’re no longer in the admin.'
+    },
+    {
+      target: withText('button', '+ Add New Page'),
+      say: 'Events don’t have an admin page anymore either. For a new event, start a page here, blank or as a copy of Bubbles Bash.'
+    },
+    {
+      say: 'And each event page can look like its own party: open one and click the palette at the top to pick its color, then try the Event hero’s new backgrounds, like Ceiling lights, Spotlights and Stage curtain.'
+    },
+    {
+      say: 'One more: the Venues page now shows one venue at a time, with seat maps that match CueBox seat for seat. That’s everything! It’s all in the Changelog too.',
+      move: 'boop'
+    }
+  ] satisfies TourStep[]
+}
+
 export const EDITOR_TOUR: TourStep[] = [
   {
     target: q('main iframe'),

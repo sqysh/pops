@@ -7,7 +7,7 @@ import type { ThemeKey } from '@/lib/studio/registry'
 import { NewPageDrawer } from './_components/NewPageDrawer'
 import { PageRow, PAGE_COL } from './_components/PageRow'
 import { SqyshTour } from '@/components/studio/tour/SqyshTour'
-import { PAGES_TOUR } from '@/components/studio/tour/steps'
+import { PAGES_NEWS, PAGES_TOUR } from '@/components/studio/tour/steps'
 
 export interface StudioPageRow {
   slug: string
@@ -80,7 +80,7 @@ export function StudioPagesClient({ pages, copySources, taken, trashed: trashedN
 
   return (
     <>
-      <SqyshTour tour="pages" steps={PAGES_TOUR} />
+      <SqyshTour tour="pages" steps={PAGES_TOUR} news={PAGES_NEWS} />
       <NewPageDrawer
         open={creating}
         onClose={() => setCreating(false)}

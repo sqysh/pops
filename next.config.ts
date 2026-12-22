@@ -57,6 +57,9 @@ const nextConfig: NextConfig = {
       { source: '/admin/page-content-editor', destination: '/admin/studio', permanent: false },
       { source: '/admin/studio/site-text', destination: '/admin/studio', permanent: false },
       { source: '/admin/studio/menus', destination: '/admin/studio', permanent: false },
+      // events are pages made in Studio, and testimonials are typed into the Testimonials block
+      { source: '/admin/events', destination: '/admin/studio', permanent: false },
+      { source: '/admin/testimonials', destination: '/admin/studio', permanent: false },
       // the footer used to link here, but there has never been a /support page; giving is on /donate
       { source: '/support', destination: '/donate', permanent: true },
       // the subscriptions page is retired for now; ticket options are explained at the top of /concerts.

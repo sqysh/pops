@@ -16,6 +16,45 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.29.0',
+    date: '2026-12-22',
+    summary: 'Event pages can each have their own color and backgrounds, testimonials are typed into pages, and the Venues page shows one venue at a time.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Each event page can have its own color: open it in Studio and click the palette at the top. Pick from Gold, Champagne, Silver, Rose gold, Ruby, Emerald, Sapphire and Amethyst, or choose any color you like (a very dark one is lightened a little so text and buttons stay readable). Every heading, button and decoration on the page follows it. Pages without a choice stay Gold.'
+      },
+      {
+        type: 'new',
+        text: 'The Event hero has four new backgrounds that need no photo or video, all in the event’s color: Color glow, Spotlights, Ceiling lights and Stage curtain. Video and Photo are still there for your own files.'
+      },
+      {
+        type: 'new',
+        text: 'Notes, Sparkles and Particles join Bubbles as moving backgrounds, under Effects on the Event hero, Event details and Ticket prices blocks.'
+      },
+      {
+        type: 'new',
+        text: 'Testimonials is now a block you add to any page and type the quotes into, shown one at a time or all together.'
+      },
+      {
+        type: 'removed',
+        text: 'The admin’s Events and Testimonials pages. Events are made as pages in Studio (Add New Page, blank or as a copy of Bubbles Bash), and testimonials are typed into the Testimonials block. Old bookmarks to either go to Studio.'
+      },
+      {
+        type: 'improved',
+        text: 'The Venues page shows one venue at a time, with a tab for each: its seat map across the page, then its photo and details. Every seat map was rebuilt to look and work the same, and checked seat for seat against CueBox.'
+      },
+      {
+        type: 'improved',
+        text: 'More of the public website works with a keyboard and a screen reader, and text that was hard to read now has stronger contrast.'
+      },
+      {
+        type: 'new',
+        text: 'Sqysh tells you what’s new the next time you open Studio.'
+      }
+    ]
+  },
+  {
     version: '3.28.0',
     date: '2026-12-19',
     summary: 'Studio: every page of the website is now built and edited like WordPress and Elementor, and the header, footer and forms are edited right where they show.',
