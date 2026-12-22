@@ -76,7 +76,7 @@ function TypedLine({
 
 export default function SqyshSplash() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black px-4 py-10">
+    <main id="main-content" className="min-h-screen flex items-center justify-center bg-black px-4 py-10">
       <div className="w-full max-w-xl">
         {/* sqysh, front and center */}
         <motion.div {...fadeUp(T.mascot)} className="flex justify-center">
@@ -96,7 +96,7 @@ export default function SqyshSplash() {
 
         {/* wordmark + tagline */}
         <motion.div {...fadeUp(T.wordmark)} className="mt-6 text-center">
-          <p className="font-mono text-xl font-bold text-text-dark">sqysh</p>
+          <h1 className="font-mono text-xl font-bold text-text-dark">sqysh</h1>
           <p className="mt-1 font-mono text-[10px] tracking-[0.18em] uppercase text-primary-dark">
             we build software that powers you
           </p>
@@ -149,12 +149,15 @@ export default function SqyshSplash() {
             className="flex items-center justify-between border border-border-dark px-4 py-3 font-mono text-sm text-muted-dark transition-colors duration-150 hover:border-secondary-dark hover:text-secondary-dark"
           >
             <span>
-              <span className="mr-2">$</span>sqysh visit sqysh.com
+              <span className="mr-2" aria-hidden="true">
+                $
+              </span>
+              sqysh visit sqysh.com
             </span>
             <span aria-hidden>→</span>
           </a>
         </motion.div>
       </div>
-    </div>
+    </main>
   )
 }

@@ -63,7 +63,8 @@ export function CampApplicationForm({ content }: { content?: unknown }) {
   }
 
   const goNext = async () => {
-    const valid = await trigger(STEP_FIELDS[step as keyof typeof STEP_FIELDS])
+    // a missing answer takes focus, so its message is read out
+    const valid = await trigger(STEP_FIELDS[step as keyof typeof STEP_FIELDS], { shouldFocus: true })
     if (!valid) return
 
     setDirection(1)

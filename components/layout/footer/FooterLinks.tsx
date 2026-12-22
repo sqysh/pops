@@ -82,6 +82,7 @@ export function FooterLinks({ t, columns }: { t: Copy; columns: ShownFooterColum
                         }`}
                       >
                         {link.label}
+                        {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                         <LinkSpinner className="w-3 h-3 text-white/70" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
                       </Link>
                     </li>

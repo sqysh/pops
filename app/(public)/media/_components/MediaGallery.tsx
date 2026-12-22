@@ -1,7 +1,7 @@
 'use client'
 
 import Picture from '@/components/common/Picture'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { pageCopy } from '@/lib/page-content/copy'
@@ -15,13 +15,40 @@ interface Props {
   heading?: string
 }
 
+/** A photo's name from its file name ("Julie Waters, Chris Leiper.jpg"), or nothing for a camera or upload name like "banner-12.jpg". */
+function photoName(filename?: string | null) {
+  const name = filename
+    ?.replace(/\.[a-z0-9]+$/i, '')
+    .replace(/[_-]+/g, ' ')
+    .trim()
+  if (!name || /^(banner|pops|img|dsc|dscn|photo|image|untitled)?[\s\d]*$/i.test(name)) return null
+  return name
+}
+
 /** The media page's photo gallery: a label with the count, a grid of square photos, and the enlarged view they open. */
 export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
   const { t } = pageCopy(content, pageContent)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
-  const openLightbox = (index: number) => setLightboxIndex(index)
-  const closeLightbox = () => setLightboxIndex(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  // the photo that was opened, so focus goes back to it on close
+  const openerRef = useRef<HTMLElement | null>(null)
+
+  const openLightbox = (index: number) => {
+    openerRef.current = document.activeElement as HTMLElement | null
+    setLightboxIndex(index)
+  }
+  const closeLightbox = () => {
+    setLightboxIndex(null)
+    openerRef.current?.focus()
+  }
+  const isOpen = lightboxIndex !== null
+  const alt = (i: number) => photoName(photoGalleryImages[i].imageFilename) ?? t('media_photo_number', { number: i + 1 })
+
+  // into the enlarged view when it opens, so the arrow keys and Escape work straight away
+  useEffect(() => {
+    if (isOpen) dialogRef.current?.focus()
+  }, [isOpen])
   const prev = () => setLightboxIndex((i) => (i! > 0 ? i! - 1 : photoGalleryImages.length - 1))
   const next = () => setLightboxIndex((i) => (i! < photoGalleryImages.length - 1 ? i! + 1 : 0))
 
@@ -29,6 +56,19 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
     if (e.key === 'ArrowLeft') prev()
     if (e.key === 'ArrowRight') next()
     if (e.key === 'Escape') closeLightbox()
+    // Tab stays inside the enlarged view
+    if (e.key === 'Tab' && dialogRef.current) {
+      const buttons = [...dialogRef.current.querySelectorAll<HTMLElement>('button')]
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first?.focus()
+      }
+    }
   }
 
   return (
@@ -52,12 +92,13 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
                 onClick={() => openLightbox(i)}
                 className="w-full flex items-center aspect-square justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset cursor-pointer"
                 aria-label={t('media_photo_open_label', {
-                  name: photo.imageFilename || t('media_photo_number', { number: i + 1 })
+                  name: alt(i)
                 })}
               >
                 <Picture
                   src={photo.imageUrl}
-                  alt={photo.imageFilename || t('media_photo_alt_fallback')}
+                  // the button around it carries the name
+                  alt=""
                   width={600}
                   height={400}
                   priority={i < 4}
@@ -78,13 +119,14 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
             onClick={closeLightbox}
             onKeyDown={handleKeyDown}
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={t('media_lightbox_label')}
             tabIndex={-1}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center focus:outline-none"
           >
             {/* Close */}
             <button
@@ -93,11 +135,14 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
               aria-label={t('media_lightbox_close')}
               className="absolute top-4 right-4 z-10 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm p-1"
             >
-              <X className="w-6 h-6" />
+              <X className="w-6 h-6" aria-hidden="true" />
             </button>
 
             {/* Counter */}
-            <p className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-white/60 text-sm font-mono tracking-[0.2em]">
+            <p
+              aria-live="polite"
+              className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-white/60 text-sm font-mono tracking-[0.2em]"
+            >
               {lightboxIndex + 1} / {photoGalleryImages.length}
             </p>
 
@@ -111,7 +156,7 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
               aria-label={t('media_lightbox_previous')}
               className="absolute left-2 430:left-4 z-10 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm p-2"
             >
-              <ChevronLeft className="w-6 h-6 430:w-8 430:h-8" />
+              <ChevronLeft className="w-6 h-6 430:w-8 430:h-8" aria-hidden="true" />
             </button>
 
             {/* Image */}
@@ -126,16 +171,19 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
             >
               <Picture
                 src={photoGalleryImages[lightboxIndex].imageUrl}
-                alt={photoGalleryImages[lightboxIndex].imageFilename || t('media_photo_alt_fallback')}
+                alt={alt(lightboxIndex)}
                 width={1200}
                 height={800}
                 priority
                 className="max-w-full max-h-[85vh] w-auto h-auto object-contain"
                 sizes="90vw"
               />
-              {photoGalleryImages[lightboxIndex].imageFilename && (
-                <p className="absolute -bottom-7 left-0 right-0 text-center text-sm font-mono text-white/60 truncate px-4">
-                  {photoGalleryImages[lightboxIndex].imageFilename}
+              {photoName(photoGalleryImages[lightboxIndex].imageFilename) && (
+                <p
+                  aria-hidden="true"
+                  className="absolute -bottom-7 left-0 right-0 text-center text-sm font-mono text-white/60 truncate px-4"
+                >
+                  {photoName(photoGalleryImages[lightboxIndex].imageFilename)}
                 </p>
               )}
             </motion.div>
@@ -150,7 +198,7 @@ export function MediaGallery({ photoGalleryImages, content, heading }: Props) {
               aria-label={t('media_lightbox_next')}
               className="absolute right-2 430:right-4 z-10 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm p-2"
             >
-              <ChevronRight className="w-6 h-6 430:w-8 430:h-8" />
+              <ChevronRight className="w-6 h-6 430:w-8 430:h-8" aria-hidden="true" />
             </button>
           </motion.div>
         )}

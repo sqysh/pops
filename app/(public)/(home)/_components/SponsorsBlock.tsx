@@ -151,6 +151,7 @@ export const SponsorsBlock = ({ content, sponsors, text }: { content?: unknown; 
                   className="underline hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
                 >
                   {sponsor.name}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
                 <span>{sponsor.name}</span>

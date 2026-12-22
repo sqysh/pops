@@ -120,6 +120,7 @@ export function TextImage({ block }: BlockProps) {
                   className="group inline-flex items-center gap-3 bg-blaze hover:bg-blazehover text-white px-8 py-4 font-changa text-sm uppercase tracking-widest transition-colors duration-300 w-full 430:w-fit justify-center 430:justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   <span className="whitespace-nowrap">{c.link.label}</span>
+                  {isExternal(c.link.href) && <span className="sr-only"> (opens in a new tab)</span>}
                   <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </a>
               )}

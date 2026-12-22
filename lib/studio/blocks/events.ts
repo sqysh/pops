@@ -74,9 +74,10 @@ export const packages = defineBlock({
 export const venues = defineBlock({
   type: 'venues',
   name: 'Venues',
-  blurb: 'Your venues with photos, parking and access details.',
+  blurb: 'Your venues with photos, parking, access details and seat maps.',
   live: 'Venues',
-  variants: [{ key: 'layout', label: 'Layout', options: [['cards', 'Cards'], ['rows', 'Rows']] }],
+  // the stored keys stay as they were, so pages saved before the tabs keep working
+  variants: [{ key: 'layout', label: 'Layout', options: [['cards', 'Venue tabs'], ['rows', 'One after another']] }],
   fields: [liveNote('Venues'), optionalHeading(), intro]
 })
 

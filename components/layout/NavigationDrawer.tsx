@@ -148,6 +148,7 @@ const NavigationDrawer = ({ menu, navContent = [] }: NavigationDrawerProps) => {
                   >
                     {link.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                     {link.textKey}
+                    {link.isExternal && <span className="sr-only"> (opens in a new tab)</span>}
                     <LinkSpinner className="ml-auto w-4 h-4 text-white/70" />
                   </Link>
                 </li>
@@ -178,6 +179,7 @@ const NavigationDrawer = ({ menu, navContent = [] }: NavigationDrawerProps) => {
                         >
                           {obj.active && <span className="w-1 h-1 rounded-full bg-blaze shrink-0" aria-hidden="true" />}
                           {obj.textKey}
+                          {obj.isExternal && <span className="sr-only"> (opens in a new tab)</span>}
                           <LinkSpinner className="ml-auto w-4 h-4 text-white/70" />
                         </Link>
                       </li>

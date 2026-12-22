@@ -18,6 +18,7 @@ export function PageHeader({ block }: BlockProps) {
   const address = c.address && map && (
     <a href={map} target="_blank" rel="noopener noreferrer" className={MAP_LINK}>
       {c.address}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
   return (

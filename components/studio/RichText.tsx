@@ -7,6 +7,8 @@ interface RichTextProps {
   paragraph?: string
   heading?: string
   list?: string
+  /** The level a subheading sits at, one below the heading it falls under. */
+  headingLevel?: 2 | 3 | 4
 }
 
 const isExternal = (href: string) => /^https?:\/\//i.test(href)
@@ -20,8 +22,13 @@ function Runs({ runs }: { runs: TextRun[] }) {
         if (r.bold) node = <strong>{node}</strong>
         if (r.href)
           node = (
-            <a href={r.href} className="underline underline-offset-2" {...(isExternal(r.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <a
+              href={r.href}
+              className="underline underline-offset-2"
+              {...(isExternal(r.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               {node}
+              {isExternal(r.href) && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           )
         return <Fragment key={i}>{node}</Fragment>
@@ -31,7 +38,14 @@ function Runs({ runs }: { runs: TextRun[] }) {
 }
 
 /** Draws stored rich text. It is data, so nothing in it can become markup on the page. */
-export function RichText({ doc, paragraph, heading = 'font-changa text-xl font-bold text-white', list = 'list-disc pl-6 space-y-1' }: RichTextProps) {
+export function RichText({
+  doc,
+  paragraph,
+  heading = 'font-changa text-xl font-bold text-white',
+  list = 'list-disc pl-6 space-y-1',
+  headingLevel = 3
+}: RichTextProps) {
+  const Heading = `h${headingLevel}` as const
   return (
     <>
       {doc.map((b, i) =>
@@ -41,9 +55,9 @@ export function RichText({ doc, paragraph, heading = 'font-changa text-xl font-b
             <Runs runs={b.runs} />
           </p>
         ) : b.type === 'h3' ? (
-          <h3 key={i} className={heading}>
+          <Heading key={i} className={heading}>
             <Runs runs={b.runs} />
-          </h3>
+          </Heading>
         ) : (
           <ul key={i} className={list}>
             {b.items.map((runs, j) => (

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form'
 import { AnimatePresence, motion } from 'framer-motion'
 import { variants } from '@/lib/constants/camp-application.constants'
@@ -21,6 +22,11 @@ interface Props {
 /** The current step's fields, sliding in from the side as the applicant moves through the form. */
 export function CampStepFields({ step, direction, register, control, errors, copy }: Props) {
   const { t, msg } = copy
+  // after the first step, each new step's heading takes focus, so a screen reader hears that the step changed
+  const moved = useRef(false)
+  useEffect(() => {
+    if (step !== 1) moved.current = true
+  }, [step])
   return (
     <div className="p-5 990:p-8 min-h-90">
       <AnimatePresence mode="wait" custom={direction}>
@@ -34,7 +40,15 @@ export function CampStepFields({ step, direction, register, control, errors, cop
           transition={{ duration: 0.22, ease: 'easeInOut' }}
           className="flex flex-col gap-5"
         >
-          <h2 className="font-changa text-2xl text-white">{t(`camp_step_${step}_heading`)}</h2>
+          <h2
+            ref={(el) => {
+              if (el && moved.current) el.focus()
+            }}
+            tabIndex={-1}
+            className="font-changa text-2xl text-white focus:outline-none"
+          >
+            {t(`camp_step_${step}_heading`)}
+          </h2>
 
           {STEP_ROWS[step].map((row, i) => (
             <div key={i} className={`grid gap-4 ${COLS[row.length]}`}>
@@ -60,6 +74,7 @@ export function CampStepFields({ step, direction, register, control, errors, cop
                     <FormInput
                       {...register(field.name)}
                       type={field.type ?? 'text'}
+                      autoComplete={field.autoComplete}
                       placeholder={field.placeholder ? t(`${field.copyId}_placeholder`) : undefined}
                     />
                   )}

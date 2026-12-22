@@ -91,6 +91,7 @@ export function HeaderNavLink({ link, openTextKey, setOpenTextKey, navContent }:
           className={`${FLANK} mt-3.5 origin-right ${link.active ? 'scale-x-60' : 'scale-x-0'} group-hover:scale-x-60`}
         />
         {link.textKey}
+        {link.isExternal && <span className="sr-only"> (opens in a new tab)</span>}
         <LinkSpinner className="w-3.5 h-3.5 text-white/80" floatClass="absolute -right-5 top-1/2 -translate-y-1/2" />
       </Link>
 

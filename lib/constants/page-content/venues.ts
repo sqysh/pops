@@ -84,49 +84,39 @@ export const pageContent = {
     {
       id: 'venues_seat_info_empty',
       type: 'text',
-      label: 'Message under a map before a seat is chosen',
+      label: 'Hint under each map',
       section: 'Seating Chart',
       value: 'Tap a seat to see details'
     },
-    { id: 'venues_seat_info_level', type: 'text', label: 'Chosen seat: level label', section: 'Seating Chart', value: 'Level' },
-    { id: 'venues_seat_info_seat', type: 'text', label: 'Chosen seat: seat label', section: 'Seating Chart', value: 'Seat' },
-    { id: 'venues_seat_info_price', type: 'text', label: 'Chosen seat: price label', section: 'Seating Chart', value: 'Price' },
     {
-      id: 'venues_seatmap_opera_eyebrow',
+      id: 'venues_seat_list_summary',
       type: 'text',
-      label: 'Opera House maps: small line above the map title',
-      section: 'Seat Maps',
-      value: 'Sarasota Opera House'
+      label: 'Button under a map that opens the seats as a text list',
+      section: 'Seating Chart',
+      value: 'List the seats as text'
     },
     {
-      id: 'venues_seatmap_opera_mezz_heading',
+      id: 'venues_seat_list_row',
       type: 'text',
-      label: 'Opera House mezzanine map title',
-      section: 'Seat Maps',
-      value: 'Seatmap'
+      label: 'Seat list: start of each row ({row} is the row letter)',
+      section: 'Seating Chart',
+      value: 'Row {row}:'
     },
     {
-      id: 'venues_seatmap_opera_main_heading',
+      id: 'venues_seat_list_seats',
       type: 'text',
-      label: 'Opera House main floor map title',
-      section: 'Seat Maps',
-      value: 'Main Floor'
+      label: 'Seat list: seats at one price ({seats} are the seat numbers, {level} the pricing level)',
+      section: 'Seating Chart',
+      value: 'seats {seats}, {level}'
     },
     {
-      id: 'venues_seatmap_parrish_eyebrow',
+      id: 'venues_floor_label',
       type: 'text',
-      label: 'Parrish map: small line above the map title',
-      section: 'Seat Maps',
-      value: 'Parrish High School'
+      label: 'Venue tabs: name for the floor buttons, for screen readers',
+      section: 'Seating Chart',
+      value: 'Floor'
     },
-    { id: 'venues_seatmap_parrish_heading', type: 'text', label: 'Parrish map title', section: 'Seat Maps', value: 'Seatmap' },
-    {
-      id: 'venues_seatmap_parrish_count',
-      type: 'text',
-      label: 'Parrish map seat total ({count} is the number of seats)',
-      section: 'Seat Maps',
-      value: '{count} seats'
-    },
+    { id: 'venues_seatmap_stage', type: 'text', label: 'Map: the stage', section: 'Seat Maps', value: 'Stage' },
     {
       id: 'venues_seatmap_tier_general',
       type: 'text',
@@ -165,7 +155,7 @@ export const pageContent = {
     {
       id: 'venues_seatmap_box',
       type: 'text',
-      label: 'Opera House box name in the seat pop-up ({box} is the box number)',
+      label: 'Box name on the map, in the seat pop-up and the seat list ({box} is the box number)',
       section: 'Seat Maps',
       value: 'Box {box}'
     },
@@ -183,13 +173,6 @@ export const pageContent = {
       section: 'Screen Reader Text',
       value: 'Breadcrumb'
     },
-    { id: 'venues_sr_list', type: 'text', label: 'Venue list label', section: 'Screen Reader Text', value: 'Performance venues' },
-    {
-      id: 'venues_sr_seat',
-      type: 'text',
-      label: 'Parrish map seat label ({row}, {seat} and {tier} are filled in)',
-      section: 'Screen Reader Text',
-      value: 'Row {row}, seat {seat}, {tier}'
-    }
+    { id: 'venues_sr_list', type: 'text', label: 'Venue list label', section: 'Screen Reader Text', value: 'Performance venues' }
   ]
 }

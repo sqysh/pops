@@ -1,16 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import RiverviewPACFirstFloorSVG from '@/app/(public)/venues/_components/RiverviewPACFirstFloorSVG'
-import RiverviewBalconySVG from '@/app/(public)/venues/_components/RiverviewBalconySVG'
-import SCFNeelPACSVG from '@/app/(public)/venues/_components/SCFNeelPACSVG'
-import SCFNeel2ndHalf from '@/app/(public)/venues/_components/SCFNeel2ndHalf'
-import OperaHouseMezzAndBalc from '@/app/(public)/venues/_components/OperaHouseMezzAndBalc'
-import OperaHouseMainFloor from '@/app/(public)/venues/_components/OperaHouseMainFloor'
-import ParrishHsSeatmap from './ParrishHsSeatmap'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/venues'
-import { EMPTY_SEAT, SeatInfo, type SVGSeatProps } from './SeatInfo'
+import { SeatMap } from './seat-map/SeatMap'
+import { VENUE_MAPS, type SeatMapId } from './venue-maps'
 
 function SeatSectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -25,82 +19,70 @@ function SeatSectionHeading({ id, children }: { id: string; children: React.Reac
 }
 
 // ── Venue seat map ────────────────────────────────────────────────────────────
-export function VenueSeatMap({ seatMapId, venueId, content }: { seatMapId: any; venueId: string; content?: unknown }) {
+/**
+ * A venue's seating: every floor's map one after another, or, with `switchFloors`,
+ * one floor at a time with buttons to change floor.
+ */
+export function VenueSeatMap({
+  seatMapId,
+  venueId,
+  content,
+  switchFloors
+}: {
+  seatMapId?: SeatMapId
+  venueId: string
+  content?: unknown
+  switchFloors?: boolean
+}) {
   const { t } = pageCopy(content, pageContent)
-  const [neel, setNeel] = useState<SVGSeatProps>(EMPTY_SEAT)
-  const [neel2, setNeel2] = useState<SVGSeatProps>(EMPTY_SEAT)
-  const [riverview, setRiverview] = useState<SVGSeatProps>(EMPTY_SEAT)
-  const [riverview2, setRiverview2] = useState<SVGSeatProps>(EMPTY_SEAT)
+  const maps = seatMapId ? VENUE_MAPS[seatMapId] : undefined
+  const [floor, setFloor] = useState(0)
+  if (!maps) return null
 
-  // overflow-x-auto lets wide SVGs scroll horizontally on small screens
-  const wrap = (children: React.ReactNode) => (
-    <div className="w-full overflow-x-auto -mx-4 px-4 760:mx-0 760:px-0">{children}</div>
-  )
-
-  switch (seatMapId) {
-    case 'riverview':
-      return (
-        <div className="flex flex-col gap-8 760:gap-10">
-          <section aria-labelledby={`${venueId}-floor`}>
-            <SeatSectionHeading id={`${venueId}-floor`}>{t('venues_riverview_floor')}</SeatSectionHeading>
-            {wrap(<RiverviewPACFirstFloorSVG setRiverview={setRiverview} />)}
-            <div className="mt-3">
-              <SeatInfo data={riverview} content={content} />
-            </div>
-          </section>
-          <section aria-labelledby={`${venueId}-balcony`}>
-            <SeatSectionHeading id={`${venueId}-balcony`}>{t('venues_riverview_balcony')}</SeatSectionHeading>
-            {wrap(<RiverviewBalconySVG setRiverviewBalcony={setRiverview2} />)}
-            <div className="mt-3">
-              <SeatInfo data={riverview2} content={content} />
-            </div>
-          </section>
-        </div>
-      )
-
-    case 'scf-neel':
-      return (
-        <div className="flex flex-col gap-8 760:gap-10">
-          <section aria-labelledby={`${venueId}-first`}>
-            <SeatSectionHeading id={`${venueId}-first`}>{t('venues_neel_first')}</SeatSectionHeading>
-            {wrap(<SCFNeelPACSVG setNeel={setNeel} />)}
-            <div className="mt-3">
-              <SeatInfo data={neel} content={content} />
-            </div>
-          </section>
-          <section aria-labelledby={`${venueId}-second`}>
-            <SeatSectionHeading id={`${venueId}-second`}>{t('venues_neel_second')}</SeatSectionHeading>
-            {wrap(<SCFNeel2ndHalf setNeel2ndHalf={setNeel2} />)}
-            <div className="mt-3">
-              <SeatInfo data={neel2} content={content} />
-            </div>
-          </section>
-        </div>
-      )
-
-    case 'sarasota-opera-house':
-      return (
-        <div className="flex flex-col gap-8 760:gap-10">
-          <section aria-labelledby={`${venueId}-mezz`}>
-            <SeatSectionHeading id={`${venueId}-mezz`}>{t('venues_opera_mezz')}</SeatSectionHeading>
-            {wrap(<OperaHouseMezzAndBalc content={content} />)}
-          </section>
-          <section aria-labelledby={`${venueId}-main`}>
-            <SeatSectionHeading id={`${venueId}-main`}>{t('venues_opera_main')}</SeatSectionHeading>
-            {wrap(<OperaHouseMainFloor content={content} />)}
-          </section>
-        </div>
-      )
-    case 'parrish':
-      return (
-        <div className="flex flex-col gap-8 760:gap-10">
-          <section aria-labelledby={venueId}>
-            <SeatSectionHeading id={venueId}>{t('venues_parrish_main')}</SeatSectionHeading>
-            {wrap(<ParrishHsSeatmap content={content} />)}
-          </section>
-        </div>
-      )
+  if (switchFloors) {
+    const { key, heading, map } = maps[Math.min(floor, maps.length - 1)]
+    const id = `${venueId}-${key}`
+    return (
+      <div className="flex flex-col gap-4">
+        {maps.length > 1 && (
+          <div role="group" aria-label={t('venues_floor_label')} className="flex flex-wrap gap-2">
+            {maps.map((m, i) => (
+              <button
+                key={m.key}
+                type="button"
+                aria-pressed={i === floor}
+                onClick={() => setFloor(i)}
+                className={`font-changa text-xs uppercase tracking-[0.15em] px-4 py-2.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  i === floor
+                    ? 'border-blaze bg-blaze/15 text-white'
+                    : 'border-white/15 text-white/60 hover:text-white hover:border-white/40'
+                }`}
+              >
+                {t(m.heading)}
+              </button>
+            ))}
+          </div>
+        )}
+        {/* the floor's name labels the map (under the venue's name, so one level below it); with several floors the buttons above already show it */}
+        <h3 id={id} className={maps.length > 1 ? 'sr-only' : 'font-changa text-xs uppercase tracking-[0.25em] text-blaze-text'}>
+          {t(heading)}
+        </h3>
+        <SeatMap key={key} map={map} labelledBy={id} content={content} />
+      </div>
+    )
   }
-}
 
-// ── Venue details ─────────────────────────────────────────────────────────────
+  return (
+    <div className="flex flex-col gap-8 760:gap-10">
+      {maps.map(({ key, heading, map }) => {
+        const id = `${venueId}-${key}`
+        return (
+          <div key={key} role="group" aria-labelledby={id}>
+            <SeatSectionHeading id={id}>{t(heading)}</SeatSectionHeading>
+            <SeatMap map={map} labelledBy={id} content={content} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}

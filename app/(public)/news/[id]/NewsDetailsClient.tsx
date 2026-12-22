@@ -106,6 +106,7 @@ export default function NewsDetailsClient({ article, content }: Props) {
                 aria-hidden="true"
               />
               {t('news_detail_external_link_label')}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
 

@@ -43,7 +43,7 @@ export function DocumentBlock({ block }: BlockProps) {
 
           {/* block flow, not flex, so a section's top margin and the paragraph spacing above it collapse into one gap */}
           <div className="py-20 pb-32 max-w-3xl space-y-4 [&_a]:text-sunburst [&_a]:transition-colors [&_a:hover]:text-white [&_strong]:text-white">
-            <RichText doc={c.body} paragraph={TEXT} heading={SECTION} list={LIST} />
+            <RichText doc={c.body} paragraph={TEXT} heading={SECTION} list={LIST} headingLevel={2} />
             {c.updated && <p className="font-lato text-white/50 text-sm border-t border-white/10 pt-6 mt-10">{c.updated}</p>}
           </div>
         </div>
@@ -74,6 +74,7 @@ function PlainDocument({ block }: { block: BlockProps['block'] }) {
               paragraph="font-lato mb-6 last:mb-0 data-[label]:not-last:mb-1"
               heading="text-xl font-changa mt-10 mb-3"
               list="list-disc list-inside font-lato space-y-2 mb-6"
+              headingLevel={2}
             />
           </div>
         </article>

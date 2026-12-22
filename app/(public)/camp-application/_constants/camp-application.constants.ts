@@ -10,6 +10,8 @@ export interface FieldConfig {
   type?: 'text' | 'email' | 'tel'
   required?: boolean
   select?: boolean
+  /** What the browser can fill in for the student, who is the one applying */
+  autoComplete?: string
 }
 
 export const LAST_STEP = 4
@@ -18,23 +20,49 @@ export const LAST_STEP = 4
 export const STEP_ROWS: Record<number, FieldConfig[][]> = {
   1: [
     [
-      { name: 'firstName', copyId: 'camp_field_first_name', placeholder: true, required: true },
-      { name: 'lastName', copyId: 'camp_field_last_name', placeholder: true, required: true }
+      { name: 'firstName', copyId: 'camp_field_first_name', placeholder: true, required: true, autoComplete: 'given-name' },
+      { name: 'lastName', copyId: 'camp_field_last_name', placeholder: true, required: true, autoComplete: 'family-name' }
     ],
     [
       { name: 'grade', copyId: 'camp_field_grade', placeholder: true, required: true },
       { name: 'school', copyId: 'camp_field_school', placeholder: true, required: true }
     ],
-    [{ name: 'studentEmailAddress', copyId: 'camp_field_student_email', placeholder: true, type: 'email', required: true }],
-    [{ name: 'studentPhoneNumber', copyId: 'camp_field_student_phone', placeholder: true, type: 'tel', required: true }]
+    [
+      {
+        name: 'studentEmailAddress',
+        copyId: 'camp_field_student_email',
+        placeholder: true,
+        type: 'email',
+        required: true,
+        autoComplete: 'email'
+      }
+    ],
+    [
+      {
+        name: 'studentPhoneNumber',
+        copyId: 'camp_field_student_phone',
+        placeholder: true,
+        type: 'tel',
+        required: true,
+        autoComplete: 'tel'
+      }
+    ]
   ],
   2: [
-    [{ name: 'addressLine1', copyId: 'camp_field_address_line_1', placeholder: true, required: true }],
-    [{ name: 'addressLine2', copyId: 'camp_field_address_line_2', placeholder: true }],
     [
-      { name: 'city', copyId: 'camp_field_city', placeholder: true, required: true },
-      { name: 'state', copyId: 'camp_field_state', placeholder: true, required: true },
-      { name: 'zipPostalCode', copyId: 'camp_field_zip', placeholder: true, required: true }
+      {
+        name: 'addressLine1',
+        copyId: 'camp_field_address_line_1',
+        placeholder: true,
+        required: true,
+        autoComplete: 'address-line1'
+      }
+    ],
+    [{ name: 'addressLine2', copyId: 'camp_field_address_line_2', placeholder: true, autoComplete: 'address-line2' }],
+    [
+      { name: 'city', copyId: 'camp_field_city', placeholder: true, required: true, autoComplete: 'address-level2' },
+      { name: 'state', copyId: 'camp_field_state', placeholder: true, required: true, autoComplete: 'address-level1' },
+      { name: 'zipPostalCode', copyId: 'camp_field_zip', placeholder: true, required: true, autoComplete: 'postal-code' }
     ]
   ],
   3: [

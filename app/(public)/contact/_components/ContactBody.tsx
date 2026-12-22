@@ -66,6 +66,7 @@ export function ContactBody({ content }: { content?: unknown }) {
                         className="font-lato text-sm text-white/60 hover:text-blaze-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze rounded-sm"
                       >
                         {address}
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     )
                   },

@@ -5,7 +5,16 @@ import { IVenue } from '@/types/entities/venue'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/venues'
 
-export function VenueDetails({ venue, content }: { venue: IVenue; content?: unknown }) {
+/** The venue's accessibility, setting, parking and address; `stacked` keeps them in one column, for beside a seat map. */
+export function VenueDetails({
+  venue,
+  content,
+  stacked
+}: {
+  venue: Pick<IVenue, 'accessibility' | 'immersiveEnvironment' | 'parking' | 'address'>
+  content?: unknown
+  stacked?: boolean
+}) {
   const { t } = pageCopy(content, pageContent)
   const fields = [
     {
@@ -25,7 +34,7 @@ export function VenueDetails({ venue, content }: { venue: IVenue; content?: unkn
   ].filter((f) => f.value)
 
   return (
-    <div className="grid grid-cols-1 760:grid-cols-2 gap-px bg-white/10">
+    <div className={`grid grid-cols-1 ${stacked ? '' : '760:grid-cols-2'} gap-px bg-white/10`}>
       {fields.map(({ key, icon, label, value }) => (
         <div key={key} className="bg-black p-4 760:p-5 flex gap-3 760:gap-4">
           <div className="w-7 h-7 760:w-8 760:h-8 rounded-full border border-white/10 flex items-center justify-center text-blaze-text shrink-0 mt-0.5">

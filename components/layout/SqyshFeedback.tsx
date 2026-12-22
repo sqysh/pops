@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -70,12 +70,22 @@ export function SqyshFeedback() {
   const speech = view === 'form' ? FORMS[kind].prompt : SPEECH[view]
   const { shown, done } = useTypewriter(speech, open)
   const keyboard = useKeyboardInset(open)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const mascotRef = useRef<HTMLDivElement>(null)
 
   const close = () => {
     setOpen(false)
+    // back to Sqysh, where a keyboard user opened him from
+    mascotRef.current?.querySelector('button')?.focus()
     // back to the start next time, but keep a half-written message in case it was closed by mistake
     if (view !== 'form') setView('menu')
   }
+
+  // focus follows the panel: into it when it opens, and back to its top on each new screen, as the
+  // button that was pressed is gone; a screen reader then reads Sqysh's new line (the dialog's description)
+  useEffect(() => {
+    if (open) dialogRef.current?.focus()
+  }, [open, view])
 
   useEffect(() => {
     if (!open) return
@@ -133,14 +143,17 @@ export function SqyshFeedback() {
         <AnimatePresence>
           {open && (
             <motion.div
+              ref={dialogRef}
               role="dialog"
               aria-label="Sqysh"
+              aria-describedby="sqysh-speech"
+              tabIndex={-1}
               initial={{ opacity: 0, y: 12, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
               style={{ transformOrigin: 'bottom left', ...(keyboard.inset ? { maxHeight: keyboard.height - 16 } : {}) }}
-              className="pointer-events-auto relative flex max-h-[calc(100dvh-8rem)] w-80 max-w-[calc(100vw-1.5rem)] flex-col border border-white/15 bg-black shadow-2xl"
+              className="pointer-events-auto relative flex max-h-[calc(100dvh-8rem)] w-80 focus:outline-none max-w-[calc(100vw-1.5rem)] flex-col border border-white/15 bg-black shadow-2xl"
             >
               {/* the speech bubble's tail, pointing down at Sqysh */}
               <span aria-hidden="true" className="absolute -bottom-1.5 left-8 h-3 w-3 rotate-45 border-b border-r border-white/15 bg-black" />
@@ -161,7 +174,9 @@ export function SqyshFeedback() {
 
               <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain p-4">
                 {/* the whole line is read out at once; the typing is only for the eye */}
-                <p className="sr-only">{speech}</p>
+                <p id="sqysh-speech" className="sr-only">
+                  {speech}
+                </p>
                 <p aria-hidden="true" className="min-h-10 font-lato text-sm leading-relaxed text-white">
                   {shown}
                   {!done && <span className="ml-0.5 -mb-0.5 inline-block h-4 w-px animate-pulse bg-blaze" />}
@@ -189,7 +204,7 @@ export function SqyshFeedback() {
                       {ABOUT_LINKS.map((l) => (
                         <motion.li key={l.href} variants={item}>
                           <Link href={l.href} onClick={close} className={`text-blaze-text hover:underline ${focusRing}`}>
-                            {l.label} →
+                            {l.label} <span aria-hidden="true">→</span>
                           </Link>
                         </motion.li>
                       ))}
@@ -253,7 +268,8 @@ export function SqyshFeedback() {
                         rel="noopener"
                         className={`block font-lato text-xs text-blaze-text hover:underline ${focusRing}`}
                       >
-                        See my work at sqysh.com →
+                        See my work at sqysh.com <span aria-hidden="true">→</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </motion.a>
                     )}
                     {error && (
@@ -291,7 +307,7 @@ export function SqyshFeedback() {
         </AnimatePresence>
 
         {/* no room for him above the keyboard; he's back when it closes */}
-        <div className={keyboard.inset ? 'hidden' : 'pointer-events-auto'}>
+        <div ref={mascotRef} className={keyboard.inset ? 'hidden' : 'pointer-events-auto'}>
           <SqyshMascot
             size={open ? 72 : 52}
             onBoop={() => (open ? close() : setOpen(true))}

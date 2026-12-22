@@ -7,15 +7,7 @@ import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/venues'
 import { VenueDetails } from './VenueDetails'
 import { VenueSeatMap } from './VenueSeatMap'
-
-export type SeatMapId = 'riverview' | 'scf-neel' | 'sarasota-opera-house' | 'parrish'
-
-export const VENUE_SEATMAP: Record<string, SeatMapId> = {
-  'Riverview Performing Arts Center': 'riverview',
-  'Neel Performing Arts Center': 'scf-neel',
-  'Sarasota Opera House': 'sarasota-opera-house',
-  'Parrish Community Performing Arts Center': 'parrish'
-}
+import { VENUE_SEATMAP, type SeatMapId } from './venue-maps'
 
 // ── Venue card ────────────────────────────────────────────────────────────────
 export function VenueCard({ venue, index, content }: { venue: any; index: number; content?: unknown }) {

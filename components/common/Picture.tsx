@@ -3,6 +3,7 @@ import { FC, memo, MouseEventHandler } from 'react'
 
 interface PictureProps {
   src: string
+  /** Left out, the image is called "The Pops"; an empty string marks it as decoration, which screen readers skip. */
   alt?: string
   className: string
   priority?: boolean
@@ -35,7 +36,7 @@ const Picture: FC<PictureProps> = ({
       <Image
         onClick={onClick}
         src={src}
-        alt={alt || 'The Pops'}
+        alt={alt ?? 'The Pops'}
         fill
         className={className}
         priority={priority}
@@ -54,7 +55,7 @@ const Picture: FC<PictureProps> = ({
     <Image
       onClick={onClick}
       src={src}
-      alt={alt || 'The Pops'}
+      alt={alt ?? 'The Pops'}
       width={width || 500}
       height={hasFixedHeight ? height || 500 : 500}
       className={className}

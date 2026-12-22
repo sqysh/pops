@@ -119,10 +119,11 @@ export function Funds({ block }: BlockProps) {
                   <a
                     href={href}
                     {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className={`inline-flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-mono uppercase tracking-widest transition-colors duration-200 focus-visible:outline-none ${color.button}`}
+                    className={`inline-flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-mono uppercase tracking-widest transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black ${color.button}`}
                   >
                     {card.button.label}
-                    <ExternalLink className="w-3 h-3 opacity-70" />
+                    <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
+                    {isExternal(href) && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                   {!email && c.secureNote && <p className="text-[12px] font-mono text-muted-dark uppercase tracking-widest text-center">{c.secureNote}</p>}
                 </div>
