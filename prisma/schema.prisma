@@ -9,13 +9,6 @@ datasource db {
 
 // ENUMS --------------------------
 
-enum EventStatus {
-  DRAFT
-  PUBLISHED
-  CANCELLED
-  PAST
-}
-
 enum CustomRequestStatus {
   PENDING
   IN_PROGRESS
@@ -124,17 +117,6 @@ model Venue {
   updatedAt            DateTime @updatedAt
 }
 
-model Event {
-  id          String      @id @default(cuid())
-  title       String
-  date        DateTime
-  location    String      @default("")
-  description String      @default("")
-  status      EventStatus @default(DRAFT)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-}
-
 model News {
   id            String   @id @default(cuid())
   title         String
@@ -146,17 +128,6 @@ model News {
   isPublished   Boolean  @default(false)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
-}
-
-model Testimonial {
-  id           String   @id @default(cuid())
-  quote        String
-  author       String
-  title        String   @default("")
-  isPublished  Boolean  @default(false)
-  displayOrder Int      @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
 }
 
 model CustomRequest {

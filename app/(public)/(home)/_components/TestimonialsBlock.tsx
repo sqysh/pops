@@ -4,12 +4,11 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { REVEAL_VIEWPORT, enter } from '@/lib/constants/motion'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
-import type { Testimonial } from '@prisma/client'
 import { pageCopy } from '@/lib/page-content/copy'
 import { pageContent } from '@/lib/constants/page-content/home'
 
 interface TestimonialsBlockProps {
-  testimonials: (Pick<Testimonial, 'id' | 'quote' | 'author' | 'title'> & { isPublished?: boolean })[]
+  testimonials: { id: string; quote: string; author: string; title: string }[]
   content?: unknown
   text?: { id: string; eyebrow: string; heading: string }
 }
@@ -21,8 +20,8 @@ export function TestimonialsBlock({ testimonials, content, text }: TestimonialsB
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
 
-  // Studio hands over published testimonials only
-  const published = testimonials.filter((t) => t.isPublished !== false)
+  // the Testimonials block hands over only the ones with a quote
+  const published = testimonials
 
   if (!published.length) return null
 
