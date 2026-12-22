@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { orderPeople } from '@/lib/actions/team/orderPeople'
 import { TableFilterPills, TableSearch } from '@/app/(authenticated)/admin/_components/table'
 import { StudioTabs } from '../_components/StudioTabs'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { PEOPLE_TOUR } from '@/components/studio/tour/steps'
 import { PersonListRow } from './_components/PersonListRow'
 import { GROUPS, type Group } from './groups'
 
@@ -62,6 +64,7 @@ export function PeopleClient({ people, studio }: { people: PersonRow[]; studio: 
 
   return (
     <div className="flex h-full flex-col gap-3">
+      <SqyshTour tour="people" steps={PEOPLE_TOUR} />
       {studio && <StudioTabs active="people" />}
       <div className="flex min-h-0 flex-1 flex-col border border-neutral-300 bg-white text-sm">
         <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-neutral-300 px-4 py-3">

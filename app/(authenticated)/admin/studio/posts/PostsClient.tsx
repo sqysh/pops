@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { useTableFilter } from '@/lib/hooks/useTableFilter'
 import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '@/app/(authenticated)/admin/_components/table'
 import { StudioTabs } from '../_components/StudioTabs'
+import { SqyshTour } from '@/components/studio/tour/SqyshTour'
+import { POSTS_TOUR } from '@/components/studio/tour/steps'
 import { PostListRow, POST_COL } from './_components/PostListRow'
 
 export interface PostRow {
@@ -47,6 +49,7 @@ export function PostsClient({ posts, studio }: { posts: PostRow[]; studio: boole
 
   return (
     <div className="flex h-full flex-col gap-3">
+      <SqyshTour tour="posts" steps={POSTS_TOUR} />
       {studio && <StudioTabs active="posts" />}
       <div className="min-h-0 flex-1">
         <TableShell

@@ -15,6 +15,10 @@ export const PAGES_TOUR: TourStep[] = [
     say: 'Every page of the website is listed here. Click a page’s name to open it in the editor.'
   },
   {
+    target: q('nav[aria-label="Studio"]'),
+    say: 'Pages is one of three lists. Posts is where news articles are written, and People is the board, the musicians and the staff. I’ll show you around each one the first time you open it.'
+  },
+  {
     target: q('div.group.grid'),
     say: 'Rest your mouse on a page for its shortcuts: Edit, Preview (how it will look, with your latest changes), and View (the live page).'
   },
@@ -67,6 +71,46 @@ export const pagesNews = (firstName: string | null) => ({
   ] satisfies TourStep[]
 })
 
+export const POSTS_TOUR: TourStep[] = [
+  {
+    say: 'This is Posts, where the website’s news is written. Let me show you around. It only takes a moment.'
+  },
+  {
+    target: q('[role="group"][aria-label="Filter"]'),
+    say: 'Every article is listed here, newest first. A post is Published, which visitors see, or a Draft that only you can see. Narrow the list here, or search by title.'
+  },
+  {
+    target: withText('button', '+ Add New Post'),
+    say: 'Start a new article here. Write it with subheadings, lists, bold and links, add a photo and a date, then Save draft or Publish.'
+  },
+  {
+    say: 'Click any title to edit it; changes go live when you press Update. That’s Posts! Click me in the corner any time to see this again.',
+    move: 'boop'
+  }
+]
+
+export const PEOPLE_TOUR: TourStep[] = [
+  {
+    say: 'This is People: everyone on the Musicians, Board Members and Staff pages. Let me show you around.'
+  },
+  {
+    target: q('[role="group"][aria-label="Filter"]'),
+    say: 'Pick a group here. They’re listed in the order the website shows them.'
+  },
+  {
+    target: q('ol'),
+    say: 'To change the order, drag someone by their dots, or use their arrows. The new order is saved straight away.'
+  },
+  {
+    target: withText('button', '+ Add Person'),
+    say: 'Add someone to the group you’re looking at. Click any name to change their photo, position or bio, or untick Show to take them off the website for a while.'
+  },
+  {
+    say: 'That’s People! Click me in the corner any time to see this again.',
+    move: 'boop'
+  }
+]
+
 export const EDITOR_TOUR: TourStep[] = [
   {
     target: q('main iframe'),
@@ -74,11 +118,15 @@ export const EDITOR_TOUR: TourStep[] = [
   },
   {
     target: q('div.flex.min-h-0.flex-1 > aside'),
-    say: 'This panel follows what you’re doing. With nothing selected, it’s the list of blocks: drag one onto the page, or click it to add it. Select a block and its settings appear here: Content for its words and pictures, Layout for how it looks.'
+    say: 'This panel follows what you’re doing. With nothing selected, it’s the list of blocks: drag one onto the page, or click it to add it. Select a block and its settings appear here: Content for its words and pictures, Layout for how it’s arranged, and Effects for touches like a moving background.'
   },
   {
     target: q('button[aria-label="Add a block"]'),
     say: 'Click + any time to get back to the list of blocks.'
+  },
+  {
+    target: q('button[aria-label="Event color"]'),
+    say: 'On an event page, this palette picks the page’s color: every heading, button and border takes it.'
   },
   {
     target: q('button[aria-label="Navigator"]'),
