@@ -16,6 +16,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.36.1',
+    date: '2026-12-22',
+    summary: 'Sqysh’s what’s new mentions the camp application’s questions, and an old settings table goes.',
+    changes: [
+      {
+        type: 'improved',
+        text: 'Sqysh’s what’s new in Studio now includes the camp application’s questions, which you write on the Camp Application page.'
+      },
+      {
+        type: 'removed',
+        text: 'The old on and off switches from before Studio (for the Concerts page, Subscriptions, camp applications and Bubbles Bash), which nothing used once Publish and Take offline replaced them.'
+      }
+    ]
+  },
+  {
     version: '3.36.0',
     date: '2026-12-22',
     summary: 'Recurring giving, in practice mode: a Giving circles block and a Monthly giving panel on the dashboard.',

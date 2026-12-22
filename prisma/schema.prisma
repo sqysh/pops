@@ -309,14 +309,3 @@ model Log {
   metadata  Json?
 }
 
-model SiteSetting {
-  id          String   @id @default(cuid())
-  key         String   @unique
-  name        String
-  description String?
-  value       Boolean  @default(false)
-  type        String   @default("boolean")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
-
