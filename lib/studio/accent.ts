@@ -75,3 +75,54 @@ export function accentColors(hex: string, background: string): AccentColors {
     adjusted: accent !== hex.toLowerCase()
   }
 }
+
+/* ── Event pages ─────────────────────────────────────── */
+
+/** An event page's colors: the main one, a lighter and a deeper shade for gradients, and the ink for text on top of it. */
+export interface EventPalette {
+  main: string
+  light: string
+  deep: string
+  ink: string
+  /** True when a custom color had to be moved to stay readable. */
+  adjusted: boolean
+}
+
+/**
+ * The colors an event page can wear, each tuned by hand: the main color reads
+ * at 4.5:1 on the event background, so it works for small labels as well as
+ * buttons. Gold is Bubbles Bash's and every event page's color until one is chosen.
+ */
+export const EVENT_COLORS = [
+  { key: 'gold', label: 'Gold', main: '#d4af37', light: '#f4d03f', deep: '#c9a961' },
+  { key: 'champagne', label: 'Champagne', main: '#e6d3a3', light: '#f6ead0', deep: '#c8b27c' },
+  { key: 'silver', label: 'Silver', main: '#c3c8d1', light: '#eceef2', deep: '#9ea5b1' },
+  { key: 'rose', label: 'Rose gold', main: '#e5a796', light: '#f5d2c7', deep: '#c4806e' },
+  { key: 'ruby', label: 'Ruby', main: '#f0506e', light: '#ff8fa3', deep: '#c93353' },
+  { key: 'emerald', label: 'Emerald', main: '#34c98a', light: '#86e8bd', deep: '#21a06b' },
+  { key: 'sapphire', label: 'Sapphire', main: '#5b8cff', light: '#9ebbff', deep: '#3d68d6' },
+  { key: 'amethyst', label: 'Amethyst', main: '#b085f5', light: '#d6c0ff', deep: '#8a5fd0' }
+] as const
+
+/** The event background colors are checked against (the gala theme's). */
+export const EVENT_BACKGROUND = '#040608'
+
+/** Buttons are filled with the main and light shades and lettered in this near-black. */
+const INK = '#111111'
+
+/**
+ * The palette for a page's stored color: a preset's own shades, or for any
+ * other color, shades worked out from it after it is lightened until it reads
+ * at 4.5:1 on the background and under button lettering. No color means Gold.
+ */
+export function eventPalette(color: string | null): EventPalette {
+  const hex = (color ?? EVENT_COLORS[0].main).toLowerCase()
+  const preset = EVENT_COLORS.find((c) => c.main === hex)
+  if (preset) return { main: preset.main, light: preset.light, deep: preset.deep, ink: INK, adjusted: false }
+  let main = reach(hex, EVENT_BACKGROUND, 4.5)
+  for (let i = 0; i < 50 && contrast(INK, main) < 4.5; i++) main = lighten(main, 0.02)
+  // the deep shade only colors large headings and glows, which need 3:1
+  let deep = lighten(main, -0.12)
+  for (let i = 0; i < 50 && contrast(deep, EVENT_BACKGROUND) < 3; i++) deep = lighten(deep, 0.02)
+  return { main, light: lighten(main, 0.15), deep, ink: INK, adjusted: main !== hex }
+}

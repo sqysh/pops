@@ -6,7 +6,7 @@ import type { BlockContent } from '@/lib/studio/define'
 import type { eventDetails } from '@/lib/studio/blocks'
 import { longDate, timeRange } from '@/lib/studio/format'
 import { mapsHref } from '@/lib/studio/links'
-import { GalaBubbles } from '../decor/GalaBubbles'
+import { Ambient } from '../decor/Ambient'
 import { GOLD_RULE, GOLD_TEXT } from '../gala'
 import { RichText } from '../RichText'
 import type { BlockProps } from '../types'
@@ -19,7 +19,7 @@ const DIAMOND = 'M12 3L21 12L12 21L3 12Z'
 /** The gold rule and ornament above or below the invitation (the block's Flourish touch). */
 function Flourish({ kind, rule }: { kind: string; rule: 'before' | 'after' }) {
   const glyph = (
-    <svg className="w-12 h-12 mx-auto drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]" fill="#d4af37" viewBox="0 0 24 24">
+    <svg className="w-12 h-12 mx-auto drop-shadow-[0_0_8px_color-mix(in_srgb,var(--color-gold)_60%,transparent)]" fill="var(--color-gold)" viewBox="0 0 24 24">
       <path d={kind === 'star' ? STAR : DIAMOND} />
     </svg>
   )
@@ -43,7 +43,7 @@ export function EventDetails({ block }: BlockProps) {
 
   return (
     <section aria-labelledby={headingId} className="relative py-24 overflow-hidden">
-      {block.decor.ambient === 'bubbles' && <GalaBubbles />}
+      <Ambient kind={block.decor.ambient} />
 
       <div className="relative max-w-4xl mx-auto px-6 text-center">
         {flourish && flourish.place !== 'bottom' && <Flourish kind={flourish.kind} rule="before" />}
@@ -71,7 +71,7 @@ export function EventDetails({ block }: BlockProps) {
           <address className="not-italic space-y-2">
             {date && <p className="text-3xl md:text-4xl font-bold text-white mb-2 [text-shadow:0_2px_10px_rgba(255,255,255,0.1)]">{date}</p>}
             {time && (
-              <p className="text-2xl md:text-3xl font-semibold mb-4 bg-[linear-gradient(135deg,#d4af37,#f4d03f,#d4af37)] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(212,175,55,0.4)]">
+              <p className="text-2xl md:text-3xl font-semibold mb-4 bg-[linear-gradient(135deg,var(--color-gold),var(--color-gold-light),var(--color-gold))] bg-clip-text text-transparent drop-shadow-[0_0_10px_color-mix(in_srgb,var(--color-gold)_40%,transparent)]">
                 {time}
               </p>
             )}
@@ -83,7 +83,7 @@ export function EventDetails({ block }: BlockProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${c.address} — open in Google Maps (opens in new tab)`}
-                  className="hover:text-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black underline underline-offset-2"
+                  className="hover:text-gold-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-black underline underline-offset-2"
                 >
                   {c.address}
                 </a>

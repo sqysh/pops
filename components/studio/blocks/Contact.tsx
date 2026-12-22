@@ -12,7 +12,7 @@ import { ContactUsBlock, type ContactMethod } from '@/app/(public)/(home)/_compo
 type Content = BlockContent<typeof contact>
 
 const GOLD_LINK =
-  'text-gold hover:text-yellow-300 underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
+  'text-gold hover:text-gold-light underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
 /** Contact details. Each one becomes a link only when it is usable, and hides when it is blank. */
 export function Contact({ block, doc }: BlockProps) {

@@ -4,7 +4,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
 import type { ReactNode } from 'react'
-import { ExternalLink, History, ListTree, Loader2, Monitor, Plus, Redo2, Smartphone, Tablet, Undo2, X } from 'lucide-react'
+import { ExternalLink, History, ListTree, Loader2, Monitor, Palette, Plus, Redo2, Smartphone, Tablet, Undo2, X } from 'lucide-react'
 import type { SaveState } from './useAutosave'
 
 export type Device = 'desktop' | 'tablet' | 'phone'
@@ -29,6 +29,9 @@ interface Props {
   onNavigator: () => void
   historyOpen: boolean
   onHistory: () => void
+  /** The event color button, on event pages only. */
+  colorOpen: boolean
+  onColor?: () => void
   canUndo: boolean
   canRedo: boolean
   onUndo: () => void
@@ -57,6 +60,11 @@ export function TopBar(props: Props) {
       <TopButton label="History" active={props.historyOpen} onClick={props.onHistory}>
         <History className="h-5 w-5" aria-hidden="true" />
       </TopButton>
+      {props.onColor && (
+        <TopButton label="Event color" active={props.colorOpen} onClick={props.onColor}>
+          <Palette className="h-5 w-5" aria-hidden="true" />
+        </TopButton>
+      )}
       <TopButton label="Undo (⌘Z)" disabled={!props.canUndo} onClick={props.onUndo}>
         <Undo2 className="h-5 w-5" aria-hidden="true" />
       </TopButton>

@@ -86,7 +86,7 @@ export const eventHero = defineBlock({
   name: 'Event hero',
   blurb: 'Full-screen opener for an event, with a looping video or photo behind it.',
   variants: [
-    { key: 'background', label: 'Background', options: [['video', 'Video'], ['photo', 'Photo']] },
+    { key: 'background', label: 'Background', options: [['video', 'Video'], ['photo', 'Photo'], ['glow', 'Color glow'], ['spotlights', 'Spotlights']] },
     { key: 'align', label: 'Text position', options: [['center', 'Centered'], ['left', 'Left']] }
   ],
   fields: [

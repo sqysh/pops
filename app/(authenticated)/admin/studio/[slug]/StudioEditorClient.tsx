@@ -6,6 +6,7 @@ import type { TakeDown } from '@/lib/studio/publishing'
 import { BLOCKS } from '@/lib/studio/registry'
 import { BlockLibrary } from './_components/panel/BlockLibrary'
 import { BlockSettings } from './_components/panel/BlockSettings'
+import { EventColor } from './_components/panel/EventColor'
 import { HistoryPanel } from './_components/panel/HistoryPanel'
 import { useVersionPreview } from './_components/panel/useVersionPreview'
 import { Navigator } from './_components/panel/Navigator'
@@ -69,7 +70,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
   const { save, publish } = useAutosave({ slug, doc, docRef, revision })
 
   const [selected, setSelected] = useState<string | null>(null)
-  const [panel, setPanel] = useState<'library' | 'block' | 'site' | 'history'>('library')
+  const [panel, setPanel] = useState<'library' | 'block' | 'site' | 'history' | 'color'>('library')
   const [navigator, setNavigator] = useState(true)
   const [device, setDevice] = useState<Device>('desktop')
   const [toast, setToast] = useState<ToastMessage | null>(null)
@@ -177,12 +178,24 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
   const block = doc.blocks.find((b) => b.id === selected) ?? null
   const editing = panel === 'block' && block
   const part = panel === 'site' ? sitePartOf(selected) : null
-  const heading = editing ? `Edit ${BLOCKS[block.type]?.name}` : part ? `Edit Site ${part}` : panel === 'history' ? 'History' : 'Add a block'
+  const heading = editing
+    ? `Edit ${BLOCKS[block.type]?.name}`
+    : part
+      ? `Edit Site ${part}`
+      : panel === 'history'
+        ? 'History'
+        : panel === 'color'
+          ? 'Event color'
+          : 'Add a block'
   // after the header or footer is saved, the page draws it afresh
   const reloadCanvas = () => canvas()?.location.reload()
   const toggleHistory = () => {
     select(null)
     if (panel !== 'history') setPanel('history')
+  }
+  const toggleColor = () => {
+    select(null)
+    if (panel !== 'color') setPanel('color')
   }
   const changeBlock = (change: (b: Block) => Block, group: string) => {
     if (block) commit(updateBlock(docRef.current, block.id, change), group)
@@ -304,6 +317,8 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         onNavigator={() => setNavigator((v) => !v)}
         historyOpen={panel === 'history'}
         onHistory={toggleHistory}
+        colorOpen={panel === 'color'}
+        onColor={doc.theme === 'gala' ? toggleColor : undefined}
         canUndo={canUndo && !preview}
         canRedo={canRedo && !preview}
         onUndo={undo}
@@ -330,7 +345,7 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
         <aside aria-label={heading} className="flex w-90 shrink-0 flex-col border-r border-neutral-300 bg-white">
           <div className="flex h-10 shrink-0 items-center justify-between border-b border-neutral-200 px-4">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-700">{heading}</h2>
-            {(editing || part || panel === 'history') && (
+            {(editing || part || panel === 'history' || panel === 'color') && (
               <button type="button" onClick={() => select(null)} className="text-xs font-medium text-sky-700 hover:underline">
                 {editing || part ? 'All blocks' : 'Close'}
               </button>
@@ -340,6 +355,8 @@ export function StudioEditorClient({ slug, title, path, doc: initialDoc, revisio
             {sitePanel}
             {part ? null : editing ? (
               blockSettings
+            ) : panel === 'color' ? (
+              <EventColor accent={doc.accent} onChange={(accent) => commit({ ...docRef.current, accent }, 'accent')} />
             ) : panel === 'history' ? (
               <HistoryPanel
                 slug={slug}

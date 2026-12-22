@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { publicUrlProblem } from '../page-content/url.ts'
-import { accentColors } from './accent.ts'
+import { accentColors, eventPalette } from './accent.ts'
 import { decorSchema, HERO_TYPES } from './decor.ts'
 import type { Decor } from './decor.ts'
 import { contentSchema, hasContent, imageSchema } from './fields.ts'
@@ -262,7 +262,8 @@ export function publishProblems(doc: PageDocument): Problem[] {
     checkFields(def.fields, b.content, '')
   }
 
-  if (doc.accent && accentColors(doc.accent, THEMES[doc.theme].background).adjusted) {
+  const adjusted = doc.theme === 'gala' ? eventPalette(doc.accent).adjusted : !!doc.accent && accentColors(doc.accent, THEMES[doc.theme].background).adjusted
+  if (adjusted) {
     say(null, 'The page color was lightened or darkened slightly so buttons and text stay readable.', 'note')
   }
   return problems

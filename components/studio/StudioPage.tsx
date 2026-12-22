@@ -1,6 +1,7 @@
 'use client'
 
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import { eventPalette } from '@/lib/studio/accent'
 import type { Block, PageDocument } from '@/lib/studio/document'
 import { withoutEmptyItems } from '@/lib/studio/fields'
 import type { LiveData } from '@/lib/studio/live'
@@ -68,8 +69,17 @@ export function StudioPage({ doc, slug, preview, edit, live }: StudioPageProps) 
     const openers = firstInColumn === -1 ? visible : visible.slice(0, firstInColumn)
     const column = firstInColumn === -1 ? [] : visible.slice(firstInColumn)
 
+    // the event's color replaces Bubbles Bash gold in every block below
+    const color = eventPalette(doc.accent)
+    const style = {
+      '--color-gold': color.main,
+      '--color-gold-light': color.light,
+      '--color-gold-deep': color.deep,
+      '--color-gold-ink': color.ink
+    } as CSSProperties
+
     return (
-      <main id="main-content" className="min-h-screen bg-[#040608] text-white">
+      <main id="main-content" className="min-h-screen bg-[#040608] text-white" style={style}>
         {openers.map(render)}
         <div className="max-w-7xl mx-auto px-6 py-20">
           {column.map(render)}

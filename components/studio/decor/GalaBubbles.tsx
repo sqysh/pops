@@ -15,13 +15,13 @@ export function GalaBubbles() {
       <div className="absolute top-[15%] right-[40%] w-6 h-6 rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.95),rgba(255,252,240,0.6),rgba(255,255,255,0.2))] shadow-[0_0_12px_rgba(255,255,255,0.5),inset_-3px_-3px_6px_rgba(255,255,255,0.8)] border border-white/50" />
       <div className="absolute top-[45%] left-[20%] w-5 h-5 rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9),rgba(255,252,240,0.55),rgba(255,255,255,0.15))] shadow-[0_0_10px_rgba(255,255,255,0.45),inset_-2px_-2px_5px_rgba(255,255,255,0.75)] border border-white/45" />
       <div className="absolute bottom-[25%] right-[15%] w-8 h-8 rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9),rgba(255,250,230,0.5),rgba(255,255,255,0.15))] shadow-[0_0_15px_rgba(255,255,255,0.45),inset_-4px_-4px_8px_rgba(255,255,255,0.75)] border border-white/45" />
-      <div className="absolute top-[20%] right-[25%] text-4xl opacity-40 text-gold drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] [--dy:-10px] [--rot:10deg] [--dur:5s] animate-bash-float motion-reduce:animate-none">
+      <div className="absolute top-[20%] right-[25%] text-4xl opacity-40 text-gold drop-shadow-[0_0_10px_color-mix(in_srgb,var(--color-gold)_50%,transparent)] [--dy:-10px] [--rot:10deg] [--dur:5s] animate-bash-float motion-reduce:animate-none">
         ♪
       </div>
-      <div className="absolute bottom-[35%] left-[18%] text-3xl opacity-30 text-gold drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] [--dy:15px] [--rot:-15deg] [--dur:6s] animate-bash-float motion-reduce:animate-none">
+      <div className="absolute bottom-[35%] left-[18%] text-3xl opacity-30 text-gold drop-shadow-[0_0_10px_color-mix(in_srgb,var(--color-gold)_50%,transparent)] [--dy:15px] [--rot:-15deg] [--dur:6s] animate-bash-float motion-reduce:animate-none">
         ♫
       </div>
-      <div className="absolute bottom-[15%] right-[35%] text-2xl opacity-35 text-gold drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] [--dy:-8px] [--rot:12deg] [--dur:7s] animate-bash-float motion-reduce:animate-none">
+      <div className="absolute bottom-[15%] right-[35%] text-2xl opacity-35 text-gold drop-shadow-[0_0_10px_color-mix(in_srgb,var(--color-gold)_50%,transparent)] [--dy:-8px] [--rot:12deg] [--dur:7s] animate-bash-float motion-reduce:animate-none">
         ♪
       </div>
     </div>

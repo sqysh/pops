@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { Block } from '@/lib/studio/document'
+import { AMBIENTS } from '@/lib/studio/decor'
 import { BLOCKS, type ThemeKey } from '@/lib/studio/registry'
 import type { BlockProps } from '../types'
 import { Contact } from './Contact'
@@ -66,14 +67,17 @@ export const RENDERERS: Partial<Record<string, ComponentType<BlockProps>>> = {
   video: Video
 }
 
+const ALL_AMBIENTS = AMBIENTS.map(([v]) => v)
+
 /** The artistic touches each renderer draws. The editor offers only these. */
 export const EFFECTS: Partial<
   Record<string, { ambient?: readonly string[]; flourish?: boolean; scrollCue?: boolean; backdrop?: boolean }>
 > = {
   document: { backdrop: true },
-  eventHero: { scrollCue: true },
-  eventDetails: { ambient: ['bubbles'], flourish: true },
-  story: { backdrop: true }
+  eventHero: { scrollCue: true, ambient: ALL_AMBIENTS },
+  eventDetails: { ambient: ALL_AMBIENTS, flourish: true },
+  story: { backdrop: true },
+  tickets: { ambient: ALL_AMBIENTS }
 }
 
 /**

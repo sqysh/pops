@@ -13,11 +13,11 @@ import { TierCards } from './TierCards'
 
 type Content = BlockContent<typeof tiers>
 
-const CARD = 'relative flex flex-col border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_rgba(212,175,55,0.15)]'
+const CARD = 'relative flex flex-col border border-gold/40 bg-white/5 px-6 py-8 text-center shadow-[0_0_25px_color-mix(in_srgb,var(--color-gold)_15%,transparent)]'
 
 /** With a link the whole box is clickable: the name's link stretches over it, so a screen reader hears just the name. */
 const CLICKABLE_CARD =
-  'transition-colors hover:border-gold hover:bg-white/10 focus-within:border-gold focus-within:ring-2 focus-within:ring-yellow-400 focus-within:ring-offset-2 focus-within:ring-offset-black'
+  'transition-colors hover:border-gold hover:bg-white/10 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold-light focus-within:ring-offset-2 focus-within:ring-offset-black'
 
 /** Sponsorship or underwriting levels. A box links to the sponsorship page until its level is full. */
 export function Tiers({ block, doc }: BlockProps) {

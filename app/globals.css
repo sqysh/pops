@@ -21,9 +21,12 @@
 
 /* ─── Theme ──────────────────────────────────────────────────────────── */
 @theme {
-  /* Bubbles Bash gold */
+  /* Bubbles Bash gold. Event pages swap all four for their chosen color
+     (eventPalette in lib/studio/accent.ts); these are Gold's. */
   --color-gold: #d4af37;
   --color-gold-light: #f4d03f;
+  --color-gold-deep: #c9a961;
+  --color-gold-ink: #111111;
 
   /* Bubbles Bash drifting bubbles and scroll cue. Each element sets its own
      distance and speed: --dx, --dy (px), --rot (deg), --o-mid (opacity at the
@@ -32,6 +35,8 @@
   --animate-bash-float-fade: bash-float-fade var(--dur, 8s) ease-in-out infinite;
   --animate-bash-pulse: bash-pulse var(--dur, 2s) ease-in-out infinite;
   --animate-bash-fade-in: bash-fade-in 1s ease-out 1s both;
+  /* the Particles background: a speck that fades in, rises --dy and fades out */
+  --animate-bash-rise: bash-rise var(--dur, 10s) linear infinite;
 
   @keyframes bash-float {
     50% {
@@ -53,6 +58,15 @@
   }
   @keyframes bash-fade-in {
     from {
+      opacity: 0;
+    }
+  }
+  @keyframes bash-rise {
+    15% {
+      opacity: 0.9;
+    }
+    to {
+      transform: translateY(var(--dy, -150px));
       opacity: 0;
     }
   }
