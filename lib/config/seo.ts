@@ -6,7 +6,7 @@ export const SITE_URL = 'https://www.thepopsorchestra.org'
 export const SITE_NAME = 'The Pops Orchestra of Bradenton and Sarasota'
 
 export const OG_IMAGE =
-  'https://firebasestorage.googleapis.com/v0/b/the-pops-orchestra.firebasestorage.app/o/images%2Frich-preview.png?alt=media&token=9d743b9c-1d75-4290-a057-35f1b45e9e52'
+  'https://fq5idzmokjjcxgrn.public.blob.vercel-storage.com/images/rich-preview-GnkcYF5cey3oFdvGtXyWfb0jJh2BAz.png'
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString()
 
