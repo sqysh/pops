@@ -11,7 +11,9 @@ import { recentFromIp } from '@/lib/utils/rate-limit'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { pageLive } from '@/lib/utils/page-live.utils'
 import { ActionResult } from '@/app/action.types'
-import { CampApplicationFormInput, campApplicationSchema } from '../../schemas/camp-application.schema'
+import { CampApplicationFormInput, campSchemaFor } from '../../schemas/camp-application.schema'
+import { answeredList, askedQuestions } from '../../schemas/camp-questions'
+import { readDocument } from '@/lib/studio/document'
 
 // applications arrive a few a day in season, so a burst is a bot
 const WINDOW_MS = 60 * 60 * 1000
@@ -21,7 +23,17 @@ const MAX_IN_TOTAL = 40
 const orNull = (value?: string) => value?.trim() || null
 
 export async function createCampApplication(data: CampApplicationFormInput): Promise<ActionResult<null>> {
-  const parsed = campApplicationSchema.safeParse(data)
+  // applications are taken only while the page is published in Studio, and its questions are the published ones
+  const page = await prisma.page
+    .findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } })
+    .catch(() => null)
+  if (!pageLive(page)) {
+    return { success: false, error: 'Camp applications are closed right now.', data: null }
+  }
+  const form = readDocument(page?.published).doc?.blocks.find((b) => b.type === 'form' && b.variant.form === 'camp')
+  const questions = askedQuestions(form?.content.campQuestions)
+
+  const parsed = campSchemaFor(questions).safeParse(data)
 
   if (!parsed.success) {
     return {
@@ -36,14 +48,6 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
 
   if (isBotSubmission(application)) {
     return { success: true, data: null }
-  }
-
-  // applications are taken only while the page is published in Studio
-  const page = await prisma.page
-    .findUnique({ where: { slug: 'camp-application' }, select: { mode: true, published: true, trashedAt: true } })
-    .catch(() => null)
-  if (!pageLive(page)) {
-    return { success: false, error: 'Camp applications are closed right now.', data: null }
   }
 
   const context = await getRequestContext()
@@ -73,11 +77,7 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
       data: {
         consent: application.consent,
         instrument: application.instrument,
-        musicTeacher: orNull(application.musicTeacher),
-        strings: orNull(application.strings),
-        brassAndPercussion: orNull(application.brassAndPercussion),
-        woodwinds: orNull(application.woodwinds),
-        referralSource: orNull(application.referralSource),
+        answers: answeredList(questions, application.answers),
         isDuplicate: !!existing,
         isNew: true,
         Student: {
@@ -139,7 +139,6 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
       name: `${application.parentFirstName} ${application.parentLastName}`,
       email: application.parentEmailAddress
     },
-    referralSource: orNull(application.referralSource),
     request: context
   }).catch(() => null)
 

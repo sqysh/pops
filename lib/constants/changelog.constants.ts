@@ -16,6 +16,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.35.0',
+    date: '2026-12-22',
+    summary: 'The camp application’s questions are yours to change in Studio.',
+    changes: [
+      {
+        type: 'new',
+        text: 'On the Camp Application page in Studio, the Form block has Questions after the instrument: add, remove, reorder and reword the questions the form’s last step asks. Each can be a short or long typed answer, pick one from your own choices, a skill level (Beginner, Intermediate, Advanced), or yes or no, and each can be optional or must be answered, with a line under it to explain.'
+      },
+      {
+        type: 'improved',
+        text: 'Each camp application keeps the questions as they were asked, with its answers, and shows them that way in Camp Applications, so changing a question later never changes what an earlier family was asked. Applications from before keep their answers too.'
+      }
+    ]
+  },
+  {
     version: '3.34.0',
     date: '2026-12-22',
     summary: 'Ticket packages are typed into the Sundays@Neel page in Studio.',

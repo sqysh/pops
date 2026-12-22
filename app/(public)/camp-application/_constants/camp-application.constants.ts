@@ -1,6 +1,7 @@
 import { CampApplicationFormInput } from '@/lib/schemas/camp-application.schema'
 
-export type FieldName = keyof CampApplicationFormInput
+// the Studio questions' answers are drawn by CampQuestionField, not as fixed fields
+export type FieldName = Exclude<keyof CampApplicationFormInput, 'answers'>
 
 export interface FieldConfig {
   name: FieldName
@@ -9,7 +10,6 @@ export interface FieldConfig {
   placeholder?: boolean
   type?: 'text' | 'email' | 'tel'
   required?: boolean
-  select?: boolean
   /** What the browser can fill in for the student, who is the one applying */
   autoComplete?: string
 }
@@ -75,14 +75,8 @@ export const STEP_ROWS: Record<number, FieldConfig[][]> = {
     [{ name: 'parentPhoneNumber', copyId: 'camp_field_parent_phone', placeholder: true, type: 'tel', required: true }]
   ],
   4: [
-    [{ name: 'instrument', copyId: 'camp_field_instrument', placeholder: true, required: true }],
-    [{ name: 'musicTeacher', copyId: 'camp_field_music_teacher', placeholder: true }],
-    [
-      { name: 'strings', copyId: 'camp_field_strings', select: true },
-      { name: 'brassAndPercussion', copyId: 'camp_field_brass_percussion', select: true },
-      { name: 'woodwinds', copyId: 'camp_field_woodwinds', select: true }
-    ],
-    [{ name: 'referralSource', copyId: 'camp_field_referral_source', placeholder: true }]
+    // the rest of this step is the questions written in Studio (CampQuestionField)
+    [{ name: 'instrument', copyId: 'camp_field_instrument', placeholder: true, required: true }]
   ]
 }
 

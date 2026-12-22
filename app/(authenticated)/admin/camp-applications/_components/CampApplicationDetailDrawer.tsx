@@ -94,13 +94,17 @@ export function CampApplicationDetailDrawer({
   const a = application?.Address
   const status = (application?.campStatus ?? 'PENDING') as keyof typeof STATUS_LABEL
 
-  const musicDetails = [
-    { label: 'Music teacher', value: application?.musicTeacher },
-    { label: 'Strings', value: application?.strings },
-    { label: 'Brass and percussion', value: application?.brassAndPercussion },
-    { label: 'Woodwinds', value: application?.woodwinds },
-    { label: 'Heard about us via', value: application?.referralSource }
-  ].filter(({ value }) => value)
+  // the questions as they were asked, with the answers; applications from before the questions were written in Studio kept theirs in fixed fields
+  const answered = Array.isArray(application?.answers) ? (application.answers as { question: string; answer: string }[]) : null
+  const musicDetails = (
+    answered?.map(({ question, answer }) => ({ label: question, value: answer })) ?? [
+      { label: 'Music teacher', value: application?.musicTeacher },
+      { label: 'Strings', value: application?.strings },
+      { label: 'Brass and percussion', value: application?.brassAndPercussion },
+      { label: 'Woodwinds', value: application?.woodwinds },
+      { label: 'Heard about us via', value: application?.referralSource }
+    ]
+  ).filter(({ value }) => value)
 
   return (
     <DrawerShell

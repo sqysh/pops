@@ -1,10 +1,8 @@
 import z from 'zod'
 import { EMPTY_SPAM_GUARD, spamGuardFields } from './spam-guard.schema'
-
-export const SKILL_LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced'] as const
+import { answerProblems, type CampQuestion } from './camp-questions'
 
 // messages are page content ids (camp-application page, 'Form Messages'), shown with msg()
-const level = z.enum(SKILL_LEVELS, 'camp_error_level_invalid')
 const required = (code: string) => z.string().trim().min(1, code)
 const optional = z.string().trim().max(200, 'camp_error_too_long').optional()
 const email = z.email('camp_error_email_invalid').trim().toLowerCase()
@@ -30,16 +28,21 @@ export const campApplicationSchema = z.object({
   parentPhoneNumber: required('camp_error_parent_phone_required'),
 
   instrument: required('camp_error_instrument_required'),
-  musicTeacher: optional,
-  strings: level,
-  brassAndPercussion: level,
-  woodwinds: level,
-  referralSource: optional,
+  // the answers to the questions written in Studio, by question id (checked by campSchemaFor)
+  answers: z.record(z.string(), z.string().max(2000)).default({}),
 
   consent: z.boolean().refine((agreed) => agreed, 'camp_error_consent_required'),
 
   ...spamGuardFields
 })
+
+/** The application, with each Studio question's answer checked against that question. */
+export const campSchemaFor = (questions: CampQuestion[]) =>
+  campApplicationSchema.superRefine((values, ctx) => {
+    for (const [id, message] of Object.entries(answerProblems(questions, values.answers))) {
+      ctx.addIssue({ code: 'custom', path: ['answers', id], message })
+    }
+  })
 
 export type CampApplicationFormInput = z.input<typeof campApplicationSchema>
 export type CampApplicationFormValues = z.output<typeof campApplicationSchema>
@@ -70,11 +73,7 @@ export const EMPTY_CAMP_APPLICATION: CampApplicationFormInput = {
   parentEmailAddress: '',
   parentPhoneNumber: '',
   instrument: '',
-  musicTeacher: '',
-  strings: '',
-  brassAndPercussion: '',
-  woodwinds: '',
-  referralSource: '',
+  answers: {},
   consent: false,
   ...EMPTY_SPAM_GUARD
 }

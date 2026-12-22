@@ -2,8 +2,10 @@ import { useEffect, useRef } from 'react'
 import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form'
 import { AnimatePresence, motion } from 'framer-motion'
 import { variants } from '@/lib/constants/camp-application.constants'
-import { FormField, FormInput, FormSelect, FormToggle } from '@/app/(public)/_components/form'
-import { CampApplicationFormInput, CampApplicationFormValues, SKILL_LEVELS } from '@/lib/schemas/camp-application.schema'
+import { FormField, FormInput, FormToggle } from '@/app/(public)/_components/form'
+import { CampApplicationFormInput, CampApplicationFormValues } from '@/lib/schemas/camp-application.schema'
+import type { CampQuestion } from '@/lib/schemas/camp-questions'
+import { CampQuestionField } from './CampQuestionField'
 import { COLS, LAST_STEP, STEP_ROWS } from '../_constants/camp-application.constants'
 import type { pageCopy } from '@/lib/page-content/copy'
 
@@ -17,10 +19,12 @@ interface Props {
   control: Control<CampApplicationFormInput, unknown, CampApplicationFormValues>
   errors: FieldErrors<CampApplicationFormInput>
   copy: Copy
+  /** The questions written in Studio, asked on the last step after the instrument. */
+  questions: CampQuestion[]
 }
 
 /** The current step's fields, sliding in from the side as the applicant moves through the form. */
-export function CampStepFields({ step, direction, register, control, errors, copy }: Props) {
+export function CampStepFields({ step, direction, register, control, errors, copy, questions }: Props) {
   const { t, msg } = copy
   // after the first step, each new step's heading takes focus, so a screen reader hears that the step changed
   const moved = useRef(false)
@@ -59,29 +63,19 @@ export function CampStepFields({ step, direction, register, control, errors, cop
                   required={field.required}
                   error={msg(errors[field.name]?.message)}
                 >
-                  {field.select ? (
-                    <FormSelect {...register(field.name)}>
-                      <option value="" disabled>
-                        {t('camp_level_placeholder')}
-                      </option>
-                      {SKILL_LEVELS.filter(Boolean).map((option) => (
-                        <option key={option} value={option}>
-                          {t(`camp_level_${option.toLowerCase()}`)}
-                        </option>
-                      ))}
-                    </FormSelect>
-                  ) : (
-                    <FormInput
-                      {...register(field.name)}
-                      type={field.type ?? 'text'}
-                      autoComplete={field.autoComplete}
-                      placeholder={field.placeholder ? t(`${field.copyId}_placeholder`) : undefined}
-                    />
-                  )}
+                  <FormInput
+                    {...register(field.name)}
+                    type={field.type ?? 'text'}
+                    autoComplete={field.autoComplete}
+                    placeholder={field.placeholder ? t(`${field.copyId}_placeholder`) : undefined}
+                  />
                 </FormField>
               ))}
             </div>
           ))}
+
+          {step === LAST_STEP &&
+            questions.map((q) => <CampQuestionField key={q.id} question={q} register={register} errors={errors} copy={copy} />)}
 
           {step === LAST_STEP && (
             <Controller

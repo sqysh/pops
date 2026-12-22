@@ -471,80 +471,10 @@ export const pageContent = {
       section: 'Form Labels'
     },
     {
-      id: 'camp_field_music_teacher_label',
+      id: 'camp_choice_placeholder',
       type: 'text',
-      label: 'Music teacher field: label',
-      value: 'Music teacher (optional)',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_music_teacher_placeholder',
-      type: 'text',
-      label: 'Music teacher field: example text inside the box',
-      value: "Teacher's name",
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_strings_label',
-      type: 'text',
-      label: 'Strings level field: label',
-      value: 'Strings',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_brass_percussion_label',
-      type: 'text',
-      label: 'Brass and percussion level field: label',
-      value: 'Brass and perc.',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_woodwinds_label',
-      type: 'text',
-      label: 'Woodwinds level field: label',
-      value: 'Woodwinds',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_referral_source_label',
-      type: 'text',
-      label: 'How did you hear about us field: label',
-      value: 'How did you hear about us?',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_field_referral_source_placeholder',
-      type: 'text',
-      label: 'How did you hear about us field: example text inside the box',
-      value: 'Friend, social media, school...',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_level_placeholder',
-      type: 'text',
-      label: 'Instrument level dropdowns: prompt',
-      value: 'Select level',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_level_beginner',
-      type: 'text',
-      label: 'Instrument level dropdowns: first choice',
-      value: 'Beginner',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_level_intermediate',
-      type: 'text',
-      label: 'Instrument level dropdowns: second choice',
-      value: 'Intermediate',
-      section: 'Form Labels'
-    },
-    {
-      id: 'camp_level_advanced',
-      type: 'text',
-      label: 'Instrument level dropdowns: third choice',
-      value: 'Advanced',
+      label: 'Questions with choices: prompt in the dropdown',
+      value: 'Choose one',
       section: 'Form Labels'
     },
     {
@@ -710,10 +640,17 @@ export const pageContent = {
       section: 'Form Messages'
     },
     {
-      id: 'camp_error_level_invalid',
+      id: 'camp_error_question_required',
       type: 'text',
-      label: 'Instrument level dropdowns: invalid choice message',
-      value: 'Invalid option: expected one of ""|"Beginner"|"Intermediate"|"Advanced"',
+      label: 'Required questions: missing answer message',
+      value: 'Please answer this question',
+      section: 'Form Messages'
+    },
+    {
+      id: 'camp_error_choice_invalid',
+      type: 'text',
+      label: 'Questions with choices: answer not in the list message',
+      value: 'Please choose one of the options',
       section: 'Form Messages'
     },
     {

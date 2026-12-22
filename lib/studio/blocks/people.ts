@@ -4,6 +4,7 @@ import type { FieldSpec, Variant } from '../fields.ts'
 import { pageContent as contactWords } from '../../constants/page-content/contact.ts'
 import { pageContent as subscribeWords } from '../../constants/page-content/subscribe.ts'
 import { pageContent as campWords } from '../../constants/page-content/camp-application.ts'
+import { QUESTION_KINDS } from '../../schemas/camp-questions.ts'
 
 /* People and information: people, testimonials, quotes, FAQs, contact. */
 
@@ -197,6 +198,23 @@ export const form = defineBlock({
     },
     ...wordingFields('contact'),
     ...wordingFields('newsletter'),
+    {
+      key: 'campQuestions',
+      kind: 'list',
+      label: 'Questions after the instrument',
+      itemLabel: 'Question',
+      min: 0,
+      max: 20,
+      when: (v) => v.form === 'camp',
+      note: 'The form’s last step asks these, in this order, after the instrument. Each application keeps the questions as they were asked, with its answers.',
+      itemFields: [
+        { key: 'question', kind: 'text', label: 'Question', max: 200, placeholder: 'How did you hear about us?' },
+        { key: 'kind', kind: 'select', label: 'Answer', options: QUESTION_KINDS },
+        { key: 'choices', kind: 'lines', label: 'Choices, for Pick one', max: 12, itemMax: 80, optional: true, hint: 'One choice a line. Skill level offers Beginner, Intermediate and Advanced; Yes or no offers Yes and No.' },
+        { key: 'required', kind: 'select', label: 'Required', options: [['no', 'Optional'], ['yes', 'Must be answered']] },
+        { key: 'help', kind: 'text', label: 'A line under the question', max: 200, optional: true }
+      ]
+    },
     ...wordingFields('camp')
   ]
 })

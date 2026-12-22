@@ -4,6 +4,7 @@ import { ContactBody } from '@/app/(public)/contact/_components/ContactBody'
 import NewsletterForm from '@/app/(public)/subscribe/_components/NewsletterForm'
 import { CampApplicationForm } from '@/app/(public)/camp-application/_components/CampApplicationForm'
 import type { BlockProps } from '../types'
+import { askedQuestions } from '@/lib/schemas/camp-questions'
 
 /** One of the site's forms, drawn as on its own page, in the wording typed into the block (a blank field keeps the usual wording). */
 export function Form({ block }: BlockProps) {
@@ -18,6 +19,6 @@ export function Form({ block }: BlockProps) {
         <NewsletterForm content={wording} />
       </div>
     )
-  if (form === 'camp') return <CampApplicationForm content={wording} />
+  if (form === 'camp') return <CampApplicationForm content={wording} questions={askedQuestions(block.content.campQuestions)} />
   return <ContactBody content={wording} />
 }

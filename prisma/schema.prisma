@@ -243,6 +243,9 @@ model CampApplication {
   woodwinds          String?  @db.VarChar(255)
   referralSource     String?  @db.VarChar(255)
   instrument         String   @default("") @db.VarChar(255)
+  /// the questions written in Studio, worded as they were asked, with each answer: [{ question, answer }].
+  /// Applications from before have their answers in musicTeacher, strings, brassAndPercussion, woodwinds and referralSource
+  answers            Json?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
   Address            Address?

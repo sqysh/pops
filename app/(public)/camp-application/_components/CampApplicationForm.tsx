@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { createCampApplication } from '@/lib/actions/camp-applications/createCampApplication'
@@ -8,7 +8,7 @@ import { FormWordsProvider } from '@/app/(public)/_components/form'
 import {
   CampApplicationFormInput,
   CampApplicationFormValues,
-  campApplicationSchema,
+  campSchemaFor,
   EMPTY_CAMP_APPLICATION,
   STEP_FIELDS
 } from '@/lib/schemas/camp-application.schema'
@@ -21,12 +21,18 @@ import { CampSchedule } from './CampSchedule'
 import { CampStepFields } from './CampStepFields'
 import { CampStepper } from './CampStepper'
 import { CampSuccess } from './CampSuccess'
+import type { CampQuestion } from '@/lib/schemas/camp-questions'
 
-/** The camp application below its header: the week's schedule beside the steps of the form. Its wording is the camp page's. */
-export function CampApplicationForm({ content }: { content?: unknown }) {
+/**
+ * The camp application below its header: the week's schedule beside the steps of the form. Its wording is the camp
+ * page's, and its last step asks the questions written in Studio after the instrument.
+ */
+export function CampApplicationForm({ content, questions = [] }: { content?: unknown; questions?: CampQuestion[] }) {
   const [step, setStep] = useState(1)
   const [direction, setDirection] = useState(1)
   const [submitted, setSubmitted] = useState(false)
+  // each question's answer is checked against that question
+  const schema = useMemo(() => campSchemaFor(questions), [questions])
 
   const {
     register,
@@ -38,7 +44,7 @@ export function CampApplicationForm({ content }: { content?: unknown }) {
     setValue,
     formState: { errors, isSubmitting }
   } = useForm<CampApplicationFormInput, unknown, CampApplicationFormValues>({
-    resolver: zodResolver(campApplicationSchema),
+    resolver: zodResolver(schema),
     defaultValues: EMPTY_CAMP_APPLICATION,
     mode: 'onTouched'
   })
@@ -131,6 +137,7 @@ export function CampApplicationForm({ content }: { content?: unknown }) {
                     control={control}
                     errors={errors}
                     copy={copy}
+                    questions={questions}
                   />
 
                   <CampFormNav
