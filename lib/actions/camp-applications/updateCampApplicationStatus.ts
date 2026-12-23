@@ -1,6 +1,7 @@
 'use server'
 
 import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import prisma from '@/prisma/client'
 import { CampStatus } from '@prisma/client'
@@ -32,15 +33,12 @@ export async function updateCampApplicationStatus(id: string, status: CampStatus
     return { success: false, error: 'Failed to update application status' }
   }
 
-  await createLog(
-    'info',
-    await buildLogMessage(
-      `camp application for "${application.Student?.firstName} ${application.Student?.lastName}" marked as ${status}`,
-      'admin',
-      context
-    ),
-    { id, status, studentName: `${application.Student?.firstName} ${application.Student?.lastName}`, request: context }
-  ).catch(() => null)
+  const studentName = `${application.Student?.firstName} ${application.Student?.lastName}`
+  await logActivity(staffActor(gate), 'camp.status', `marked the camp application from "${studentName}" as ${status}`, {
+    id,
+    status,
+    studentName
+  })
 
   revalidateTag('camp-applications', '')
 

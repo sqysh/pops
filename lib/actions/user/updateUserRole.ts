@@ -1,12 +1,10 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { createLog } from '@/lib/utils/logHelper'
 import type { UserRole } from '@prisma/client'
-import { getActor } from './getActor'
-import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { denied, requireAdmin } from '@/lib/auth/guards'
 import { canChangeRole, isRole } from '@/lib/auth/permissions'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export async function updateUserRole(userId: string, role: UserRole) {
   const gate = await requireAdmin()
@@ -22,8 +20,6 @@ export async function updateUserRole(userId: string, role: UserRole) {
   const verdict = canChangeRole({ id: gate.userId, role: gate.role }, { id: target.id, role: target.role }, role)
   if (verdict.allowed === false) return { success: false, error: verdict.reason }
 
-  const [actor, context] = await Promise.all([getActor(), getRequestContext()])
-
   const user = await prisma.user
     .update({
       where: { id: userId },
@@ -33,20 +29,13 @@ export async function updateUserRole(userId: string, role: UserRole) {
 
   if (!user) return { success: false, error: 'Failed to update user role' }
 
-  await createLog(
-    'info',
-    await buildLogMessage(`updated role for "${user.firstName} ${user.lastName}" to ${role}`, actor, context),
-    {
-      userId: user.id,
-      name: `${user.firstName} ${user.lastName}`,
-      email: user.email,
-      previousRole: target.role,
-      newRole: role,
-      updatedBy: actor,
-      updatedById: gate.userId,
-      request: context
-    }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), 'user.role', `changed ${user.email}'s role to ${role}`, {
+    userId: user.id,
+    name: `${user.firstName} ${user.lastName}`,
+    email: user.email,
+    previousRole: target.role,
+    newRole: role
+  })
 
   return { success: true, data: user }
 }

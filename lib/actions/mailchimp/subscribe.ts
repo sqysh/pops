@@ -10,12 +10,12 @@ import { NewsletterFormInput, newsletterSchema } from '@/lib/schemas/newsletter.
 import { isBotSubmission } from '@/lib/utils/spam-guard'
 import { recentFromIp } from '@/lib/utils/rate-limit'
 import { getRequestContext } from '@/lib/utils/parseUserAgent'
+import { logActivity, visitorActor } from '@/lib/utils/logActivity'
 
 // people are added straight to the list with no confirmation email, so one
 // visitor must not be able to sign up address after address
 const WINDOW_MS = 60 * 60 * 1000
 const MAX_PER_IP = 5
-const LOG_MESSAGE = 'new newsletter subscriber'
 
 const INTEREST_IDS = ['05e5e5fd1e', '23e4855071', 'f02e8752c1', '4d63e535d9']
 const PRIVACY_INTEREST_ID = '21dd6933b9'
@@ -60,7 +60,7 @@ export async function subscribeToMailchimp(data: NewsletterFormInput): Promise<A
   }
 
   const context = await getRequestContext()
-  if ((await recentFromIp(context.ip, LOG_MESSAGE, WINDOW_MS)) >= MAX_PER_IP) {
+  if ((await recentFromIp(context.ip, 'newsletter.subscribe', WINDOW_MS)) >= MAX_PER_IP) {
     return { success: false, error: 'newsletter_error_too_many', data: null }
   }
 
@@ -151,12 +151,11 @@ export async function subscribeToMailchimp(data: NewsletterFormInput): Promise<A
     return { success: false, error: 'newsletter_error_subscribe_failed', data: null }
   }
 
-  await createLog('info', `${LOG_MESSAGE} "${firstName} ${lastName}"`, {
+  await logActivity(visitorActor(`${firstName} ${lastName}`, email), 'newsletter.subscribe', 'joined the mailing list', {
     email,
     isNewPatron,
-    interests: [isOption1, isOption2, isOption3, isOption4],
-    request: context
-  }).catch(() => null)
+    interests: [isOption1, isOption2, isOption3, isOption4]
+  })
 
   return { success: true, data: null }
 }

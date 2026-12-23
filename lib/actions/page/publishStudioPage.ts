@@ -7,7 +7,7 @@ import { denied, requireStudio } from '@/lib/auth/guards'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
 import { blockingProblems, parseDocument, type Problem } from '@/lib/studio/document'
 import { takeDownOptions } from '@/lib/studio/publishing'
-import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export type PublishStudioPageResult =
   | { success: true; revision: number; savedAt: string }
@@ -84,7 +84,7 @@ export async function publishStudioPage(slug: string, doc: unknown, revision: nu
   // the page itself, and the menus and sitemap that list live pages
   revalidatePath('/', 'layout')
   const first = page.mode === 'LEGACY' ? ' (replacing the old page)' : ''
-  await createLog('info', `Studio page published: ${page.path}${first}`, { slug, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.publish', `published ${page.path}${first}`, { slug })
   return { success: true, revision: revision + 1, savedAt: now.toISOString() }
 }
 
@@ -112,6 +112,6 @@ export async function takeStudioPageDown(slug: string): Promise<TakeDownResult> 
   if (result.count === 0) return { success: false, error: 'This page is already offline.' }
 
   revalidatePath('/', 'layout')
-  await createLog('info', `Studio page taken offline: ${slug}`, { slug, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.offline', `took the page "${slug}" offline`, { slug })
   return { success: true }
 }

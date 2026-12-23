@@ -6,6 +6,7 @@ import { getActor } from '../user/getActor'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { revalidateTag } from 'next/cache'
 import { denied, requireSuper } from '@/lib/auth/guards'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export async function deleteQuestion(id: string) {
   const gate = await requireSuper()
@@ -27,13 +28,11 @@ export async function deleteQuestion(id: string) {
     return { success: false, error: 'Failed to delete question' }
   }
 
-  await createLog('info', await buildLogMessage(`deleted question from "${question.name}" (${question.email})`, actor, context), {
+  await logActivity(staffActor(gate), 'question.delete', `deleted the inquiry from "${question.name}"`, {
     questionId: question.id,
     name: question.name,
-    email: question.email,
-    deletedBy: actor,
-    request: context
-  }).catch(() => null)
+    email: question.email
+  })
 
   revalidateTag('super-questions', '')
   return { success: true }

@@ -2,11 +2,9 @@
 
 import { z } from 'zod'
 import prisma from '@/prisma/client'
-import { createLog } from '@/lib/utils/logHelper'
-import { getActor } from '../user/getActor'
-import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { requireWriter, denied } from '@/lib/auth/guards'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 const orderSchema = z.object({
   role: z.enum(['BOARD_MEMBER', 'STAFF', 'MUSICIAN']),
@@ -27,18 +25,15 @@ export async function orderPeople(role: string, ids: string[]) {
   if (!inGroup || parsed.data.ids.some((id) => !known.has(id)))
     return { success: false as const, error: 'The list changed. Reload and try again.' }
 
-  const [actor, context] = await Promise.all([getActor(), getRequestContext()])
   const saved = await prisma
     .$transaction(parsed.data.ids.map((id, i) => prisma.teamMember.update({ where: { id }, data: { displayOrder: i + 1 } })))
     .catch(() => null)
   if (!saved) return { success: false as const, error: 'The new order couldn’t be saved. Try again.' }
 
-  await createLog('info', await buildLogMessage(`reordered ${parsed.data.role} team members in Studio`, actor, context), {
+  await logActivity(staffActor(gate), 'person.order', `reordered the ${parsed.data.role} list in People`, {
     role: parsed.data.role,
-    count: saved.length,
-    updatedBy: actor,
-    request: context
-  }).catch(() => null)
+    count: saved.length
+  })
 
   refreshPublicPages()
   return { success: true as const }

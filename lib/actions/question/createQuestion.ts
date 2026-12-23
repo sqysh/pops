@@ -12,6 +12,7 @@ import { QuestionFormInput, questionSchema } from '../../schemas/question.schema
 import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
 import { contactSubmissionTemplate } from '../../email-templates/contact-submission'
+import { logActivity, visitorActor } from '@/lib/utils/logActivity'
 
 // a flood of submissions fills the inbox and the database, and each one sends an email
 const WINDOW_MS = 60 * 60 * 1000
@@ -44,7 +45,7 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
   const since = new Date(Date.now() - WINDOW_MS)
   const [fromThisEmail, fromThisIp, inTotal] = await Promise.all([
     prisma.question.count({ where: { email: { equals: email, mode: 'insensitive' }, createdAt: { gte: since } } }),
-    recentFromIp(context.ip, 'new question submitted by', WINDOW_MS),
+    recentFromIp(context.ip, 'question.ask', WINDOW_MS),
     // held-back junk does not use up the room meant for real people
     prisma.question.count({ where: { createdAt: { gte: since }, isPotentialSpam: false } })
   ]).catch(() => [0, 0, 0])
@@ -72,13 +73,10 @@ export async function createQuestion(data: QuestionFormInput): Promise<ActionRes
     return { success: false, error: 'contact_error_save_failed', data: null }
   }
 
-  await createLog('info', await buildLogMessage(`new question submitted by "${question.name}"`, 'public', context), {
+  await logActivity(visitorActor(question.name, question.email), 'question.ask', 'sent an inquiry', {
     questionId: question.id,
-    name: question.name,
-    email: question.email,
-    isPotentialSpam,
-    request: context
-  }).catch(() => null)
+    isPotentialSpam
+  })
 
   // junk is kept (so a real message caught by mistake can still be found) but
   // never reaches the inbox, the Questions page or the dashboard

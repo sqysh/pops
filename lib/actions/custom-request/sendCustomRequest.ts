@@ -3,11 +3,10 @@
 import prisma from '@/prisma/client'
 import { auth } from '../../auth'
 import { resend } from '../../resend'
-import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
-import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
 import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 interface RequestInput {
   changeType: string
@@ -25,8 +24,6 @@ export async function sendCustomRequest(data: RequestInput) {
   const session = await auth()
   const submittedBy = session?.user?.email ?? 'unknown'
 
-  const [context] = await Promise.all([getRequestContext()])
-
   const request = await prisma.customRequest
     .create({
       data: {
@@ -43,21 +40,16 @@ export async function sendCustomRequest(data: RequestInput) {
 
   if (!request) return { success: false, error: 'Failed to save request' }
 
-  await createLog(
-    'info',
-    await buildLogMessage(`submitted a custom request — ${data.changeType} on ${data.page}`, submittedBy, context),
-    {
-      requestId: request.id,
-      changeType: data.changeType,
-      page: data.page,
-      urgency: data.urgency,
-      what: data.what,
-      why: data.why,
-      example: data.example ?? null,
-      submittedBy,
-      request: context
-    }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), 'request.send', `asked Sqysh for a change: ${data.changeType} on ${data.page}`, {
+    requestId: request.id,
+    changeType: data.changeType,
+    page: data.page,
+    urgency: data.urgency,
+    what: data.what,
+    why: data.why,
+    example: data.example ?? null,
+    submittedBy
+  })
 
   const { error } = await resend.emails.send({
     from: 'The Pops Admin <noreply@thepopsorchestra.org>',

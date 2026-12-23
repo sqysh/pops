@@ -12,9 +12,5 @@ export default async function SuperLogsPage() {
     })
     .catch(() => [])
 
-  const infoLogs = logs.filter((l) => l.level === 'info')
-  const errorLogs = logs.filter((l) => l.level === 'error')
-  const warnLogs = logs.filter((l) => l.level === 'warn')
-
-  return <LogsClient infoLogs={infoLogs} errorLogs={errorLogs} warnLogs={warnLogs} />
+  return <LogsClient logs={logs} />
 }

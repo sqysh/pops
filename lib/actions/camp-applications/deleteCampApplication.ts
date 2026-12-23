@@ -2,9 +2,7 @@
 
 import prisma from '@/prisma/client'
 import { revalidateTag } from 'next/cache'
-import { getActor } from '../user/getActor'
-import { getRequestContext } from '@/lib/utils/parseUserAgent'
-import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 import { requireAdmin, denied } from '@/lib/auth/guards'
 
 export async function deleteCampApplication(id: string) {
@@ -13,22 +11,20 @@ export async function deleteCampApplication(id: string) {
 
   if (!id) return { success: false, error: 'Application ID is required' }
 
-  const [actor, context] = await Promise.all([getActor(), getRequestContext()])
-
   const application = await prisma.campApplication
     .delete({
-      where: { id }
+      where: { id },
+      include: { Student: { select: { firstName: true, lastName: true } } }
     })
     .catch(() => null)
 
   if (!application) return { success: false, error: 'Failed to delete application' }
 
-  await createLog('info', `Deleted camp application for "${application.Student?.firstName} ${application.Student?.lastName}"`, {
+  const studentName = `${application.Student?.firstName ?? ''} ${application.Student?.lastName ?? ''}`.trim()
+  await logActivity(staffActor(gate), 'camp.delete', `deleted the camp application from "${studentName}"`, {
     applicationId: application.id,
-    studentName: `${application.Student?.firstName} ${application.Student?.lastName}`,
-    deletedBy: actor,
-    request: context
-  }).catch(() => null)
+    studentName
+  })
 
   revalidateTag('camp-applications', '')
 

@@ -4,8 +4,8 @@ import { revalidatePath } from 'next/cache'
 import prisma from '@/prisma/client'
 import { denied, requireStudio } from '@/lib/auth/guards'
 import { footerMenuSchema, headerMenuSchema, menuProblems, newMenuId, type FooterMenu, type HeaderMenu, type MenuKey } from '@/lib/studio/menus'
-import { createLog } from '@/lib/utils/logHelper'
 import { getSiteMenus } from './getSiteMenus'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export type SaveSiteMenuResult =
   | { success: true; revision: number; savedAt: string; by: string }
@@ -58,7 +58,7 @@ export async function saveSiteMenu(key: MenuKey, items: unknown, revision: numbe
 
   // every page draws the menus
   revalidatePath('/', 'layout')
-  await createLog('info', `Studio menu saved: ${key}`, { key, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'menu.save', `saved the ${key} menu`, { key })
   return { success: true, revision: revision + 1, savedAt: now.toISOString(), by: gate.name }
 }
 

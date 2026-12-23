@@ -17,7 +17,7 @@ export function StudioTabs({ active }: { active: (typeof TABS)[number]['key'] })
           aria-current={t.key === active ? 'page' : undefined}
           className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze ${
             t.key === active
-              ? 'bg-neutral-900 text-white'
+              ? 'bg-neutral-900 text-neutral-50'
               : 'bg-white text-neutral-700 hover:bg-neutral-100 border border-neutral-300'
           }`}
         >

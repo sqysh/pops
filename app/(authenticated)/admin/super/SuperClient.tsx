@@ -1,199 +1,142 @@
 'use client'
 
-import { useTransition } from 'react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
-import { ArrowLeft, RefreshCw, AlertCircle, FileText, CheckCircle, AlertTriangle } from 'lucide-react'
-import type { CustomRequest } from '@prisma/client'
-import { formatDate } from '@/lib/utils/date.functions'
-import { LogoutButton } from '@/components/common/LogoutButton'
-import { Section } from '@/components/common/Section'
-import { LinkBody } from '@/components/common/LinkBody'
+import { AlertTriangle, CheckCircle } from 'lucide-react'
+import type { getDatabaseHealth } from '@/lib/actions/super/getDatabaseHealth'
+import { formatDate, formatDateTime, formatTime } from '@/lib/utils/date.utils'
+import { Panel } from '../dashboard/_components/Panel'
+import { StatusBadge } from '../_components/StatusBadge'
+import { TONES, type Tone } from '../_components/tones'
+import { RefreshButton } from './_components/RefreshButton'
+import { whoOf, type ActivityEntry } from './activity/_lib/activity'
 
-interface Props {
-  customRequests: Pick<
-    CustomRequest,
-    'id' | 'what' | 'why' | 'example' | 'page' | 'changeType' | 'urgency' | 'submittedBy' | 'submittedAt' | 'status'
-  >[]
-  dbHealth: any
+type DbHealth = Awaited<ReturnType<typeof getDatabaseHealth>>
+
+/** How busy the connection pool is: past 100 is worth watching, past 200 the site may stop answering. */
+function connectionLevel(count: number): { tone: Tone; label: string; bar: string } {
+  if (count > 200) return { tone: 'red', label: 'Critical — site may crash', bar: 'bg-red-500' }
+  if (count > 100) return { tone: 'amber', label: 'Elevated — watch closely', bar: 'bg-amber-500' }
+  return { tone: 'emerald', label: 'Healthy', bar: 'bg-emerald-500' }
 }
 
-export default function SuperClient({ dbHealth }: Props) {
-  const router = useRouter()
+/** The super user's screen: what people did lately, the database's health, and the way to the site's logs. */
+export default function SuperClient({ dbHealth, recentActivity }: { dbHealth: DbHealth; recentActivity: ActivityEntry[] }) {
+  const level = connectionLevel(dbHealth.activeConnections)
+  const percent = Math.min(100, (dbHealth.activeConnections / dbHealth.maxConnections) * 100)
 
-  const [refreshing, startRefresh] = useTransition()
-
-  // stays "refreshing" until the new data has arrived
-  const handleRefresh = () => startRefresh(() => router.refresh())
+  const stats = [
+    {
+      label: 'Database size',
+      value: dbHealth.dbSize,
+      warn: false,
+      note: 'Total size of the database on disk.'
+    },
+    {
+      label: 'Cache hit rate',
+      value: `${dbHealth.cacheHitRate}%`,
+      warn: !dbHealth.cacheHitHealthy,
+      note: 'Share of reads served from memory. Healthy at 85% or more; lower means slower queries.'
+    },
+    {
+      label: 'Oldest transaction',
+      value: dbHealth.oldestTransaction ?? 'None',
+      warn: dbHealth.oldestTransactionWarning,
+      note: 'The longest-running active query. Over 30 seconds may mean a stuck transaction.'
+    }
+  ]
 
   return (
-    <div className="min-h-screen bg-bg-dark text-text-dark">
-      {/* Top Bar */}
-      <div className="sticky top-0 z-50 h-11 bg-surface-dark border-b border-border-dark flex items-center justify-between px-6">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/dashboard"
-            className="text-muted-dark hover:text-text-dark transition-colors"
-            aria-label="Back to dashboard"
+    <div className="flex flex-col gap-2">
+      <Panel title="Recent activity" href="/admin/super/activity" linkLabel="View all activity">
+        {recentActivity.length === 0 ? (
+          <p className="px-3 py-3 text-neutral-600">Nothing yet. What people do on the site will show here as they do it.</p>
+        ) : (
+          <ul role="list" className="divide-y divide-neutral-200">
+            {recentActivity.map((entry) => {
+              const who = whoOf(entry.actor.role)
+              return (
+                <li key={entry.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                  <StatusBadge tone={who.tone}>{who.label}</StatusBadge>
+                  <span className="min-w-0 flex-1 truncate text-neutral-700">
+                    <span className="font-medium text-neutral-900">{entry.actor.name}</span> {entry.summary}
+                  </span>
+                  <span className="text-xs text-neutral-500 tabular-nums">{formatDate(entry.at)} {formatTime(entry.at)}</span>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </Panel>
+
+      <Panel
+        title="Database health"
+        action={<RefreshButton className="text-neutral-600 hover:text-neutral-900" />}
+        href="/admin/super/logs"
+        linkLabel="View logs"
+      >
+        {/* Where it runs */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-2 border-b border-neutral-200 text-neutral-600">
+          <span>
+            <span className="font-medium text-neutral-900">Neon Postgres</span> · Serverless · Auto-pooled · US East 1
+          </span>
+          <a
+            href="https://console.neon.tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blaze-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze"
           >
-            <LinkBody icon={<ArrowLeft className="w-3.5 h-3.5" />} spinnerClass="w-3.5 h-3.5" label={null} />
-          </Link>
-          <div className="w-px h-4 bg-border-dark" />
-          <AlertCircle className="w-3.5 h-3.5 text-primary-dark" />
-          <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark">Super Dashboard</span>
+            Neon console ↗
+          </a>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/super/logs"
-            className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors border border-border-dark hover:border-primary-dark"
-          >
-            <LinkBody icon={<FileText className="w-3 h-3" />} spinnerClass="w-3 h-3" label="View Logs" />
-          </Link>
-          <div className="w-px h-4 bg-border-dark" />
-          <button
-            onClick={handleRefresh}
-            disabled={refreshing}
-            className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors disabled:opacity-60 disabled:cursor-wait"
-          >
-            <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-            {refreshing ? 'Refreshing' : 'Refresh'}
-          </button>
-          <div className="w-px h-4 bg-border-dark" />
-          <LogoutButton />
-        </div>
-      </div>
-
-      <div className="col-span-12 space-y-4">
-        <Section title="Database Health" icon={<AlertCircle className="w-3.5 h-3.5" />} count={dbHealth?.activeConnections || 0}>
-          {dbHealth && (
-            <div className="col-span-12 mb-4">
-              <div className="bg-surface-dark border-2 border-border-dark p-4 space-y-4">
-                {/* Neon badge */}
-                <div className="flex items-center justify-between mb-4 pb-4 border-b border-border-dark">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="px-3 py-1.5 flex items-center gap-2"
-                      style={{
-                        background: 'linear-gradient(90deg, #00e59910, #00e59905)',
-                        border: '1px solid #00e59930'
-                      }}
-                    >
-                      <div className="w-1.5 h-1.5 rounded-full animate-pulse bg-[#00e599]" />
-                      <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#00e599]">Neon Postgres</span>
-                    </div>
-                    <span className="text-[9px] font-mono text-muted-dark/80">Serverless · Auto-pooled · US East 1</span>
-                  </div>
-
-                  <a
-                    href="https://console.neon.tech"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[9px] font-mono tracking-[0.15em] uppercase text-muted-dark/60 hover:text-muted-dark transition-colors"
-                  >
-                    Console ↗
-                  </a>
-                </div>
-                {/* Connections */}
-                <div>
-                  <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark mb-1">Database Connections</p>
-                  <div className="flex items-center justify-between">
-                    <p
-                      className={`text-4xl font-mono ${
-                        dbHealth.activeConnections > 200
-                          ? 'text-red-400'
-                          : dbHealth.activeConnections > 100
-                            ? 'text-yellow-400'
-                            : 'text-emerald-400'
-                      }`}
-                    >
-                      {dbHealth.activeConnections} <span className="text-xl text-muted-dark">/ {dbHealth.maxConnections}</span>
-                    </p>
-                    <div className="text-right">
-                      <p
-                        className={`text-sm font-mono ${
-                          dbHealth.activeConnections > 200
-                            ? 'text-red-400'
-                            : dbHealth.activeConnections > 100
-                              ? 'text-yellow-400'
-                              : 'text-emerald-400'
-                        }`}
-                      >
-                        {dbHealth.activeConnections > 200
-                          ? '⚠️ CRITICAL - SITE MAY CRASH'
-                          : dbHealth.activeConnections > 100
-                            ? '⚠️ ELEVATED - MONITOR CLOSELY'
-                            : '✓ HEALTHY'}
-                      </p>
-                      <p className="text-[9px] font-mono text-muted-dark mt-1">Last checked: {formatDate(new Date())}</p>
-                    </div>
-                  </div>
-                  <div className="mt-3 h-2 bg-bg-dark overflow-hidden">
-                    <div
-                      className={`h-full transition-all duration-500 ${
-                        dbHealth.activeConnections > 200
-                          ? 'text-red-400'
-                          : dbHealth.activeConnections > 100
-                            ? 'text-yellow-400'
-                            : 'text-emerald-400'
-                      }`}
-                      style={{ width: `${(dbHealth.activeConnections / dbHealth.maxConnections) * 100}%` }}
-                    />
-                  </div>
-                  <p className="text-[9px] font-mono text-muted-dark/60 mt-2 leading-relaxed">
-                    Active connections to the database. Green &lt;20, yellow 20–30, red &gt;30. High counts indicate connection
-                    pool exhaustion — site may become unresponsive if limit is reached.
-                  </p>
-                </div>
-
-                {/* Stats row */}
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border-dark">
-                  <div className="bg-bg-dark p-3">
-                    <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark mb-1">DB Size</p>
-                    <p className="text-lg font-mono text-text-dark">{dbHealth.dbSize}</p>
-                    <p className="text-[9px] font-mono text-muted-dark/60 mt-1 leading-relaxed">
-                      Total size of the database on disk. Neon free tier limit is 0.5 GB.
-                    </p>
-                  </div>
-
-                  <div className="bg-bg-dark p-3">
-                    <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark mb-1">Cache Hit Rate</p>
-                    <p className={`text-lg font-mono ${dbHealth.cacheHitHealthy ? 'text-emerald-400' : 'text-red-400'}`}>
-                      {dbHealth.cacheHitRate}%
-                      <span className="text-[10px] ml-1">
-                        {dbHealth.cacheHitHealthy ? (
-                          <CheckCircle className="w-3 h-3 text-emerald-400 inline ml-1" />
-                        ) : (
-                          <AlertTriangle className="w-3 h-3 text-yellow-400 inline ml-1" />
-                        )}
-                      </span>
-                    </p>
-                    <p className="text-[9px] font-mono text-muted-dark/60 mt-1 leading-relaxed">
-                      % of queries served from memory vs disk. Healthy at 85%+ — low values mean frequent disk reads and slower
-                      queries.
-                    </p>
-                  </div>
-
-                  <div className="bg-bg-dark p-3">
-                    <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark mb-1">Oldest Transaction</p>
-                    <p
-                      className={`text-lg font-mono flex items-center gap-1.5 ${
-                        dbHealth.oldestTransactionWarning ? 'text-yellow-400' : 'text-text-dark'
-                      }`}
-                    >
-                      {dbHealth.oldestTransaction ?? 'None'}
-                      {dbHealth.oldestTransactionWarning && <AlertTriangle className="w-3 h-3 text-yellow-400 shrink-0" />}
-                    </p>
-                    <p className="text-[9px] font-mono text-muted-dark/60 mt-1 leading-relaxed">
-                      Duration of the longest running active query. Warn if &gt;30s — may indicate a stuck or slow transaction.
-                    </p>
-                  </div>
-                </div>
-              </div>
+        {/* Connections */}
+        <div className="flex flex-col gap-2 px-3 py-3 border-b border-neutral-200">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-neutral-600">Database connections</p>
+              <p className="text-2xl font-bold tabular-nums text-neutral-900">
+                {dbHealth.activeConnections}{' '}
+                <span className="text-base font-normal text-neutral-500">/ {dbHealth.maxConnections}</span>
+              </p>
             </div>
-          )}
-        </Section>
-      </div>
+            <div className="flex flex-col items-end gap-1">
+              <StatusBadge tone={level.tone}>{level.label}</StatusBadge>
+              <span className="text-xs text-neutral-500 tabular-nums">Checked {formatDateTime(new Date())}</span>
+            </div>
+          </div>
+          <div
+            className="h-2 bg-neutral-100 overflow-hidden"
+            role="meter"
+            aria-label="Database connections in use"
+            aria-valuenow={dbHealth.activeConnections}
+            aria-valuemin={0}
+            aria-valuemax={dbHealth.maxConnections}
+          >
+            <div className={`h-full transition-all duration-500 ${level.bar}`} style={{ width: `${percent}%` }} />
+          </div>
+          <p className="text-neutral-600 leading-relaxed">
+            Open connections to the database. Green under 100, amber 100–200, red over 200. A high count means the pool is
+            running out, and the site may stop responding if it reaches the limit.
+          </p>
+        </div>
+
+        {/* The rest */}
+        <dl className="grid grid-cols-1 760:grid-cols-3 divide-y 760:divide-y-0 760:divide-x divide-neutral-200">
+          {stats.map(({ label, value, warn, note }) => (
+            <div key={label} className="px-3 py-3">
+              <dd className={`flex items-center gap-1.5 text-2xl font-bold tabular-nums ${warn ? TONES.amber.heading : 'text-neutral-900'}`}>
+                {value}
+                {warn ? (
+                  <AlertTriangle className={`w-4 h-4 ${TONES.amber.icon}`} aria-label="Needs attention" />
+                ) : (
+                  label === 'Cache hit rate' && <CheckCircle className={`w-4 h-4 ${TONES.emerald.icon}`} aria-label="Healthy" />
+                )}
+              </dd>
+              <dt className="text-neutral-600 mt-0.5">{label}</dt>
+              <p className="text-xs text-neutral-500 mt-1 leading-relaxed">{note}</p>
+            </div>
+          ))}
+        </dl>
+      </Panel>
     </div>
   )
 }

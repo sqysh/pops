@@ -4,7 +4,7 @@ import prisma from '@/prisma/client'
 import { denied, requireStudio } from '@/lib/auth/guards'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
 import { takeDownOptions } from '@/lib/studio/publishing'
-import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 /** When a page goes live and goes offline by itself, as ISO times; null for neither. */
 export interface StudioSchedule {
@@ -76,11 +76,10 @@ export async function scheduleStudioPage(
     .catch(() => null)
   if (!saved) return { success: false, error: 'The schedule couldn’t be saved. Check your connection and try again.' }
 
-  await createLog('info', `Studio page schedule set: ${page.path}`, {
+  await logActivity(staffActor(gate), 'page.schedule', `set the schedule for ${page.path}`, {
     slug,
-    by: gate.name,
     publishAt: saved.publishAt?.toISOString() ?? null,
     offlineAt: saved.offlineAt?.toISOString() ?? null
-  }).catch(() => null)
+  })
   return { success: true, schedule: { publishAt: saved.publishAt?.toISOString() ?? null, offlineAt: saved.offlineAt?.toISOString() ?? null } }
 }

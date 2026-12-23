@@ -9,6 +9,7 @@ import { requireWriter, denied } from '@/lib/auth/guards'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
 import { richPlainText, richTextSchema } from '@/lib/studio/rich-text'
 import { safeHref } from '@/lib/studio/links'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 const postSchema = z.object({
   title: z.string().trim().min(1, 'Give the post a title.').max(200),
@@ -63,12 +64,10 @@ export async function savePost(id: string | null, input: PostInput) {
     return { success: false as const, error: 'The post couldn’t be saved. Try again.' }
   }
 
-  await createLog('info', await buildLogMessage(`${verb} news post "${saved.title}" in Studio`, actor, context), {
+  await logActivity(staffActor(gate), id ? 'post.update' : 'post.create', `${verb} the post "${saved.title}"`, {
     articleId: saved.id,
-    isPublished: saved.isPublished,
-    updatedBy: actor,
-    request: context
-  }).catch(() => null)
+    isPublished: saved.isPublished
+  })
 
   refreshPublicPages()
   return { success: true as const, id: saved.id }

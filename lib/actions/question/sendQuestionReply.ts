@@ -8,6 +8,7 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 interface SendQuestionReplyInput {
   questionId: string
@@ -80,15 +81,20 @@ export async function sendQuestionReply(data: SendQuestionReplyInput) {
       await buildLogMessage(`reply saved but email failed for question "${data.questionId}"`, actor, context),
       { questionId: data.questionId, toEmail: inquiry.email, request: context }
     ).catch(() => null)
+    await logActivity(staffActor(gate), 'question.reply', `replied to "${inquiry.name}" (the email didn’t send)`, {
+      questionId: data.questionId,
+      toEmail: inquiry.email,
+      emailFailed: true
+    })
 
     return { success: true, emailFailed: true }
   }
 
-  await createLog(
-    'info',
-    await buildLogMessage(`reply sent to "${inquiry.name}" for question "${data.questionId}"`, actor, context),
-    { questionId: data.questionId, toEmail: inquiry.email, emailId: emailResult.data?.id, request: context }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), 'question.reply', `replied to "${inquiry.name}"`, {
+    questionId: data.questionId,
+    toEmail: inquiry.email,
+    emailId: emailResult.data?.id
+  })
 
   revalidateTag('dashboard', '')
 

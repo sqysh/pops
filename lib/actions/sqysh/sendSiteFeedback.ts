@@ -11,6 +11,7 @@ import { recentFromIp } from '@/lib/utils/rate-limit'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { createLog } from '@/lib/utils/logHelper'
 import type { ActionResult } from '@/app/action.types'
+import { logActivity, visitorActor } from '@/lib/utils/logActivity'
 
 const LABELS: Record<FeedbackKind, string> = { comment: 'Feedback', feature: 'Feature request', website: 'Website inquiry' }
 
@@ -30,7 +31,7 @@ export async function sendSiteFeedback(input: SiteFeedbackInput): Promise<Action
   if (isBotSubmission({ website, renderedAt })) return { success: true, data: null }
 
   const context = await getRequestContext()
-  if ((await recentFromIp(context.ip, 'sent site feedback to Sqysh', WINDOW_MS)) >= MAX_PER_IP) {
+  if ((await recentFromIp(context.ip, 'feedback.send', WINDOW_MS)) >= MAX_PER_IP) {
     return { success: false, error: 'That’s a lot of messages! Please try again in a little while.', data: null }
   }
 
@@ -51,6 +52,6 @@ export async function sendSiteFeedback(input: SiteFeedbackInput): Promise<Action
     return { success: false, error: 'That didn’t send. Please try again.', data: null }
   }
 
-  await createLog('info', await buildLogMessage('sent site feedback to Sqysh', 'public', context), { kind, page, request: context }).catch(() => null)
+  await logActivity(visitorActor(null, email), 'feedback.send', `sent Sqysh feedback (${label})`, { kind, page })
   return { success: true, data: null }
 }

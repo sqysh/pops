@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { TopBar } from './_components/TopBar'
+import { saveAdminTheme } from './_components/admin-theme'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LinkBody } from '@/components/common/LinkBody'
@@ -36,8 +37,15 @@ const SECTIONS = [
   { label: 'Changelog', href: '/admin/changelog', Icon: History }
 ]
 
-export default function AdminLayoutClient({ user, children }) {
+export default function AdminLayoutClient({ user, dark: startsDark, children }) {
   const [collapsed, setCollapsed] = useState(false)
+  const [dark, setDark] = useState<boolean>(startsDark)
+
+  function toggleDark() {
+    const next = !dark
+    setDark(next)
+    saveAdminTheme(next)
+  }
   const pathname = usePathname()
 
   // the closest match wins, so Menus (inside Studio's addresses) doesn't light up Studio too
@@ -56,8 +64,10 @@ export default function AdminLayoutClient({ user, children }) {
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 
   return (
-    <div className="min-h-dvh 1160:h-dvh 1160:overflow-hidden flex flex-col bg-neutral-200 text-neutral-900 text-sm">
-      <TopBar userRole={user.role as UserRole} userEmail={user.email} />
+    <div
+      className={`min-h-dvh 1160:h-dvh 1160:overflow-hidden flex flex-col bg-neutral-200 text-neutral-900 text-sm ${dark ? 'admin-dark' : ''}`}
+    >
+      <TopBar userRole={user.role as UserRole} userEmail={user.email} dark={dark} onToggleDark={toggleDark} />
 
       <div className="flex-1 1160:min-h-0 flex flex-col 1160:flex-row gap-2 p-2">
         {/* Nav rail */}

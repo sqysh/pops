@@ -4,6 +4,7 @@ import z from 'zod'
 import { revalidateTag } from 'next/cache'
 import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, visitorActor } from '@/lib/utils/logActivity'
 import { campApplicationTemplate } from '../../email-templates/camp-application'
 import { resend } from '../../resend'
 import { isBotSubmission } from '@/lib/utils/spam-guard'
@@ -52,7 +53,7 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
 
   const context = await getRequestContext()
   const [fromThisIp, recent] = await Promise.all([
-    recentFromIp(context.ip, 'camp application submitted by', WINDOW_MS),
+    recentFromIp(context.ip, 'camp.apply', WINDOW_MS),
     prisma.campApplication.count({ where: { createdAt: { gte: new Date(Date.now() - WINDOW_MS) } } }).catch(() => 0)
   ])
   if (fromThisIp >= MAX_PER_IP || recent >= MAX_IN_TOTAL) {
@@ -125,7 +126,7 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
     return { success: false, error: 'camp_error_save_failed', data: null }
   }
 
-  await createLog('info', await buildLogMessage(`camp application submitted by "${studentName}"`, 'public', context), {
+  await logActivity(visitorActor(studentName, application.studentEmailAddress), 'camp.apply', 'sent a camp application', {
     applicationId: created.id,
     isDuplicate: !!existing,
     student: {
@@ -138,9 +139,8 @@ export async function createCampApplication(data: CampApplicationFormInput): Pro
     parent: {
       name: `${application.parentFirstName} ${application.parentLastName}`,
       email: application.parentEmailAddress
-    },
-    request: context
-  }).catch(() => null)
+    }
+  })
 
   // the application is already saved, so a failed notification must not make
   // the family think it never went through and submit again

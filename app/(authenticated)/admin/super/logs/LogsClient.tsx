@@ -1,173 +1,93 @@
 'use client'
 
-import { useState, useTransition } from 'react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
-import { ArrowLeft, RefreshCw, AlertCircle, Eye, X } from 'lucide-react'
+import { useState } from 'react'
 import type { Log } from '@prisma/client'
-import { LogoutButton } from '@/components/common/LogoutButton'
-import { LinkBody } from '@/components/common/LinkBody'
+import { useTableFilter } from '@/lib/hooks/useTableFilter'
+import { TableEmptyState, TableFilterPills, TableSearch, TableShell } from '../../_components/table'
+import { RefreshButton } from '../_components/RefreshButton'
+import { LEVELS, LOG_COL, LogRow } from './_components/LogRow'
+import { LogDrawer } from './_components/LogDrawer'
 
-interface Props {
-  infoLogs: Log[]
-  errorLogs: Log[]
-  warnLogs: Log[]
-}
+const COLUMNS = [
+  { key: 'level', label: 'Level' },
+  { key: null, label: 'Message' },
+  { key: 'createdAt', label: 'Logged' }
+]
 
-export default function LogsClient({ infoLogs, errorLogs, warnLogs }: Props) {
-  const router = useRouter()
-  const [expandedLog, setExpandedLog] = useState<string | null>(null)
+// errors first when sorting by level
+const LEVEL_ORDER = Object.keys(LEVELS)
 
-  const [refreshing, startRefresh] = useTransition()
+/** The super user's logs: the latest entries the site wrote, newest first, like the admin's other lists. */
+export default function LogsClient({ logs }: { logs: Log[] }) {
+  const [selected, setSelected] = useState<Log | null>(null)
+  const [levelFilter, setLevelFilter] = useState('ALL')
 
-  // stays "refreshing" until the new data has arrived
-  const handleRefresh = () => startRefresh(() => router.refresh())
+  const { filtered, search, setSearch, sortKey, sortDir, toggleSort, clearFilters, isFiltered } = useTableFilter({
+    data: logs,
+    searchKeys: ['message'],
+    defaultSortKey: 'createdAt',
+    defaultSortDir: 'desc',
+    sortConfigs: {
+      level: { getValue: (l) => LEVEL_ORDER.indexOf(l.level) },
+      createdAt: { getValue: (l) => new Date(l.createdAt).getTime() }
+    }
+  })
+
+  const shown = filtered.filter((l) => levelFilter === 'ALL' || l.level === levelFilter)
+  const countOf = (level: string) => logs.filter((l) => l.level === level).length
+  const errorCount = countOf('error')
 
   return (
-    <div className="min-h-screen bg-bg-dark text-text-dark">
-      {/* Top Bar */}
-      <div className="sticky top-0 z-50 h-11 bg-surface-dark border-b border-border-dark flex items-center justify-between px-6">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/super"
-            className="text-muted-dark hover:text-text-dark transition-colors"
-            aria-label="Back to super dashboard"
-          >
-            <LinkBody icon={<ArrowLeft className="w-3.5 h-3.5" />} spinnerClass="w-3.5 h-3.5" label={null} />
-          </Link>
-          <div className="w-px h-4 bg-border-dark" />
-          <AlertCircle className="w-3.5 h-3.5 text-primary-dark" />
-          <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-dark">System Logs</span>
-        </div>
+    <>
+      <LogDrawer key={selected?.id ?? 'none'} log={selected} onClose={() => setSelected(null)} />
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleRefresh}
-            disabled={refreshing}
-            className="flex items-center gap-2 px-3 py-1 text-[10px] font-mono tracking-[0.15em] uppercase text-muted-dark hover:text-text-dark transition-colors disabled:opacity-60 disabled:cursor-wait"
-          >
-            <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-            {refreshing ? 'Refreshing' : 'Refresh'}
-          </button>
-          <div className="w-px h-4 bg-border-dark" />
-          <LogoutButton />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-screen-2xl mx-auto p-6">
-        <div className="grid grid-cols-3 gap-4">
-          {/* Info Logs */}
-          <LogColumn
-            title="Info"
-            count={infoLogs.length}
-            logs={infoLogs}
-            expandedLog={expandedLog}
-            onExpand={setExpandedLog}
-            colorClass="bg-primary-dark/10 text-primary-dark"
-          />
-
-          {/* Error Logs */}
-          <LogColumn
-            title="Error"
-            count={errorLogs.length}
-            logs={errorLogs}
-            expandedLog={expandedLog}
-            onExpand={setExpandedLog}
-            colorClass="bg-red-500/10 text-red-400"
-          />
-
-          {/* Warn Logs */}
-          <LogColumn
-            title="Warn"
-            count={warnLogs.length}
-            logs={warnLogs}
-            expandedLog={expandedLog}
-            onExpand={setExpandedLog}
-            colorClass="bg-yellow-500/10 text-yellow-400"
-          />
-        </div>
-      </div>
-
-      {/* Expanded Log Modal */}
-      {expandedLog && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-          <div className="bg-surface-dark border border-border-dark max-w-4xl w-full max-h-[80vh] overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between p-4 border-b border-border-dark">
-              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-text-dark">Log Details</span>
-              <button onClick={() => setExpandedLog(null)} className="text-muted-dark hover:text-text-dark transition-colors">
-                <X className="w-4 h-4" />
-              </button>
+      <TableShell
+        label="Logs"
+        count={logs.length}
+        pills={[
+          { label: 'Errors', value: errorCount, accent: errorCount > 0 },
+          { label: 'Warnings', value: countOf('warn') },
+          { label: 'Info', value: countOf('info') }
+        ]}
+        note="The 500 most recent entries the site wrote. Click one to see its details."
+        toolbar={
+          <>
+            <TableSearch value={search} onChange={setSearch} placeholder="Search logs..." />
+            <div className="ml-auto flex items-center gap-2">
+              <TableFilterPills
+                options={[
+                  { label: 'All', value: 'ALL' },
+                  ...Object.entries(LEVELS).map(([value, { label }]) => ({ label, value }))
+                ]}
+                active={levelFilter}
+                onChange={setLevelFilter}
+              />
+              <RefreshButton className="h-9 px-3 border border-neutral-300 bg-white font-medium text-neutral-700 hover:bg-neutral-100" />
             </div>
-            <div className="flex-1 overflow-y-auto p-4">
-              {(() => {
-                const log = [...infoLogs, ...errorLogs, ...warnLogs].find((l) => l.id === expandedLog)
-                if (!log) return null
-                return (
-                  <div>
-                    <div className="mb-4">
-                      <p className="text-sm text-text-dark mb-2">{log.message}</p>
-                      <p className="text-[10px] font-mono text-muted-dark">{new Date(log.createdAt).toLocaleString()}</p>
-                    </div>
-                    {log.metadata && (
-                      <pre className="text-[11px] font-mono text-muted-dark bg-bg-dark p-4 overflow-x-auto border border-border-dark/50">
-                        {JSON.stringify(log.metadata, null, 2)}
-                      </pre>
-                    )}
-                  </div>
-                )
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
-function LogColumn({
-  title,
-  count,
-  logs,
-  onExpand,
-  colorClass
-}: {
-  title: string
-  count: number
-  logs: Log[]
-  expandedLog: string | null
-  onExpand: (id: string | null) => void
-  colorClass: string
-}) {
-  return (
-    <div className="bg-surface-dark border border-border-dark">
-      <div className="p-3 border-b border-border-dark">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-text-dark">{title}</span>
-          <span className="text-[9px] font-mono text-muted-dark">({count})</span>
-        </div>
-      </div>
-      <div className="p-3 space-y-2 max-h-[calc(100vh-200px)] overflow-y-auto">
-        {logs.map((log) => (
-          <div key={log.id} className="p-3 bg-bg-dark border-l-2 border-border-dark hover:border-primary-dark transition-colors">
-            <div className="flex items-start justify-between gap-2 mb-2">
-              <span className={`text-[9px] font-mono tracking-[0.2em] uppercase px-1.5 py-0.5 ${colorClass}`}>{log.level}</span>
-              <button onClick={() => onExpand(log.id)} className="text-muted-dark hover:text-text-dark transition-colors">
-                <Eye className="w-3 h-3" />
-              </button>
-            </div>
-            <p className="text-[11px] text-text-dark line-clamp-3 mb-2">{log.message}</p>
-            <span className="text-[9px] font-mono text-muted-dark">
-              {new Date(log.createdAt).toLocaleTimeString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit'
-              })}
-            </span>
-          </div>
+          </>
+        }
+        columns={COLUMNS}
+        colClass={LOG_COL}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        toggleSort={toggleSort}
+        filteredCount={shown.length}
+        totalCount={logs.length}
+        empty={
+          <TableEmptyState
+            noun="logs"
+            isFiltered={isFiltered || levelFilter !== 'ALL'}
+            onClear={() => {
+              clearFilters()
+              setLevelFilter('ALL')
+            }}
+          />
+        }
+      >
+        {shown.map((log, i) => (
+          <LogRow key={log.id} log={log} index={i} onClick={setSelected} />
         ))}
-      </div>
-    </div>
+      </TableShell>
+    </>
   )
 }

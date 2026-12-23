@@ -5,6 +5,7 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import prisma from '@/prisma/client'
 import { revalidateTag } from 'next/cache'
 import { requireStaff, denied } from '@/lib/auth/guards'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export async function markAsSpam(id: string) {
   const gate = await requireStaff()
@@ -29,11 +30,10 @@ export async function markAsSpam(id: string) {
     return { success: false, error: 'Failed to mark as spam' }
   }
 
-  await createLog('info', await buildLogMessage(`question "${id}" marked as spam`, 'admin', context), {
+  await logActivity(staffActor(gate), 'question.spam', `marked the inquiry from "${question.name}" as spam`, {
     id,
-    email: question.email,
-    request: context
-  }).catch(() => null)
+    email: question.email
+  })
 
   revalidateTag('questions', '')
 

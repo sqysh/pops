@@ -6,7 +6,7 @@ import { PAGE_CONTENT } from '@/lib/constants/page-content'
 import { addressProblem } from '@/lib/studio/address'
 import { emptyDocument, readDocument, type PageDocument } from '@/lib/studio/document'
 import { THEMES, type ThemeKey } from '@/lib/studio/registry'
-import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export interface CreateStudioPageInput {
   title: string
@@ -83,6 +83,6 @@ export async function createStudioPage(input: CreateStudioPageInput): Promise<Cr
   // most likely someone took the same address a moment ago
   if (!created) return { success: false, error: `/${address} was just taken. Choose another address.`, field: 'address' }
 
-  await createLog('info', `Studio page created: /${address}`, { title, address, copyFrom: input.copyFrom ?? null, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.create', `created the page /${address}`, { title, address, copyFrom: input.copyFrom ?? null })
   return { success: true, slug: created.slug }
 }

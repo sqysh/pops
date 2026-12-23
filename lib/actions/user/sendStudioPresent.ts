@@ -10,6 +10,7 @@ import { resend } from '../../resend'
 import { denied, requireSuper } from '@/lib/auth/guards'
 import { CONDUCTOR_STUDIO_FROM } from '@/lib/constants/studio-access'
 import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 /**
  * Sends the surprise email that hands Studio to the conductor, with its link
@@ -38,11 +39,20 @@ export async function sendStudioPresent() {
       html: studioPresentTemplate(user.firstName?.trim() || 'Hello'),
       scheduledAt
     })
-    await createLog(
-      error ? 'error' : 'info',
-      await buildLogMessage(`${error ? 'failed to send' : scheduledAt ? `scheduled for ${scheduledAt}` : 'sent'} the Studio present email to ${user.email}`, actor, context),
-      { email: user.email, sentBy: actor, scheduledAt, request: context }
-    ).catch(() => null)
+    if (error)
+      await createLog('error', await buildLogMessage(`failed to send the Studio present email to ${user.email}`, actor, context), {
+        email: user.email,
+        sentBy: actor,
+        scheduledAt,
+        request: context
+      }).catch(() => null)
+    else
+      await logActivity(
+        staffActor(gate),
+        'present.send',
+        `${scheduledAt ? `scheduled the Studio present email for ${scheduledAt} to` : 'sent the Studio present email to'} ${user.email}`,
+        { email: user.email, scheduledAt }
+      )
     if (!error) sent.push(user.email)
   }
 

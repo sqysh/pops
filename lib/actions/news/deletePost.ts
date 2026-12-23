@@ -6,6 +6,7 @@ import prisma from '@/prisma/client'
 import { createLog } from '@/lib/utils/logHelper'
 import { denied, requireStudio } from '@/lib/auth/guards'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 /** Deletes a news post for good, from Studio's post editor. Only Studio's users may; admins can unpublish instead. */
 export async function deletePost(id: string) {
@@ -32,12 +33,7 @@ export async function deletePost(id: string) {
     return { success: false, error: 'Failed to delete article' }
   }
 
-  await createLog('info', await buildLogMessage(`deleted news article "${article.title}"`, actor, context), {
-    articleId: id,
-    title: article.title,
-    updatedBy: actor,
-    request: context
-  }).catch(() => null)
+  await logActivity(staffActor(gate), 'post.delete', `deleted the post "${article.title}"`, { articleId: id, title: article.title })
 
   refreshPublicPages()
   return { success: true }

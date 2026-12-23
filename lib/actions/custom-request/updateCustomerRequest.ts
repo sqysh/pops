@@ -8,6 +8,7 @@ import { CustomRequestStatus } from '@prisma/client'
 import { resend } from '../../resend'
 import { requireSuper, denied } from '@/lib/auth/guards'
 import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export async function updateCustomRequestStatus(id: string, status: CustomRequestStatus) {
   const gate = await requireSuper()
@@ -106,16 +107,14 @@ export async function updateCustomRequestStatus(id: string, status: CustomReques
     }
   }
 
-  await createLog('info', await buildLogMessage(`updated custom request status to ${status}`, actor, context), {
+  await logActivity(staffActor(gate), 'request.status', `marked a change request as ${status}`, {
     requestId: request.id,
     changeType: request.changeType,
     page: request.page,
     what: request.what,
     newStatus: status,
-    updatedBy: actor,
-    emailSent: !!request.submittedBy,
-    request: context
-  }).catch(() => null)
+    emailSent: !!request.submittedBy
+  })
 
   return { success: true, data: request }
 }

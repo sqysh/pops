@@ -7,6 +7,7 @@ import { handleEmailCallback } from './callbacks/handleEmailCallback'
 import { magicLinkProvider } from './providers/magicLinkProvider'
 import googleProvider from './providers/googleProvider'
 import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
+import { logActivity } from '@/lib/utils/logActivity'
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   debug: false,
@@ -63,12 +64,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               token.name = `${dbUser.firstName} ${dbUser.lastName}`.trim()
             }
 
-            await createLog('info', await buildLogMessage('authenticated', user.email ?? 'unknown', context), {
-              userId: dbUser.id,
-              email: user.email,
-              role: dbUser.role,
-              request: context
-            }).catch(() => null)
+            const name = `${dbUser.firstName ?? ''} ${dbUser.lastName ?? ''}`.trim() || user.email || 'unknown'
+            await logActivity({ name, email: user.email ?? null, role: dbUser.role }, 'auth.signin', 'signed in', { userId: dbUser.id })
           }
         } catch (error) {
           await createLog('error', await buildLogMessage('JWT callback error', user.email ?? 'unknown', context), {

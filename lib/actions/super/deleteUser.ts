@@ -1,12 +1,10 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { getActor } from '../user/getActor'
-import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
-import { createLog } from '@/lib/utils/logHelper'
 import { revalidateTag } from 'next/cache'
 import { denied, requireSuper } from '@/lib/auth/guards'
 import { canDeleteUser } from '@/lib/auth/permissions'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export async function deleteUser(id: string) {
   const gate = await requireSuper()
@@ -23,24 +21,16 @@ export async function deleteUser(id: string) {
   const verdict = canDeleteUser({ id: gate.userId, role: gate.role }, { id: target.id, role: target.role }, superUserCount)
   if (verdict.allowed === false) return { success: false, error: verdict.reason }
 
-  const [actor, context] = await Promise.all([getActor(), getRequestContext()])
-
   const user = await prisma.user.delete({ where: { id } }).catch(() => null)
 
   if (!user) return { success: false, error: 'Failed to delete user' }
 
-  await createLog(
-    'info',
-    await buildLogMessage(`deleted user "${user.firstName} ${user.lastName}" (${user.email})`, actor, context),
-    {
-      userId: user.id,
-      name: `${user.firstName} ${user.lastName}`,
-      email: user.email,
-      role: user.role,
-      deletedBy: actor,
-      request: context
-    }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), 'user.delete', `deleted the account for ${user.email}`, {
+    userId: user.id,
+    name: `${user.firstName} ${user.lastName}`,
+    email: user.email,
+    role: user.role
+  })
 
   revalidateTag('super-users', '')
   return { success: true }

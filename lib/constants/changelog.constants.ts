@@ -16,6 +16,29 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.37.0',
+    date: '2026-12-22',
+    summary: 'A dark mode for the admin, and the super user’s screens look like the rest of it, with a new Activity list.',
+    changes: [
+      {
+        type: 'new',
+        text: 'Dark mode for the admin: the moon in the top bar turns it on, and the sun turns it back off. It remembers your choice.'
+      },
+      {
+        type: 'new',
+        text: 'An Activity list for the super user: who did what and when, from staff signing in, publishing, replying and deleting to every form a visitor sends. Search it, show staff or visitors, and click one for the details.'
+      },
+      {
+        type: 'improved',
+        text: 'The Super dashboard and its Logs now look like the rest of the admin: panels, the usual table with search and filters, and a side drawer for each entry.'
+      },
+      {
+        type: 'fixed',
+        text: 'The bar under the database connections count shows again, and a deleted camp application is recorded with the student’s name.'
+      }
+    ]
+  },
+  {
     version: '3.36.1',
     date: '2026-12-22',
     summary: 'Sqysh’s what’s new mentions the camp application’s questions, and an old settings table goes.',

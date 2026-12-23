@@ -9,6 +9,7 @@ import { requireWriter, denied } from '@/lib/auth/guards'
 import { canTouchTeamMember } from '@/lib/auth/permissions'
 import { refreshPublicPages } from '@/lib/utils/refresh-public.utils'
 import { richPlainText, richTextSchema } from '@/lib/studio/rich-text'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 const personSchema = z.object({
   firstName: z.string().trim().min(1, 'Add a first name.').max(60),
@@ -73,21 +74,11 @@ export async function savePerson(id: string | null, input: PersonInput) {
     return { success: false as const, error: 'This person couldn’t be saved. Try again.' }
   }
 
-  await createLog(
-    'info',
-    await buildLogMessage(
-      `${id ? 'updated' : 'created'} team member "${nameOf(saved)}" (${saved.role}) in Studio`,
-      actor,
-      context
-    ),
-    {
-      teamMemberId: saved.id,
-      role: saved.role,
-      isPublished: saved.isPublished,
-      updatedBy: actor,
-      request: context
-    }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), id ? 'person.update' : 'person.create', `${id ? 'updated' : 'added'} "${nameOf(saved)}" in People`, {
+    teamMemberId: saved.id,
+    role: saved.role,
+    isPublished: saved.isPublished
+  })
 
   refreshPublicPages()
   return { success: true as const, id: saved.id }

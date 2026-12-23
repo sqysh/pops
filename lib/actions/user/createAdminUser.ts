@@ -10,6 +10,7 @@ import { revalidateTag } from 'next/cache'
 import { denied, requireAdmin } from '@/lib/auth/guards'
 import { canCreateAccount } from '@/lib/auth/permissions'
 import { SQYSH_EMAIL } from '@/lib/constants/sqysh'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -55,19 +56,13 @@ export async function createAdminUser(email: string, firstName: string, lastName
     return { success: false, error: 'Failed to create user' }
   }
 
-  await createLog(
-    'info',
-    await buildLogMessage(`created admin user "${user.firstName} ${user.lastName}" (${user.email})`, actor, context),
-    {
-      userId: user.id,
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      role: user.role,
-      createdBy: actor,
-      request: context
-    }
-  ).catch(() => null)
+  await logActivity(staffActor(gate), 'user.create', `created an admin account for ${user.email}`, {
+    userId: user.id,
+    email: user.email,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    role: user.role
+  })
 
   const { error } = await resend.emails.send({
     from: 'The Pops Orchestra <noreply@thepopsorchestra.org>',

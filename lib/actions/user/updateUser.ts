@@ -6,6 +6,7 @@ import prisma from '@/prisma/client'
 import { revalidateTag } from 'next/cache'
 import { denied, requireAdmin } from '@/lib/auth/guards'
 import { canChangeRole, canEditUserDetails, isRole } from '@/lib/auth/permissions'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 interface UpdateUserInput {
   firstName?: string
@@ -59,14 +60,12 @@ export async function updateUser(id: string, data: UpdateUserInput) {
     return { success: false, error: 'Failed to update user' }
   }
 
-  await createLog('info', await buildLogMessage(`user "${user.email}" updated`, gate.name, context), {
+  await logActivity(staffActor(gate), 'user.update', `updated the account for ${user.email}`, {
     userId: user.id,
     email: user.email,
     changes: data,
-    previousRole: target.role,
-    updatedById: gate.userId,
-    request: context
-  }).catch(() => null)
+    previousRole: target.role
+  })
 
   revalidateTag('users', '')
 

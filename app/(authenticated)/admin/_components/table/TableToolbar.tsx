@@ -64,7 +64,7 @@ export function TableFilterPills({
             onClick={() => onChange(value)}
             aria-pressed={isActive}
             className={`h-full px-3.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-inset ${
-              isActive ? 'bg-neutral-900 text-white' : 'text-neutral-700 hover:bg-neutral-100'
+              isActive ? 'bg-neutral-900 text-neutral-50' : 'text-neutral-700 hover:bg-neutral-100'
             }`}
           >
             {label}

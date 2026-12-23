@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client'
 import prisma from '@/prisma/client'
 import { denied, requireStudio } from '@/lib/auth/guards'
 import { PAGE_CONTENT } from '@/lib/constants/page-content'
-import { createLog } from '@/lib/utils/logHelper'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 export type StudioTrashResult = { success: true } | { success: false; error: string }
 
@@ -31,7 +31,7 @@ export async function trashStudioPage(slug: string): Promise<StudioTrashResult> 
   if (!result) return { success: false, error: 'The page couldn’t be moved to the Trash. Check your connection and try again.' }
   if (result.count === 0) return { success: false, error: 'That page is already in the Trash, or no longer exists.' }
 
-  await createLog('info', `Studio page moved to the Trash: ${slug}`, { slug, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.trash', `moved the page "${slug}" to the Trash`, { slug })
   return { success: true }
 }
 
@@ -47,7 +47,7 @@ export async function restoreStudioPage(slug: string): Promise<StudioTrashResult
   if (!result) return { success: false, error: 'The page couldn’t be restored. Check your connection and try again.' }
   if (result.count === 0) return { success: false, error: 'That page isn’t in the Trash any more.' }
 
-  await createLog('info', `Studio page restored from the Trash: ${slug}`, { slug, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.restore', `restored the page "${slug}" from the Trash`, { slug })
   return { success: true }
 }
 
@@ -61,6 +61,6 @@ export async function deleteStudioPage(slug: string): Promise<StudioTrashResult>
   if (!result) return { success: false, error: 'The page couldn’t be deleted. Check your connection and try again.' }
   if (result.count === 0) return { success: false, error: 'Only pages in the Trash can be deleted.' }
 
-  await createLog('info', `Studio page deleted for good: ${slug}`, { slug, by: gate.name }).catch(() => null)
+  await logActivity(staffActor(gate), 'page.delete', `deleted the page "${slug}" for good`, { slug })
   return { success: true }
 }

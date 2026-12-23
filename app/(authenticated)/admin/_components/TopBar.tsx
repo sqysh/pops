@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BarChart2 } from 'lucide-react'
 import { LogoutButton } from '@/components/common/LogoutButton'
 import { LinkBody } from '@/components/common/LinkBody'
+import { ThemeToggle } from './ThemeToggle'
 import { UserRole } from '@prisma/client'
 
 const ROLES: Record<string, { label: string; short: string; dot: string; pill: string }> = {
@@ -38,7 +39,17 @@ const RolePill = ({ dot, pill, label, className = '' }: { dot: string; pill: str
   </span>
 )
 
-export function TopBar({ userRole, userEmail }: { userRole: UserRole; userEmail: string }) {
+export function TopBar({
+  userRole,
+  userEmail,
+  dark,
+  onToggleDark
+}: {
+  userRole: UserRole
+  userEmail: string
+  dark: boolean
+  onToggleDark: () => void
+}) {
   const role = userRole ? ROLES[userRole] : undefined
   const dot = role?.dot ?? FALLBACK_ROLE.dot
   const pill = role?.pill ?? FALLBACK_ROLE.pill
@@ -100,6 +111,8 @@ export function TopBar({ userRole, userEmail }: { userRole: UserRole; userEmail:
         >
           <BarChart2 className="w-4 h-4" aria-hidden="true" />
         </a>
+
+        <ThemeToggle dark={dark} onToggle={onToggleDark} />
 
         <LogoutButton />
       </div>

@@ -9,6 +9,7 @@ import { buildLogMessage, getRequestContext } from '@/lib/utils/parseUserAgent'
 import { pageContentFor } from '@/lib/constants/page-content'
 import { FieldValue, StoredField, mergePageContent } from '@/lib/page-content/merge'
 import { publicUrlMessage, publicUrlProblem } from '@/lib/page-content/url'
+import { logActivity, staffActor } from '@/lib/utils/logActivity'
 
 const MAX_LENGTH = 20000
 const MAX_ATTEMPTS = 12
@@ -121,13 +122,11 @@ export async function updatePageContent(
       continue
     }
 
-    await createLog('info', await buildLogMessage(`updated page content for "${slug}"`, actor, context), {
+    await logActivity(staffActor(gate), 'page.wording', `changed the wording on "${slug}"`, {
       slug,
       changed: entries.map(([id]) => id),
-      added: added.length,
-      updatedBy: actor,
-      request: context
-    }).catch(() => null)
+      added: added.length
+    })
 
     revalidatePath('/', 'layout')
 
